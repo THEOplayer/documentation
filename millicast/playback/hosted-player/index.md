@@ -101,7 +101,7 @@ From the settings menu you can open the [Media Stats](/millicast/analytics/media
 
 In addition, if [Multi-view](/millicast/playback/multi-view.md) is enabled then there will be controls to adjust the layout for multiple incoming streams.
 
-With `clientStats=true`, open the settings gear (1) and select **Download client stats** (2) to save one zip file. The zip contains `*-webrtc-dump.json` and `*-network.har`, which cover the whole viewing session, including any reconnection attempts, until you click download. Send the zip file to support when troubleshooting playback issues.
+When the hosted player URL includes the [`clientStats=true` URL parameter](#collecting-client-stats), open the settings gear (1) and select **Download client stats** (2) to save one zip file. The zip contains `*-webrtc-dump.json` and `*-network.har`, which cover the whole viewing session, including any reconnection attempts, until you click download. Send the zip file to support when troubleshooting playback issues.
 
 import HostedViewerClientStats from '../../assets/img/hosted-viewer-download-client-stats.png';
 
