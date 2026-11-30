@@ -10,7 +10,7 @@ Updates to Dolby OptiView's Real-time Streaming Platform and Media Server.
 
 #### Fixes
 
-- General scalability, stability and reliability improvements.
+- Patched third-party tools to newly released versions.
 
 ## 2026-11-26
 
