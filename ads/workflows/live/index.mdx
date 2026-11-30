@@ -28,11 +28,12 @@ The [DVR window](../../concepts/channels.mdx#dvr-window), [live offset](../../co
 
 ## How breaks are created
 
-On a live stream, breaks can be created in three ways, and you can combine them on one channel:
+On a live stream, breaks can be created in four ways, and you can combine them on one channel:
 
 - **Scheduled** — create a break with a start time, ahead of time or on the spot. See [Scheduling](../../concepts/breaks.mdx#scheduling).
 - **Punched** — prepare a break without a start time, and fire it when the moment comes, for example from your production control room. See [Break punching](../../concepts/breaks.mdx#break-punching).
 - **Detected** — add your stream as an [origin](../../concepts/origins.mdx), and OptiView Ads turns the ad markers in the stream, such as SCTE-35 signals, into breaks. See [Break detection](../../concepts/marker-detection.mdx). This replaces the ad breaks already in your stream (Dynamic Ad Replacement).
+- **At an interval** — let an interval rule create a break every N seconds, or on a recurring schedule such as every 15 minutes on weekday evenings. See [Interval Rules](../../concepts/interval-rules.mdx).
 
 [Events](../../concepts/events.mdx) let you prepare the breaks of a live event, such as a match or a show, upfront. [Templates](../../concepts/templates.mdx) store a break configuration once, so scheduling becomes a one-liner.
 
@@ -60,4 +61,5 @@ Each ad source has its own page with everything you need for live: the break set
 | [Channels](../../concepts/channels.mdx)                | Timebase, DVR window, live offset, and prefetch settings.   |
 | [Breaks](../../concepts/breaks.mdx)                    | Scheduling, punching, layouts, and the asset model.         |
 | [Break detection](../../concepts/marker-detection.mdx) | Turn the ad markers in your stream into breaks.             |
+| [Interval Rules](../../concepts/interval-rules.mdx)    | Create breaks at an interval or on a recurring schedule.    |
 | [VOD](../vod/index.mdx)                                | Monetize on-demand assets instead.                          |

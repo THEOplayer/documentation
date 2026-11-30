@@ -31,10 +31,11 @@ The `streamType` and the `timebase` are set when you create the channel and cann
 
 ## Schedule breaks
 
-On a VOD channel, breaks are known before playback starts. Create them in one of two ways, or combine them:
+On a VOD channel, breaks are known before playback starts. Create them in one of three ways, or combine them:
 
 - **Scheduled** — create each break with its position in the asset, as below.
 - **Detected** — add the asset as an [origin](../../concepts/origins.mdx), and OptiView Ads turns the ad markers in the asset, such as SCTE-35 signals, into breaks at their positions. See [Break detection](../../concepts/marker-detection.mdx).
+- **At an interval** — let an interval rule place a break every N seconds across the asset, around your other breaks. See [Interval Rules](../../concepts/interval-rules.mdx).
 
 With the `mediatime` timebase, `start` is a number of seconds:
 
@@ -106,5 +107,6 @@ Each ad source has its own page with everything you need for VOD: the break setu
 | --------------------------------------------------- | ------------------------------------------------------- |
 | [Breaks](../../concepts/breaks.mdx)                 | Event triggers, controls, layouts, and the asset model. |
 | [Channels](../../concepts/channels.mdx)             | Stream type and timebase.                               |
+| [Interval Rules](../../concepts/interval-rules.mdx) | Place breaks at an interval across the asset.           |
 | [Break Manifest](../../concepts/break-manifest.mdx) | How breaks are delivered to players.                    |
 | [Live](../live/index.mdx)                           | Monetize live streams instead.                          |
