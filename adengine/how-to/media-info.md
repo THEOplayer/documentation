@@ -28,7 +28,17 @@ https://api.galaxy.dolbyrasp.com/media-info?url=https://my_bucket/my_folder/my_f
 
 The response is returned as normalized JSON, making it easy to consume programmatically or inspect manually.
 
-If the `url` is an encrypted link, make sure to use encodeURIComponent() to modify the `url` so that it can be correctly handled by the GET call.
+If the `url` is an encrypted link, make sure to use `encodeURIComponent()` to modify the `url` so that it can be correctly handled by the GET call.
+
+If the media is not publicly accessible, add `credentials_key` with the key of credentials you have stored with the [Add Credentials](../reference/create-credentials.api.mdx) API:
+
+```
+https://api.galaxy.dolbyrasp.com/media-info?url=s3://my_bucket/my_folder/my_file.mov&credentials_key=my_s3_creds
+```
+
+## Inspecting Several Files
+
+To inspect up to 25 files in one call, send a `PUT` request with the URLs in a JSON body instead of a `GET`. See the [Media Info (Bulk)](../reference/media-info-bulk.api.mdx) API reference for the request body.
 
 ## Media Info Response
 

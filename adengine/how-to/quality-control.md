@@ -59,7 +59,7 @@ A QC object is added to the ad profile. In this case, we are checking that the s
             "message_fail": "FAIL: Source duration must be less than or equal to 2 minutes."
           },
           {
-            "condition": "source.height >= 720",
+            "condition": "source.video.height >= 720",
             "message_fail": "FAIL: Source height must be greater than or equal to 720 pixels."
           }
         ]
