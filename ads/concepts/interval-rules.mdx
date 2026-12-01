@@ -30,7 +30,7 @@ Every break a rule places is a regular [break](./breaks.mdx) of the channel. It 
 
 ### On a VOD `mediatime` channel
 
-A slot is every multiple of the `interval` from the start of the asset. With an `interval` of `600`, the slots are at 600, 1200, 1800 seconds, and so on. There is never a slot at the start of the asset itself: use a pre-roll for that, see [Event based triggers](./breaks.mdx#event-based-triggers). A break is only placed when it ends before the asset does.
+A slot is every multiple of the `interval` from the start of the asset. With an `interval` of `600`, the slots are at 600, 1200, 1800 seconds, and so on. There is never a slot at the start of the asset itself: use a pre-roll for that, see [Event based triggers](./breaks.mdx#event-based-triggers). A break is only placed when the content resumes before the asset ends.
 
 ### On a `wallclock` channel
 
@@ -76,7 +76,7 @@ A break takes room on the channel until the content resumes: on a VOD channel up
 | `minSpacing`   | All      | Seconds kept free between a break of the rule and every other break of the channel, before and after it. A slot that comes closer is left out. Between two rules, the larger spacing applies. Defaults to `0`. |
 | `priority`     | All      | The order among the channel's interval rules: the lowest applies first, the oldest rule first on a tie. Negative values are allowed. Defaults to `0`.                                                          |
 | `excludeStart` | VOD only | No break starts in the first N seconds of the asset. Defaults to `0`.                                                                                                                                          |
-| `excludeEnd`   | VOD only | No break ends in the last N seconds of the asset. Defaults to `0`.                                                                                                                                             |
+| `excludeEnd`   | VOD only | A break is only placed when the content resumes before the last N seconds of the asset. Defaults to `0`.                                                                                                       |
 | `maxBreaks`    | VOD only | The maximum number of breaks the rule places in the asset: the first ones that fit, in asset order. Breaks left out do not count. Unlimited by default.                                                        |
 
 A rule on a live channel does not accept `excludeStart`, `excludeEnd`, or `maxBreaks`. On a VOD channel, all rules together place at most 200 breaks; once the channel reaches that, the later rules and slots get none.
@@ -144,16 +144,16 @@ Without a known duration (and, on a `wallclock` channel, start), the rules place
 
 ## Why a break is missing
 
-| What you see                                                     | Why                                                                                                                                                                                                   |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A VOD rule places no breaks at all.                              | The channel has not been synced since the rule was created, or its asset duration (or start, on `wallclock`) is unknown. See [Asset duration and start](#asset-duration-and-start).                   |
-| A rule places no breaks at all.                                  | The rule is disabled, its template was deleted, or neither the rule nor its template has a duration. On a VOD channel, the template cannot play on VOD, such as a Google Ad Manager pod template.     |
-| Every other slot is left out.                                    | The break, plus the `minSpacing`, takes longer than the interval. Shorten the break or the resume offset, or make the interval longer.                                                                |
-| A slot near another break is left out.                           | Another break of the channel overlaps it, or comes within the `minSpacing`: a break scheduled through the API, a detected break, or a break of a rule with a lower `priority` value. |
-| No break at the start or end of a VOD asset.                     | There is never a slot at the very start of the asset, and a break must end before the asset does. `excludeStart` and `excludeEnd` keep more of the asset free.                                        |
-| A VOD rule stops after a number of breaks.                       | The rule reached its `maxBreaks`, or the channel reached its maximum of 200 interval breaks.                                                                                                          |
-| A live rule creates no break for a slot.                         | The slot had already passed when the rule was created or enabled, the slot is at or after the `endDate`, or another break was there first.                                                            |
-| A live break still plays after the rule was changed or disabled. | Breaks a live rule already created stay. The change applies from the next slot.                                                                                                                       |
+| What you see                                                     | Why                                                                                                                                                                                               |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A VOD rule places no breaks at all.                              | The channel has not been synced since the rule was created, or its asset duration (or start, on `wallclock`) is unknown. See [Asset duration and start](#asset-duration-and-start).               |
+| A rule places no breaks at all.                                  | The rule is disabled, its template was deleted, or neither the rule nor its template has a duration. On a VOD channel, the template cannot play on VOD, such as a Google Ad Manager pod template. |
+| Every other slot is left out.                                    | The break, plus the `minSpacing`, takes longer than the interval. Shorten the break or the resume offset, or make the interval longer.                                                            |
+| A slot near another break is left out.                           | Another break of the channel overlaps it, or comes within the `minSpacing`: a break scheduled through the API, a detected break, or a break of a rule with a lower `priority` value.              |
+| No break at the start or end of a VOD asset.                     | There is never a slot at the very start of the asset, and the content must resume after a break before the asset ends. `excludeStart` and `excludeEnd` keep more of the asset free.               |
+| A VOD rule stops after a number of breaks.                       | The rule reached its `maxBreaks`, or the channel reached its maximum of 200 interval breaks.                                                                                                      |
+| A live rule creates no break for a slot.                         | The slot had already passed when the rule was created or enabled, the slot is at or after the `endDate`, or another break was there first.                                                        |
+| A live break still plays after the rule was changed or disabled. | Breaks a live rule already created stay. The change applies from the next slot.                                                                                                                   |
 
 ## Related resources
 
