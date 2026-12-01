@@ -89,7 +89,7 @@ Rules apply in `priority` order, and each rule fills around the breaks of the ru
 
 ### On a VOD channel
 
-On a VOD channel, the interval rules are the last step of a channel sync, after the profiles and break detection. When a sync places new profile or detected breaks where interval breaks were, those breaks take the position, and the rules place their breaks around them again.
+On a VOD channel, the interval rules are the last step of a channel sync, after break detection. When a sync that also applies the interval rules places new detected breaks where interval breaks were, those breaks take the position, and the rules place their breaks around them again. A sync that does not apply the interval rules leaves out a new detected break that overlaps an interval break.
 
 Creating a break through the API that overlaps an interval break is rejected, like any overlap. To place a break of your own there, create it before the sync, or change the rule so it leaves that position free and sync the channel first.
 
