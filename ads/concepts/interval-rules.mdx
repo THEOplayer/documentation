@@ -7,7 +7,7 @@ sidebar_label: Interval Rules
 
 An interval rule places a break on a channel at a regular interval or on a recurring schedule, without anyone creating each break. Use it for channels without ad markers, or with too few: "a break every 10 minutes" across a VOD asset, or "every 15 minutes between 18:00 and 23:00 on weekdays" on a live channel.
 
-Each rule plays a [template](./templates.mdx) at every one of its **slots**, the moments the rule places a break at. A channel can have several rules, and they combine with the channel's other breaks: scheduled through the API, detected from markers, or copied from a profile.
+Each rule plays a [template](./templates.mdx) at every one of its **slots**, the moments the rule places a break at. A channel can have several rules, and they combine with the channel's other breaks, scheduled through the API or detected from markers.
 
 :::note[Regional domains]
 The examples below use the US region (`https://us.ads.optiview.dolby.com`). For the EU region, replace `us.` with `eu.` (`https://eu.ads.optiview.dolby.com`).
@@ -83,7 +83,7 @@ A rule on a live channel does not accept `excludeStart`, `excludeEnd`, or `maxBr
 
 ## How interval breaks combine with other breaks
 
-Interval rules **fill around** the channel's other breaks: breaks scheduled through the API, breaks detected from markers, and breaks copied from a profile. An interval break never moves or replaces another break. A slot whose break would overlap another break, or come within the `minSpacing` of one, is left out. Event-triggered breaks, such as pre-rolls and post-rolls, have no position on the timeline, so interval breaks never conflict with them.
+Interval rules **fill around** the channel's other breaks: breaks scheduled through the API and breaks detected from markers. An interval break never moves or replaces another break. A slot whose break would overlap another break, or come within the `minSpacing` of one, is left out. Event-triggered breaks, such as pre-rolls and post-rolls, have no position on the timeline, so interval breaks never conflict with them.
 
 Rules apply in `priority` order, and each rule fills around the breaks of the rules before it. A slot a higher-priority rule left out stays free for the lower-priority rules.
 
@@ -106,7 +106,7 @@ On a live channel, the first break created wins. A slot is left out when another
 A channel sync places the breaks of the rules, and brings them in line with the rules every time it runs. A change to a rule, or to its template, takes effect on the channel's next sync:
 
 - **Dashboard.** Click **Apply rules** on the **Interval rules** card.
-- **API.** Run `POST /channels/{channelId}/sync`. The sync applies the interval rules unless you set `intervalRules` to `false`. To apply only the interval rules, turn off the profiles and break detection:
+- **API.** Run `POST /channels/{channelId}/sync`. The sync applies the interval rules unless you set `intervalRules` to `false`. To apply only the interval rules, turn off the channel's profiles and break detection:
 
 ```bash
 curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/<channel-id>/sync' \
@@ -149,7 +149,7 @@ Without a known duration (and, on a `wallclock` channel, start), the rules place
 | A VOD rule places no breaks at all.                              | The channel has not been synced since the rule was created, or its asset duration (or start, on `wallclock`) is unknown. See [Asset duration and start](#asset-duration-and-start).                   |
 | A rule places no breaks at all.                                  | The rule is disabled, its template was deleted, or neither the rule nor its template has a duration. On a VOD channel, the template cannot play on VOD, such as a Google Ad Manager pod template.     |
 | Every other slot is left out.                                    | The break, plus the `minSpacing`, takes longer than the interval. Shorten the break or the resume offset, or make the interval longer.                                                                |
-| A slot near another break is left out.                           | Another break of the channel overlaps it, or comes within the `minSpacing`: a break scheduled through the API, a detected break, a profile break, or a break of a rule with a lower `priority` value. |
+| A slot near another break is left out.                           | Another break of the channel overlaps it, or comes within the `minSpacing`: a break scheduled through the API, a detected break, or a break of a rule with a lower `priority` value. |
 | No break at the start or end of a VOD asset.                     | There is never a slot at the very start of the asset, and a break must end before the asset does. `excludeStart` and `excludeEnd` keep more of the asset free.                                        |
 | A VOD rule stops after a number of breaks.                       | The rule reached its `maxBreaks`, or the channel reached its maximum of 200 interval breaks.                                                                                                          |
 | A live rule creates no break for a slot.                         | The slot had already passed when the rule was created or enabled, the slot is at or after the `endDate`, or another break was there first.                                                            |
