@@ -92,7 +92,7 @@ curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/<channel-id>/syn
   -d '{ "profiles": false, "breakDetection": false }'
 ```
 
-This sync only applies the interval rules. Without a body, it also applies the channel's profiles and runs break detection.
+This sync only applies the interval rules. Without a body, it also applies the channel's profiles and runs break detection. The sync runs in the background: the request returns `202` right away, and the breaks appear once the sync finishes.
 
 On a 100-minute movie with a template that replaces the content, the rule places breaks at 10, 20, 30, 40, 50, and 60 minutes. `maxBreaks` leaves out the ones at 70 and 80 minutes. The one at 90 minutes would be left out anyway: the content would resume in the last 10 minutes.
 
