@@ -16,9 +16,7 @@ function isDoc(item: SidebarItemConfig): item is SidebarItemDoc {
 }
 
 function cleanItems(data: SidebarItemConfig[]): SidebarItemConfig[] {
-  const imageCategory = data.find((item) => isCategory(item) && item.label === 'Image') as
-    | SidebarItemCategoryConfig
-    | undefined;
+  const imageCategory = data.find((item) => isCategory(item) && item.label === 'Image') as SidebarItemCategoryConfig | undefined;
 
   return data
     .map((item) => {
