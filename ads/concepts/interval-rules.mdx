@@ -136,7 +136,7 @@ On a VOD channel, the rules need to know how long the asset is, and on a `wallcl
 | `assetDurationMs` | VOD              | The duration of the asset, in milliseconds.                                        |
 | `assetStart`      | VOD, `wallclock` | Where the asset starts on its program date-time timeline, as an ISO 8601 datetime. |
 
-You can leave both to OptiView Ads: every channel sync measures them on the channel's first enabled [origin](./origins.mdx) that serves a VOD manifest. For HLS, the duration is the sum of the segment durations and the start is the first segment's `EXT-X-PROGRAM-DATE-TIME`. For DASH, the duration is the `mediaPresentationDuration` and the start is the `availabilityStartTime` plus the start of the first Period.
+You can leave both to OptiView Ads: every channel sync measures them on the channel's [origins](./origins.mdx), and the channel uses the values of its highest-priority enabled origin that has them. For HLS, the duration is the sum of the segment durations and the start is the first segment's `EXT-X-PROGRAM-DATE-TIME`. For DASH, the duration is the `mediaPresentationDuration` and the start is the `availabilityStartTime` plus the start of the first Period.
 
 To use your own values, set them on the channel with `PATCH /channels/{channelId}`, or in the Dashboard with **Edit duration** on the asset's **Asset** card. A value you set always wins over the measured one; set it to `null` to go back to the measured value. The channel returns the value in effect.
 
