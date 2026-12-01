@@ -85,7 +85,7 @@ A rule on a live channel does not accept `excludeStart`, `excludeEnd`, or `maxBr
 
 Interval rules **fill around** the channel's other breaks: breaks scheduled through the API and breaks detected from markers. An interval break never moves or replaces another break. A slot whose break would overlap another break, or come within the `minSpacing` of one, is left out. Event-triggered breaks, such as pre-rolls and post-rolls, have no position on the timeline, so interval breaks never conflict with them.
 
-Rules apply in `priority` order, and each rule fills around the breaks of the rules before it. A slot a higher-priority rule left out stays free for the lower-priority rules.
+Rules apply in `priority` order, and each rule fills around the breaks of the rules before it. A slot an earlier rule left out stays free for the later ones.
 
 ### On a VOD channel
 
