@@ -49,7 +49,7 @@ The rule places its slots at 18:00, 18:15, and so on up to 22:45, Brussels time,
 
 ## VOD: every 10 minutes across a movie
 
-A movie channel wants a 30-second break every 10 minutes, but none in the first 5 minutes or the last 10 minutes of the movie, and at most 8 breaks.
+A movie channel wants a 30-second break every 10 minutes, but none in the first 5 minutes or the last 10 minutes of the movie, and at most 6 breaks.
 
 ### In the Dashboard
 
@@ -59,7 +59,7 @@ A movie channel wants a 30-second break every 10 minutes, but none in the first 
    - **Name**: for example `Every 10 minutes`.
    - **Interval (seconds)**: `600`.
    - **Break**: select the template. Turn on **Override duration** and enter `30` to use a duration other than the template's.
-   - **Skip first (s)**: `300`. **Skip last (s)**: `600`. **Max breaks**: `8`.
+   - **Skip first (s)**: `300`. **Skip last (s)**: `600`. **Max breaks**: `6`.
 4. Click **Create**.
 5. Click **Apply rules** on the **Interval rules** card. This syncs the interval rules of the channel, which places the breaks.
 
@@ -78,7 +78,7 @@ curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/<channel-id>/int
     "interval": 600,
     "excludeStart": 300,
     "excludeEnd": 600,
-    "maxBreaks": 8
+    "maxBreaks": 6
   }'
 ```
 
@@ -94,7 +94,7 @@ curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/<channel-id>/syn
 
 This sync only applies the interval rules. Without a body, it also applies the channel's profiles and runs break detection.
 
-On a 100-minute movie, the rule places breaks at 10, 20, 30, and so on up to 80 minutes: the break at 90 minutes would end in the last 10 minutes.
+On a 100-minute movie with a template that replaces the content, the rule places breaks at 10, 20, 30, 40, 50, and 60 minutes. `maxBreaks` leaves out the ones at 70 and 80 minutes. The one at 90 minutes would be left out anyway: the content would resume in the last 10 minutes.
 
 When you change the rule or its template later, sync the channel again. Viewers who start playback after the sync get the new breaks.
 
