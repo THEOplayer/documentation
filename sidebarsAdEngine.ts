@@ -16,8 +16,21 @@ function isDoc(item: SidebarItemConfig): item is SidebarItemDoc {
 }
 
 function cleanItems(data: SidebarItemConfig[]): SidebarItemConfig[] {
+  const imageCategory = data.find((item) => isCategory(item) && item.label === 'Image') as
+    | SidebarItemCategoryConfig
+    | undefined;
+
   return data
     .map((item) => {
+      // Merge the Image category into Media Info
+      if (isCategory(item) && item.label === 'Image') {
+        return null;
+      }
+      if (isCategory(item) && item.label === 'Media Info' && imageCategory) {
+        item.label = 'Media Info and Image APIs';
+        item.items = [...(item.items as SidebarItemConfig[]), ...(imageCategory.items as SidebarItemConfig[])];
+      }
+
       // Remove the auto generated Introduction from the REST APIs
       if (isDoc(item) && item.id === 'reference/dolby-optiview-ad-engine') {
         return null;
@@ -26,11 +39,15 @@ function cleanItems(data: SidebarItemConfig[]): SidebarItemConfig[] {
       // Rename the REST APIs title
       if (isCategory(item) && item.label === 'Ad Engine') {
         item.label = 'Ad Engine APIs';
-        item.collapsed = false;
       }
       if (isCategory(item) && item.label === 'Cloud Preview') {
         item.label = 'Cloud Preview APIs';
-        item.collapsed = false;
+      }
+      if (isCategory(item) && item.label === 'Credentials') {
+        item.label = 'Credentials APIs';
+      }
+      if (isCategory(item) && item.label === 'Billing-reports') {
+        item.label = 'Billing APIs';
       }
 
       return item;
@@ -41,7 +58,15 @@ function cleanItems(data: SidebarItemConfig[]): SidebarItemConfig[] {
     });
 }
 
-const sidebarItems: SidebarItemConfig[] = cleanItems(apiSidebar);
+const order = ['Ad Engine APIs', 'Cloud Preview APIs', 'Media Info and Image APIs', 'Credentials APIs', 'Billing APIs'];
+
+const sidebarItems: SidebarItemConfig[] = cleanItems(apiSidebar).sort((a, b) => {
+  const rank = (item: SidebarItemConfig) => {
+    const i = isCategory(item) ? order.indexOf(item.label) : -1;
+    return i === -1 ? order.length : i;
+  };
+  return rank(a) - rank(b);
+});
 
 const sidebars: SidebarsConfig = {
   adengine: [
@@ -51,7 +76,6 @@ const sidebars: SidebarsConfig = {
       label: 'How-to guides',
       description: 'How to use OptiView Ad Engine',
       collapsed: false,
-      collapsible: false,
       customProps: {
         icon: '📖',
       },
