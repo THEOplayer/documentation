@@ -134,7 +134,7 @@ In the `meta.pod` of the response, the skipped ad has `"status": "skipped"`, the
 
 With `fail`, the call returns `422` and the message names the ad that could not be conformed.
 
-### How the Ad Engine Recognises VAST
+### How the Ad Engine Recognizes VAST
 
 By default (`input_format=auto`) the Ad Engine treats a `url` whose path ends in `.xml` as VAST, and one that ends in a known media extension, such as `.mp4`, `.mov`, `.mxf`, `.ts` or `.m3u8`, as media. The query string is ignored. For any other URL, such as an ad server endpoint, it reads the first kilobyte: an XML content type, or a body that starts with `<?xml` or `<VAST`, means VAST, and anything else is media.
 

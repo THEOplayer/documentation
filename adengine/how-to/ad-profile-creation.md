@@ -70,7 +70,7 @@ There are many encoding parameters that can be set for an output. We recommend t
 - color properties - chroma_format, color_primaries, color_trc, color_matrix, etc.
 - audio properties - codec, bitrate, etc.
 - rate control properties - vbv_buffer_size_kb, vbv_init_occupancy_kb, etc.
-- video filters - image overlay, video overlay, text overlay, color conversion, mapped crop, and deinterlace (see [Overlays](#overlays) for the image and video overlays)
+- video filters - image overlay, video overlay, text overlay, color conversion, mapped crop, and de-interlace (see [Overlays](#overlays) for the image and video overlays)
 - audio filters - normalize
 
 For a complete list of all properties, please refer to the [Create Ad Profile](../reference/create-ad-profile.api.mdx) API reference.
@@ -142,7 +142,7 @@ Both filters take these settings in `payload`:
 
 **Sizes and positions.** A plain number for `x`, `y`, `width` or `height` is in pixels of the output rendition, measured from the top-left corner. Without `width` and `height`, the overlay is sized as if its pixels belonged to the source frame, so it takes the same share of the picture on every rendition. On a 3840-pixel-wide source, a 200 x 100 logo comes out 66 x 32 pixels on a 1280-pixel-wide rendition and 33 x 17 on a 640-pixel-wide one. Set `width` and `height` as numbers when you want an exact size.
 
-**Expressions.** To place an overlay relative to the frame, give `x` or `y` as a string. In `x` and `y`, `W` and `H` are the width and height of the source frame, and `w` and `h` are those of the overlay at its own size. The result is converted to output pixels in the same way as the default size. For example, `"W-w-60"` and `"H-h-60"` put the overlay in the bottom-right corner, and `"(W-w)/2"` and `"(H-h)/2"` centre it. Because the margin is measured on the source frame, a 60 on a 3840-pixel source is 20 pixels on a 1280-pixel rendition.
+**Expressions.** To place an overlay relative to the frame, give `x` or `y` as a string. In `x` and `y`, `W` and `H` are the width and height of the source frame, and `w` and `h` are those of the overlay at its own size. The result is converted to output pixels in the same way as the default size. For example, `"W-w-60"` and `"H-h-60"` put the overlay in the bottom-right corner, and `"(W-w)/2"` and `"(H-h)/2"` center it. Because the margin is measured on the source frame, a 60 on a 3840-pixel source is 20 pixels on a 1280-pixel rendition.
 
 A video overlay plays once, and disappears when the clip ends.
 

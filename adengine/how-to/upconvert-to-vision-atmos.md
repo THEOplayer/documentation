@@ -80,7 +80,7 @@ The SDR enhancement is controlled by the `mode` parameter, which accepts `simple
 
 ## Dolby Audio Codecs
 
-The Dolby Atmos encoding uses the Dolby Digital Plus JOC (Joint Object Coding) codec, `ddp_joc`. When up-converting to Atmos, `ddp_joc_upmix_mode` sets the type of upmixing; its only value is `upmix`.
+The Dolby Atmos encoding uses the Dolby Digital Plus JOC (Joint Object Coding) codec, `ddp_joc`. When up-converting to Atmos, `ddp_joc_upmix_mode` sets the type of up-mixing; its only value is `upmix`.
 
 Each Dolby codec accepts only specific combinations of channels and bitrate:
 

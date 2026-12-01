@@ -67,7 +67,7 @@ GET https://api.galaxy.dolbyrasp.com/image?url=https://my_bucket/my_folder/my_fi
 
 ### Cropping
 
-The cropped region fills the output image entirely, so cropping is how you produce an image with an aspect ratio the source doesn't have — a square thumbnail from a 16x9 source, for example — without distorting it. This keeps the centre 56.25% of a 16x9 frame's width, which is a square:
+The cropped region fills the output image entirely, so cropping is how you produce an image with an aspect ratio the source doesn't have — a square thumbnail from a 16x9 source, for example — without distorting it. This keeps the center 56.25% of a 16x9 frame's width, which is a square:
 
 ```
 GET https://api.galaxy.dolbyrasp.com/image?url=https://my_bucket/my_folder/my_file.mov&crop=0.21875,0,0.5625,1&width=400
