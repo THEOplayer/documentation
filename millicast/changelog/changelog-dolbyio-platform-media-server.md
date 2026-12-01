@@ -2,6 +2,16 @@
 
 Updates to Dolby OptiView's Real-time Streaming Platform and Media Server.
 
+## 2026-12-02
+
+### Media Server
+
+{/* 3.11.2 */}
+
+#### Fixes
+
+- General scalability, stability and reliability improvements.
+
 ## 2026-11-30
 
 ### Media Server
