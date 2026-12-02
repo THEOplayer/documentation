@@ -11,7 +11,6 @@ Updates to Dolby OptiView's Real-time Streaming Platform and Media Server.
 #### Fixes
 
 - Fixed a socket leak in RTMP and SRT re-streams when the destination hostname could not be resolved or the connection failed.
-- General scalability, stability and reliability improvements.
 
 ## 2026-11-30
 
