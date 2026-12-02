@@ -20,6 +20,19 @@ Use your OptiView Live distribution ID, or `demo` for testing:
 theoplayer.source = SourceDescription(source: TheoLiveSource(src: "demo"))
 ```
 
+The `src` parameter accepts any of these formats:
+
+- A V1 channel ID, e.g. `2jENbm22UH5PobDm0Dqjtmkrx2E`
+- A V2/V3 distribution ID, e.g. `1f17631a-861d-42c2-9105-d97de0ab9c07`
+- A V3 organization ID and distribution name separated by `/`, e.g. `1f17631a-861d-42c2-9105-d97de0ab9c06/my-distribution`
+
+:::note
+
+`TheoLiveSource(src:)` was introduced in THEOplayer 11.17.0, replacing the deprecated `TheoLiveSource(channelId:)`.
+On older versions, use `TheoLiveSource(channelId:)` instead.
+
+:::
+
 ## More information
 
 - [API references](pathname:///theoplayer/v11/api-reference/ios/)
