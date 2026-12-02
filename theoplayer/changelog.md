@@ -9,6 +9,68 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
 - [Version 5.x and 6.x](https://optiview.dolby.com/docs/theoplayer/v6/changelog/)
 - [Version 2.x, 3.x and 4.x](https://optiview.dolby.com/docs/theoplayer/v4/changelog/)
 
+## 🚀 11.17.0 (2026/12/01)
+
+### Web
+
+#### ✨ Features
+
+- Added the `keySystem` property to the `contentprotectionsuccess` event and to `ContentProtectionError`, indicating which key system was used.
+
+#### 🐛 Issues
+
+- Fixed an issue where `player.errorObject` kept reporting the previous source's error after `player.stop()` or when setting a new Google DAI source, until the stream metadata was loaded.
+- Fixed an issue where the player could keep switching back and forth between two qualities on HLS streams when the network speed was close to what the higher quality requires.
+- Fixed an issue where clicking a CSAI IMA pre-roll ad would not open its click-through page when OptiView Ads was also configured on the source.
+- Fixed an issue where a buffering spinner could stay visible after back-to-back OptiView Ads ad breaks with VAST ads.
+- Fixed an issue where selecting an HLS quality with a missing or restricted DRM key could stall playback. The player now excludes those qualities and switches to an available quality when possible.
+- Fixed an issue where PlayReady playback failed on Edge on Windows for streams with an on-demand PlayReady header.
+
+### Android
+
+#### ✨ Features
+
+- Added the `keySystem` property to `ContentProtectionSuccessEvent` and `ContentProtectionException`, indicating which key system was used. Fatal DRM errors are now reported as a `ContentProtectionException`.
+
+#### 🐛 Issues
+
+- Fixed an issue where Google IMA ads after the first ad in an ad break could fail with a decoder initialization error on some devices.
+
+### iOS
+
+#### ✨ Features
+
+- Added `TheoLiveSource(src:)` for creating an OptiView Live Streaming source from its distribution ID, in line with the Web and Android SDKs.
+
+#### 🐛 Issues
+
+- Fixed an issue where some requests could fail during OptiView Live Streaming playback of certain HLS streams.
+- Fixed an issue where the `ended` event would not fire again after seeking back and reaching the end of a video.
+- Fixed an issue where calling `play()` after a video ended would not restart playback from the beginning.
+- Fixed an issue where the app's UI briefly froze each time a player was played or paused, causing a visible stutter, for example when swiping between videos in a feed.
+- Fixed an issue where creating a player could block the main thread during audio session setup and trigger a system warning on iOS 27.
+- Fixed an issue where OptiView Real-time Streaming (Millicast) video could freeze during playback.
+
+#### 👎 Deprecations
+
+- Deprecated `TheoLiveSource(channelId:)`, use `TheoLiveSource(src:)` instead.
+
+### tvOS
+
+#### 🐛 Issues
+
+- Fixed an issue where OptiView Real-time Streaming (Millicast) video could freeze during playback.
+
+### Roku
+
+#### ✨ Features
+
+- Added a PZ bypass to the MediaKind connector for endpoints with a `dolby-ads` ad system.
+
+#### ⚡ Improvements
+
+- Removed the use of the deprecated `InitClientCertificates()` function.
+
 ## 🚀 11.16.1 (2026/11/26)
 
 ### Web
@@ -1094,6 +1156,14 @@ custom client-side ad integration.
 #### 🐛 Issues
 
 - Fixed an issue with tag remover's handling of URIs that started with "data:".
+
+## 🚀 11.4.2 (2026/11/26)
+
+### Android
+
+#### 🐛 Issues
+
+- Fixed an issue where Google IMA ads after the first ad in an ad break could fail with a decoder initialization error on some devices.
 
 ## 🚀 11.4.1 (2026/11/10)
 
