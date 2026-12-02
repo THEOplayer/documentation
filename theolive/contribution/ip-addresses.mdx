@@ -3,22 +3,21 @@ sidebar_position: 6
 sidebar_label: IP addresses
 sidebar_custom_props:
   icon: 🧱
-description: The IP addresses OptiView Live uses for ingest and restreams, to allowlist on your firewall.
+description: The IP addresses OptiView Live connects from for ingest and restreams, to allowlist on your firewall.
 ---
 
 # IP addresses
 
-If your encoder, media server or restream destination sits behind a firewall, it has to let OptiView Live through. OptiView Live publishes the IP
-addresses it uses for ingest and restreams in a JSON file:
+If OptiView Live pulls your stream from an encoder or media server behind a firewall, or pushes restreams to a destination behind one, that firewall
+has to let OptiView Live in. OptiView Live publishes the IP addresses it connects from in a JSON file:
 
 **[https://ip-ranges.optiview.dolby.com/live.json](https://ip-ranges.optiview.dolby.com/live.json)**
 
-Each entry has a direction:
+Allow inbound connections from these addresses: OptiView Live connects from them for pull ingests, where it calls your RTMP server or SRT listener,
+and for restreams it pushes to your destinations.
 
-| `direction` | What it is                                                                                                                                                  | Rule on your firewall                                                                    |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `egress`    | An address OptiView Live connects from: pull ingests, where OptiView Live calls your RTMP server or SRT listener, and restreams pushed to your destinations | Allow inbound connections from it                                                        |
-| `ingress`   | An address your equipment connects to: push ingests from your encoders, and restreams you pull from OptiView Live                                           | Allow outbound connections to it: RTMP on 1935/TCP, RTMPS on 443/TCP and SRT on 9000/UDP |
+Push ingests from your encoders and restreams you pull from OptiView Live connect to the hostname in the URL OptiView Live gives you. Its addresses
+aren't listed: if your firewall restricts outbound connections, allow that hostname, for RTMP on 1935/TCP, RTMPS on 443/TCP and SRT on 9000/UDP.
 
 ## Format
 
@@ -26,8 +25,8 @@ Each entry has a direction:
 {
   "createDate": "2026-11-24T15:16:15Z",
   "prefixes": [
-    { "direction": "egress", "ip_prefix": "130.162.181.227/32", "region": "oke-prd-uk-london-1" },
-    { "direction": "ingress", "ip_prefix": "143.47.231.95/32", "region": "oke-prd-uk-london-1" }
+    { "direction": "egress", "ip_prefix": "92.5.21.119/32", "region": "oke-prd-eu-frankfurt-1" },
+    { "direction": "egress", "ip_prefix": "130.162.181.227/32", "region": "oke-prd-uk-london-1" }
   ],
   "syncToken": "1795533375"
 }
@@ -35,7 +34,7 @@ Each entry has a direction:
 
 - `ip_prefix`: the address range in CIDR notation. A single IPv4 address is a `/32`.
 - `region`: the region's identifier in the OptiView Live API. An address that serves several regions is listed once for each of them.
-- `direction`: `egress` or `ingress`, as described above.
+- `direction`: always `egress`, an address OptiView Live connects from.
 - `syncToken` (Unix time, as a string) and `createDate` change whenever the list changes.
 
 The file is served as compact JSON on a single line; the example above is formatted for reading.
