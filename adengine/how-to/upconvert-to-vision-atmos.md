@@ -14,7 +14,7 @@ As an example, the following ad profile takes SDR/stereo ads and creates a Dolby
 {
   "encode_profile": {
     "container": {
-      "kind": "hls",
+      "kind": "hls/fmp4",
       "segment_duration_sec": 2
     },
     "video": [
@@ -70,10 +70,68 @@ Ad profiles can include both enhanced and regular outputs. The available color r
 | `sdr`              |  Standard Dynamic Range  |
 | `dolby_vision_5`   |  Dolby Vision Profile 5  |
 | `dolby_vision_8.1` | Dolby Vision Profile 8.1 |
+| `dolby_vision_8.4` | Dolby Vision Profile 8.4 |
 | `hdr10`            |          HDR10           |
+| `hlg`              |  HLG (Hybrid Log-Gamma)  |
 
-The strength of the SDR enhancement Look-Up Table (LUT) can be set with the `mode` parameter. These values include `lut_low`, `lut_med`, and `lut_high`. The default is `lut_med`.
+If you don't set a range, the output is `sdr` — except when the source is HLG, in which case it passes through as `hlg`. Setting `hlg` on a source that is not HLG re-tags the output as HLG without converting it, so use `hlg` only for sources that are already HLG.
 
-The Dolby Atmos encoding uses the Dolby Digital Plus JOC (Joint Object Coding) codec.
+The SDR enhancement is controlled by the `mode` parameter, which accepts `simple`, `lut_low`, `lut_med`, and `lut_high`. The `lut_` values set the strength of the conversion Look-Up Table (LUT). The default is `lut_med`.
 
-Please see the **API Reference** for the complete list of available encoding parameters.
+## Dolby Audio Codecs
+
+The Dolby Atmos encoding uses the Dolby Digital Plus JOC (Joint Object Coding) codec, `ddp_joc`. When up-converting to Atmos, `ddp_joc_upmix_mode` sets the type of up-mixing; its only value is `upmix`.
+
+Each Dolby codec accepts only specific combinations of channels and bitrate:
+
+| Codec                          | `codec` value | Channels      | Bitrate (kb/s)                                                                                                              |
+| ------------------------------ | ------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Dolby Digital Plus             | `eac3`        | 1, 2, 6, or 8 | 32, 56, 64, 96, 128, 192, 224, 256, 384, 448, 640, or 768                                                                   |
+| Dolby Digital Plus JOC (Atmos) | `ddp_joc`     | 10, 12, or 16 | 384, 448, 640, or 768                                                                                                       |
+| Dolby AC-4                     | `ac4`         | 2, 6, or 10   | 48, 64, 96, 128, 144, 192, 256, 288, 320, 384, 448, 512, 768, or 1024 — at least 96 for 6 channels, and at least 192 for 10 |
+
+For all three codecs, `sample_rate` must be 48000 if you set it.
+
+### AC-4 Settings
+
+AC-4 has its own parameters, which are only allowed when `codec` is `ac4`:
+
+| Parameter                  | Values                                                                           | Notes                                                                                                                                                                                                                                       |
+| -------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ac4_encoding_mode`        | `emission`, `primary_distribution`, `emission_ds`                                | `primary_distribution` requires `channels` and `bitrate_kb`, with a bitrate of 192, 256, or 320 for 2 channels; 512 for 6 channels; or 512, 768, or 1024 for 10 channels.                                                                   |
+| `ac4_frame_rate`           | `23.98`, `24`, `25`, `29.97`, `30`, `47.95`, `48`, `50`, `59.94`, `60`, `native` | Derived from the video frame rate if omitted. The double-speed rates (47.95, 48, 50, 59.94, 60) are normalized to their base rate. With `primary_distribution` or `emission_ds`, only `25`, `29.97`, `50`, `59.94`, or `native` is allowed. |
+| `ac4_num_ds_presentations` | integer, 1 or more                                                               | The number of additional dialogue separation presentations. Required when `ac4_encoding_mode` is `emission_ds`.                                                                                                                             |
+| `ac4_de_max_gain`          | `0`, `3`, `6`, `9`                                                               | Maximum dialogue enhancement gain, in dB. The default is `9`.                                                                                                                                                                               |
+
+This profile encodes 5.1 AC-4 audio for primary distribution:
+
+```json
+{
+  "encode_profile": {
+    "container": {
+      "kind": "hls/fmp4",
+      "segment_duration_sec": 2
+    },
+    "video": [
+      {
+        "width": 1280,
+        "height": 720,
+        "bitrate_kb": 2500,
+        "frame_rate": "30000/1001",
+        "codec": "h264"
+      }
+    ],
+    "audio": [
+      {
+        "codec": "ac4",
+        "channels": 6,
+        "bitrate_kb": 512,
+        "ac4_encoding_mode": "primary_distribution",
+        "ac4_frame_rate": "29.97"
+      }
+    ]
+  }
+}
+```
+
+Please see the [Create Ad Profile](../reference/create-ad-profile.api.mdx) API reference for the complete list of available encoding parameters.

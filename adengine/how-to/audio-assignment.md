@@ -22,6 +22,7 @@ In this example, we have 3 video bitrates and 2 audio bitrates. We are using the
         "width": 1920,
         "height": 1080,
         "bitrate_kb": 5000,
+        "frame_rate": "30000/1001",
         "codec": "h264",
         "abr_map": {
           "hls_audio_group": "high"
@@ -31,6 +32,7 @@ In this example, we have 3 video bitrates and 2 audio bitrates. We are using the
         "width": 1280,
         "height": 720,
         "bitrate_kb": 3000,
+        "frame_rate": "30000/1001",
         "codec": "h264",
         "abr_map": {
           "hls_audio_group": "high"
@@ -40,6 +42,7 @@ In this example, we have 3 video bitrates and 2 audio bitrates. We are using the
         "width": 640,
         "height": 360,
         "bitrate_kb": 600,
+        "frame_rate": "30000/1001",
         "codec": "h264",
         "abr_map": {
           "hls_audio_group": "low"

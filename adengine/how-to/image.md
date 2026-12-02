@@ -43,23 +43,41 @@ GET https://api.galaxy.dolbyrasp.com/image?url=https://my_bucket/my_folder/my_fi
 
 - **width**  
   The desired width of the image in pixels.  
-  If not specified, the width is calculated based on the source dimensions. If only width is specified, height is calculated from the source aspect ratio.
+  Range: `16–3840`  
+  If not specified, it is taken from the source frame, or from the cropped region when `crop` is given. If only width is specified, height is calculated from the aspect ratio.
 
 - **height**  
   The desired height of the image in pixels.  
-  If not specified, the height is calculated based on the source dimensions. If only height is specified, width is calculated from the source aspect ratio.
+  Range: `16–2160`  
+  If not specified, it is taken from the source frame, or from the cropped region when `crop` is given. If only height is specified, width is calculated from the aspect ratio.
 
 - **offset_percent**  
   The percentage offset into the video where the image should be captured.  
   Range: `0–100`  
   Default: `10`
 
+- **crop**  
+  The region of the source frame to keep, as `x,y,width,height` fractions of the frame from `0` to `1`, where `x,y` is the top-left corner. If omitted, the whole frame is used. See [Cropping](#cropping).
+
+- **dolby_vision_metadata_url**  
+  The URL of a Dolby Vision metadata XML file to associate with the source video.
+
 - **credentials_key**  
   The key of stored credentials to use when accessing the media URL.
 
+### Cropping
+
+The cropped region fills the output image entirely, so cropping is how you produce an image with an aspect ratio the source doesn't have — a square thumbnail from a 16x9 source, for example — without distorting it. This keeps the center 56.25% of a 16x9 frame's width, which is a square:
+
+```
+GET https://api.galaxy.dolbyrasp.com/image?url=https://my_bucket/my_folder/my_file.mov&crop=0.21875,0,0.5625,1&width=400
+```
+
+You can omit both `width` and `height`, in which case both come from the cropped region, or give just one and let the other follow the crop's aspect ratio. If you give both, their aspect ratio must match the cropped region's, or the request is rejected.
+
 ### Using Credentials
 
-Typically, cloud content is not publicly accessible. If the provided `url` is an encrypted link, remember to use `encodeURI()` to encode the URL inside the GET call. If you have registered cloud credentials with the Dolby OptiView Engine, you can reference those credentials in the call.
+Typically, cloud content is not publicly accessible. If the provided `url` is an encrypted link, encode it with `encodeURIComponent()` before placing it in the GET call. Use `encodeURIComponent()` rather than `encodeURI()`: an encrypted link carries its own query string, and `encodeURI()` leaves its `&` and `=` characters unescaped, so they would be read as parameters of the Image API call instead of as part of your URL. If you have registered cloud credentials with the Dolby OptiView Engine, you can reference those credentials in the call.
 
 ```
 GET https://api.galaxy.dolbyrasp.com/image?url=s3://my_bucket/my_folder/my_file.mxf&format=png&height=280&credentials_key=my_s3_creds
