@@ -206,24 +206,30 @@ extends <a href=THEOplayerException.html>THEOplayerException</a>
                                         </tr>
                                         
                                         <tr class="rowColor">
+                                            <td class="colFirst"><code>private final <a href=../contentprotection/KeySystemId.html>KeySystemId</a></code></td>
+                                            <th class="colSecond" scope="row"><code><a href=ContentProtectionException.html#keySystem>keySystem</a></code></th>
+                                            <td class="colLast"></td>
+                                        </tr>
+                                        
+                                        <tr class="altColor">
                                             <td class="colFirst"><code>private final <a href=ErrorCategory.html>ErrorCategory</a></code></td>
                                             <th class="colSecond" scope="row"><code><a href=THEOplayerException.html#category>category</a></code></th>
                                             <td class="colLast"></td>
                                         </tr>
                                         
-                                        <tr class="altColor">
+                                        <tr class="rowColor">
                                             <td class="colFirst"><code>private final <a href=ErrorCode.html>ErrorCode</a></code></td>
                                             <th class="colSecond" scope="row"><code><a href=THEOplayerException.html#code>code</a></code></th>
                                             <td class="colLast"></td>
                                         </tr>
                                         
-                                        <tr class="rowColor">
+                                        <tr class="altColor">
                                             <td class="colFirst"><code>private final <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html>Throwable</a></code></td>
                                             <th class="colSecond" scope="row"><code><a href=../cache/CachingTaskError.html#cause>cause</a></code></th>
                                             <td class="colLast"></td>
                                         </tr>
                                         
-                                        <tr class="altColor">
+                                        <tr class="rowColor">
                                             <td class="colFirst"><code>private final <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a></code></td>
                                             <th class="colSecond" scope="row"><code><a href=../cache/CachingTaskError.html#message>message</a></code></th>
                                             <td class="colLast"></td>
@@ -261,7 +267,7 @@ extends <a href=THEOplayerException.html>THEOplayerException</a>
                                         
                                             <tr class="rowColor">
                                                 <th class="colConstructorName" scope="row"><code><span class="memberNameLink"><a
-                                                        href="#ContentProtectionException(com.theoplayer.android.api.error.ErrorCode,java.lang.String,java.lang.Throwable,java.lang.String,java.lang.Integer,java.lang.String,java.lang.String,java.lang.Integer)">ContentProtectionException</a></span>(<a href=ErrorCode.html>ErrorCode</a> code, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> message, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html>Throwable</a> cause, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> url, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> status, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> statusText, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> response, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> systemCode)</code></th>
+                                                        href="#ContentProtectionException(com.theoplayer.android.api.error.ErrorCode,java.lang.String,java.lang.Throwable,java.lang.String,java.lang.Integer,java.lang.String,java.lang.String,java.lang.Integer,com.theoplayer.android.api.contentprotection.KeySystemId)">ContentProtectionException</a></span>(<a href=ErrorCode.html>ErrorCode</a> code, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> message, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html>Throwable</a> cause, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> url, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> status, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> statusText, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> response, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> systemCode, <a href=../contentprotection/KeySystemId.html>KeySystemId</a> keySystem)</code></th>
                                                 <td class="colLast">Constructs a content-protection exception that can be thrown by the player.</td>
                                             </tr>
                                         
@@ -354,6 +360,14 @@ extends <a href=THEOplayerException.html>THEOplayerException</a>
                                             <td class="colLast">The internal error code from the CDM.</td>
                                         </tr>
                                         
+                                        <tr id="i5" class="rowColor">
+                                            <td class="colFirst"><code>final <a href=../contentprotection/KeySystemId.html>KeySystemId</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=ContentProtectionException.html#getKeySystem()>getKeySystem</a>() </code>
+                                            </th>
+                                            <td class="colLast">The key system that was in use when the error occurred.</td>
+                                        </tr>
+                                        
                                         </tbody>
                                     </table>
                                 </div>
@@ -440,11 +454,11 @@ extends <a href=THEOplayerException.html>THEOplayerException</a>
                                     </li>
                                 </ul>
                                 
-                                <a name="ContentProtectionException(com.theoplayer.android.api.error.ErrorCode,java.lang.String,java.lang.Throwable,java.lang.String,java.lang.Integer,java.lang.String,java.lang.String,java.lang.Integer)"></a>
+                                <a name="ContentProtectionException(com.theoplayer.android.api.error.ErrorCode,java.lang.String,java.lang.Throwable,java.lang.String,java.lang.Integer,java.lang.String,java.lang.String,java.lang.Integer,com.theoplayer.android.api.contentprotection.KeySystemId)"></a>
                                 <ul class="blockList">
                                     <li class="blockList">
                                         <h4>ContentProtectionException</h4>
-                                        <pre>ContentProtectionException(<a href=ErrorCode.html>ErrorCode</a> code, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> message, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html>Throwable</a> cause, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> url, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> status, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> statusText, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> response, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> systemCode)</pre>
+                                        <pre>ContentProtectionException(<a href=ErrorCode.html>ErrorCode</a> code, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> message, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html>Throwable</a> cause, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> url, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> status, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> statusText, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html>String</a> response, <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> systemCode, <a href=../contentprotection/KeySystemId.html>KeySystemId</a> keySystem)</pre>
                                         <div class="block">Constructs a content-protection exception that can be thrown by the player.</div>
                                         
                                     </li>
@@ -559,12 +573,35 @@ extends <a href=THEOplayerException.html>THEOplayerException</a>
                                     <!--   -->
                                 </a>
                                 <ul class=
-                                              "blockListLast"
+                                              "blockList"
                                           >
                                     <li class="blockList">
                                         <h4>getSystemCode</h4>
                                         <pre class="methodSignature"> final <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html>Integer</a> <a href=ContentProtectionException.html#getSystemCode()>getSystemCode</a>()</pre>
                                         <div class="block"><p>The internal error code from the CDM.</p><ul><li><p>Only available when code is <a href=ErrorCode.html#CONTENT_PROTECTION_INTERNAL_ERROR>ErrorCode.CONTENT_PROTECTION_INTERNAL_ERROR</a>.</p></li></ul></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="getKeySystem()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockListLast"
+                                          >
+                                    <li class="blockList">
+                                        <h4>getKeySystem</h4>
+                                        <pre class="methodSignature"> final <a href=../contentprotection/KeySystemId.html>KeySystemId</a> <a href=ContentProtectionException.html#getKeySystem()>getKeySystem</a>()</pre>
+                                        <div class="block"><p>The key system that was in use when the error occurred. (Nullable)</p><ul><li><p><code>null</code> if the key system is unknown.</p></li><li><p>Never <a href=../contentprotection/KeySystemId.html#FAIRPLAY>KeySystemId.FAIRPLAY</a> on Android.</p></li></ul></div>
 
                                         <dl>
 

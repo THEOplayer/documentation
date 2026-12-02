@@ -261,6 +261,14 @@ public interface <span class="typeNameLabel"><a href=ContentProtectionSuccessEve
                                             <td class="colLast">The textual representation of the media-track type.</td>
                                         </tr>
                                         
+                                        <tr id="i1" class="rowColor">
+                                            <td class="colFirst"><code><a href=../../contentprotection/KeySystemId.html>KeySystemId</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=ContentProtectionSuccessEvent.html#getKeySystem()>getKeySystem</a>() </code>
+                                            </th>
+                                            <td class="colLast">The key system of the DRM session that made the keys usable.</td>
+                                        </tr>
+                                        
                                         </tbody>
                                     </table>
                                 </div>
@@ -315,7 +323,7 @@ public interface <span class="typeNameLabel"><a href=ContentProtectionSuccessEve
                                     <!--   -->
                                 </a>
                                 <ul class=
-                                              "blockListLast"
+                                              "blockList"
                                           >
                                     <li class="blockList">
                                         <h4>getMediaTrackType</h4>
@@ -329,6 +337,32 @@ public interface <span class="typeNameLabel"><a href=ContentProtectionSuccessEve
                                         
                                             <dt><span class="returnLabel">Returns:</span></dt>
                                             <dd><p>The textual representation of the media track type. (NonNull)</p></dd>
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="getKeySystem()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockListLast"
+                                          >
+                                    <li class="blockList">
+                                        <h4>getKeySystem</h4>
+                                        <pre class="methodSignature">@<a href=https://developer.android.com/reference/kotlin/androidx/annotation/Nullable.html>Nullable</a>() <a href=../../contentprotection/KeySystemId.html>KeySystemId</a> <a href=ContentProtectionSuccessEvent.html#getKeySystem()>getKeySystem</a>()</pre>
+                                        <div class="block"><p>The key system of the DRM session that made the keys usable. </p><ul><li>Returns <code>null</code> if the key system is unknown. </li><li>Never <a href=../../contentprotection/KeySystemId.html#FAIRPLAY>FAIRPLAY</a> on Android. </li></ul></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+                                            <dt><span class="returnLabel">Returns:</span></dt>
+                                            <dd><p>The key system. (Nullable)</p></dd>
                                         
 
                                         
