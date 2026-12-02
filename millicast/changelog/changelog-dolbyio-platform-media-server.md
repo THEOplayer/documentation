@@ -2,6 +2,41 @@
 
 Updates to Dolby OptiView's Real-time Streaming Platform and Media Server.
 
+## 2026-11-30
+
+### Media Server
+
+{/* 3.11.1 */}
+
+#### Fixes
+
+- Patched third-party tools to newly released versions.
+
+## 2026-11-26
+
+### Media Server
+
+{/* 3.11.0 */}
+
+#### Features
+
+- Improved resilience during Redis failover.
+
+#### Fixes
+
+- Faster video-quality recovery after temporary network loss.
+- General scalability, stability and reliability improvements.
+
+## 2026-11-24
+
+### Media Server
+
+{/* 3.10.1 */}
+
+#### Fixes
+
+- Applied security updates to the media server images.
+
 ## 2026-11-18
 
 ### Media Server

@@ -37,6 +37,8 @@ A template is a preset, not a live link. When a break is scheduled from a templa
 2. The break records the source `templateId` as provenance.
 3. There is **no synchronization afterwards**. Editing or deleting the template later does not change breaks that were already created from it — they keep their copied configuration.
 
+The breaks of an [interval rule](./interval-rules.mdx) on a VOD channel are the exception: every channel sync rebuilds them from the template as it is then, and removes them when the template no longer exists. See [When changes take effect](./interval-rules.mdx#when-changes-take-effect).
+
 ## Scheduling a break from a template
 
 Templates are used throughout the system to schedule breaks:

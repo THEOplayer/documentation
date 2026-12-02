@@ -90,6 +90,10 @@ curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/1f7f3a5a-9c2e-4a
 
 Ad targeting parameters (`assetParameters`) are part of the assets. Set them on the template assets when they are the same for every break. To set them for a single break, pass a `variant` override that contains the assets with their `assetParameters`. See [Ad targeting parameters](./templates.mdx#ad-targeting-parameters) on the Templates page for an example.
 
+### Breaks from an interval rule
+
+An [interval rule](./interval-rules.mdx) creates breaks for you from a template: every N seconds across a VOD asset, or at an interval or on a recurring schedule on a `wallclock` channel. Its breaks fill around the channel's other breaks. See [Interval Rules](./interval-rules.mdx).
+
 ### Breaks during an event
 
 An [event](./events.mdx) is a time window on your channel, such as a live game or a show. You do not attach a break to an event: an event lists the breaks whose start falls inside its window, plus all [event-triggered breaks](#event-based-triggers), so a break scheduled during the event shows up under it automatically. See [Breaks under an event](./events.mdx#breaks-under-an-event) for the exact rules.
@@ -488,7 +492,7 @@ The selection rules match [Variants](#variants): an entry without `targeting` is
 
 A slate is an image or a video that the player shows during the part of a break that no ad covers. Ad servers do not always fill a break completely. Without a slate, the player returns to your content early, and viewers see whatever your stream shows during the break. With a slate, every break is covered from its start to its end.
 
-The slate is set on the [channel](./channels.mdx#slate) and applies to every break of that channel. See [Set up a slate](../how-to-guides/set-up-a-slate.mdx) for how to prepare the media and configure it.
+The [channel's slate setting](./channels.mdx#slate) controls whether a slate is available for its breaks. The channel can use a slate saved by the organization, follow the organization default, or use its own asset. See [Set up a slate](../how-to-guides/set-up-a-slate.mdx) for how to prepare the media and configure it.
 
 ### When the slate plays
 
