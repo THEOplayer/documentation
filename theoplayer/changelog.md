@@ -63,10 +63,6 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
 
 ### Roku
 
-#### ✨ Features
-
-- Added a PZ bypass to the MediaKind connector for endpoints with a `dolby-ads` ad system.
-
 #### ⚡ Improvements
 
 - Removed the use of the deprecated `InitClientCertificates()` function.
