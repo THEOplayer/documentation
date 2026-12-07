@@ -46,7 +46,13 @@
             <a class="nav-group-name-link" href="Classes.html">Classes</a>
             <ul class="nav-group-tasks">
               <li class="nav-group-task">
+                <a class="nav-group-task-link" href="Classes/MillicastActiveEvent.html">MillicastActiveEvent</a>
+              </li>
+              <li class="nav-group-task">
                 <a class="nav-group-task-link" href="Classes/MillicastErrorEvent.html">MillicastErrorEvent</a>
+              </li>
+              <li class="nav-group-task">
+                <a class="nav-group-task-link" href="Classes/MillicastInactiveEvent.html">MillicastInactiveEvent</a>
               </li>
               <li class="nav-group-task">
                 <a class="nav-group-task-link" href="Classes/MillicastIntegrationFactory.html">MillicastIntegrationFactory</a>
@@ -104,6 +110,18 @@
 <h4 id='listen-to-error-events' class='heading'>Listen to error events</h4>
 <pre class="highlight swift"><code><span class="n">millicastIntegration</span><span class="o">.</span><span class="nf">addEventListener</span><span class="p">(</span><span class="nv">type</span><span class="p">:</span> <span class="kt">MillicastEventTypes</span><span class="o">.</span><span class="kt">ERROR</span><span class="p">)</span> <span class="p">{</span> <span class="n">errorEvent</span> <span class="k">in</span>
     <span class="nf">print</span><span class="p">(</span><span class="n">errorEvent</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<h4 id='listen-to-source-activity-events' class='heading'>Listen to source activity events</h4>
+
+<p>A stream has one or more sources. <code>ACTIVE</code> is dispatched when a source starts being published and <code>INACTIVE</code> when it stops. <code>sourceId</code> is <code>nil</code> for the main source.</p>
+
+<p>While the source that is being played is inactive, the player dispatches <code>PlayerEventTypes.WAITING</code>, keeps showing the last frame and remains unpaused. It dispatches <code>PlayerEventTypes.PLAYING</code> when playback continues after the source becomes active again.</p>
+<pre class="highlight swift"><code><span class="n">millicastIntegration</span><span class="o">.</span><span class="nf">addEventListener</span><span class="p">(</span><span class="nv">type</span><span class="p">:</span> <span class="kt">MillicastEventTypes</span><span class="o">.</span><span class="kt">ACTIVE</span><span class="p">)</span> <span class="p">{</span> <span class="n">activeEvent</span> <span class="k">in</span>
+    <span class="nf">print</span><span class="p">(</span><span class="s">"Source is active: </span><span class="se">\(</span><span class="n">activeEvent</span><span class="o">.</span><span class="n">sourceId</span> <span class="p">??</span> <span class="s">"main"</span><span class="se">)</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">millicastIntegration</span><span class="o">.</span><span class="nf">addEventListener</span><span class="p">(</span><span class="nv">type</span><span class="p">:</span> <span class="kt">MillicastEventTypes</span><span class="o">.</span><span class="kt">INACTIVE</span><span class="p">)</span> <span class="p">{</span> <span class="n">inactiveEvent</span> <span class="k">in</span>
+    <span class="nf">print</span><span class="p">(</span><span class="s">"Source is inactive: </span><span class="se">\(</span><span class="n">inactiveEvent</span><span class="o">.</span><span class="n">sourceId</span> <span class="p">??</span> <span class="s">"main"</span><span class="se">)</span><span class="s">"</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre>
 

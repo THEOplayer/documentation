@@ -110,6 +110,11 @@ var pathtoroot = "../../../../../";
                             
                             <code>com.theoplayer.android.api.Integration</code>
                             
+                            ,
+                            
+                            
+                            <code>com.theoplayer.android.api.event.EventDispatcher</code>
+                            
                             
                         </dd>
                     </dl>
@@ -118,9 +123,9 @@ var pathtoroot = "../../../../../";
                     <pre class="wrap-overflow">
 
 public interface <span class="typeNameLabel"><a href=MillicastIntegration.html>MillicastIntegration</a></span>
- implements <a href=../Integration.html>Integration</a>
+ implements <a href=../Integration.html>Integration</a>, <a href=../event/EventDispatcher.html>EventDispatcher</a>&lt;<a href=event/MillicastEvent.html>MillicastEvent</a>&lt;?&gt;&gt;
                     </pre>
-                    <div class="block"><p>An integration for playing Dolby Millicast streams inside THEOplayer.</p></div>
+                    <div class="block"><p>An integration for playing Dolby Millicast streams inside THEOplayer.</p><p>Dispatches the events in <a href=event/MillicastEventTypes.html>MillicastEventTypes</a>.</p></div>
 
                     <dl>
 
@@ -258,6 +263,12 @@ public interface <span class="typeNameLabel"><a href=MillicastIntegration.html>M
                                         </a>
                                             <h3>Methods inherited from class&nbsp;com.theoplayer.android.api.Integration</h3>
                                             <code>getType</code></li>
+                                 
+                                    <li class="blockList"><a id="methods.inherited.from.class.com.theoplayer.android.api.event.EventDispatcher">
+                                            <!--   -->
+                                        </a>
+                                            <h3>Methods inherited from class&nbsp;com.theoplayer.android.api.event.EventDispatcher</h3>
+                                            <code>addEventListener, removeEventListener</code></li>
                                  
                                     <li class="blockList"><a id="methods.inherited.from.class.java.lang.Object">
                                         <!--   -->

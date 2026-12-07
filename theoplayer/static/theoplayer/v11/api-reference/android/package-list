@@ -12,6 +12,7 @@ $dokka.location:com.theoplayer.android.api.event.player.theolive/TheoLiveEventTy
 $dokka.location:com.theoplayer.android.api.event.player/PlayerEventTypes.Identifiers///PointingToDeclaration/com/theoplayer/android/api/event/player/PlayerEventTypes.Identifiers.html
 $dokka.location:com.theoplayer.android.api.latency/LatencyConfiguration.Builder///PointingToDeclaration/com/theoplayer/android/api/latency/LatencyConfiguration.Builder.html
 $dokka.location:com.theoplayer.android.api.latency/SourceLatencyConfiguration.Builder///PointingToDeclaration/com/theoplayer/android/api/latency/SourceLatencyConfiguration.Builder.html
+$dokka.location:com.theoplayer.android.api.millicast.event/MillicastEventTypes.Identifiers///PointingToDeclaration/com/theoplayer/android/api/millicast/event/MillicastEventTypes.Identifiers.html
 $dokka.location:com.theoplayer.android.api.pip/PipConfiguration.Builder///PointingToDeclaration/com/theoplayer/android/api/pip/PipConfiguration.Builder.html
 $dokka.location:com.theoplayer.android.api.player.track.texttrack.cue/DateRangeCue.CustomAttributes///PointingToDeclaration/com/theoplayer/android/api/player/track/texttrack/cue/DateRangeCue.CustomAttributes.html
 $dokka.location:com.theoplayer.android.api.player.track.texttrack.id3/ID3Frame.AttachedPicture///PointingToDeclaration/com/theoplayer/android/api/player/track/texttrack/id3/ID3Frame.AttachedPicture.html
@@ -107,6 +108,7 @@ com.theoplayer.android.api.integration
 com.theoplayer.android.api.latency
 com.theoplayer.android.api.metrics
 com.theoplayer.android.api.millicast
+com.theoplayer.android.api.millicast.event
 com.theoplayer.android.api.network
 com.theoplayer.android.api.network.http
 com.theoplayer.android.api.pip
