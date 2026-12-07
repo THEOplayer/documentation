@@ -9,6 +9,36 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
 - [Version 5.x and 6.x](https://optiview.dolby.com/docs/theoplayer/v6/changelog/)
 - [Version 2.x, 3.x and 4.x](https://optiview.dolby.com/docs/theoplayer/v4/changelog/)
 
+## 🚀 11.17.1 (2026/12/07)
+
+### Web
+
+#### ✨ Features
+
+- Added `active` and `inactive` events to `player.millicast`, which are dispatched when a source of an OptiView Real-time Streaming (Millicast) stream starts or stops broadcasting.
+
+#### 🐛 Issues
+
+- Fixed an issue on iOS Safari where CMCD playback states and the session end were not reported when the page was hidden or closed, because the browser does not fire beforeunload there.
+
+### Android
+
+#### ✨ Features
+
+- Added `active` and `inactive` events to the OptiView Real-time Streaming (Millicast) integration, which are dispatched through `player.millicast` when a source of an OptiView Real-time stream starts or stops broadcasting. The player now dispatches a `waiting` event when the sources of all enabled tracks have stopped broadcasting.
+
+### iOS
+
+#### ✨ Features
+
+- Added the `ACTIVE` and `INACTIVE` events to `MillicastEventTypes`, which are dispatched by the OptiView Real-time Streaming (Millicast) integration when a source of an OptiView Real-time stream starts or stops broadcasting. The player now dispatches a `waiting` event when the source that is being played has stopped broadcasting, and a `playing` event when it resumes.
+
+#### 🐛 Issues
+
+- Fixed an issue where `ads.currentAdBreak` still returned the ending ad break during `AD_BREAK_END` events, for ad integrations registered with `registerServerSideIntegration` or `registerClientSideIntegration`.
+- Fixed an issue where pausing an OptiView Real-time stream while playback was starting still dispatched a `playing` event before the `pause` event.
+- Fixed an issue where the player could crash when it was destroyed, or when `ABRConfiguration.preferredMaximumResolution` was changed, after an OptiView Real-time stream was stopped.
+
 ## 🚀 11.17.0 (2026/12/01)
 
 ### Web
