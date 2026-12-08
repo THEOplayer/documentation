@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.18.0] - 2026-12-08
+
+- Improved the picture quality of interlaced ingests
+- Fixed channels with an RTMP ingest that nothing is published to alternating between ingesting and
+  waiting, which kept them from stopping after their ingest timeout
+- Fixed channels using more and more memory and CPU until they restarted, every few hours, when their
+  ingest announced an audio track but sent no audio for it, or stopped sending it midway
+
 ## [11.17.0] - 2026-11-25
 
 - Fixed HLS video segments running far longer than the target duration after the ingest stalled and
