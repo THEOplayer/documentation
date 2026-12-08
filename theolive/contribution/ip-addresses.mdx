@@ -3,39 +3,71 @@ sidebar_position: 6
 sidebar_label: IP addresses
 sidebar_custom_props:
   icon: 🧱
-description: The IP addresses OptiView Live connects from for ingest and restreams, to allowlist on your firewall.
+description: The IP addresses OptiView Live uses for ingest and restreams, to allowlist on your firewall.
 ---
 
 # IP addresses
 
-If OptiView Live pulls your stream from an encoder or media server behind a firewall, or pushes restreams to a destination behind one, that firewall
-has to let OptiView Live in. OptiView Live publishes the IP addresses it connects from in a JSON file:
+If your encoder, media server or restream destination sits behind a firewall, it has to let OptiView Live through. OptiView Live publishes the IP
+addresses it uses for ingest and restreams in a JSON file:
 
 **[https://ip-ranges.optiview.dolby.com/live.json](https://ip-ranges.optiview.dolby.com/live.json)**
 
-Allow inbound connections from these addresses: OptiView Live connects from them for pull ingests, where it calls your RTMP server or SRT listener,
-and for restreams it pushes to your destinations.
+Each entry's service identifies the direction:
 
-Push ingests from your encoders and restreams you pull from OptiView Live connect to the hostname in the URL OptiView Live gives you. Its addresses
-aren't listed: if your firewall restricts outbound connections, allow that hostname, for RTMP on 1935/TCP, RTMPS on 443/TCP and SRT on 9000/UDP.
+| `service`               | What it is                                                                                                                                                  | Rule on your firewall                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `OPTIVIEW_LIVE_EGRESS`  | An address OptiView Live connects from: pull ingests, where OptiView Live calls your RTMP server or SRT listener, and restreams pushed to your destinations | Allow inbound connections from it                                                         |
+| `OPTIVIEW_LIVE_INGRESS` | An address your equipment connects to: push ingests from your encoders, and restreams you pull from OptiView Live                                           | Allow outbound connections to it: RTMP on 1935/TCP, RTMPS on 443/TCP and SRT on 10000/UDP |
+
+A region can list more than one address per service. An address can appear before OptiView Live starts using it, so allow every listed address.
 
 ## Format
 
+The file follows the format of [AWS's `ip-ranges.json`](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-syntax.html).
+
 ```json
 {
-  "createDate": "2026-11-24T15:16:15Z",
+  "createDate": "2026-12-08-00-00-00",
+  "ipv6_prefixes": [],
   "prefixes": [
-    { "direction": "egress", "ip_prefix": "92.5.21.119/32", "region": "oke-prd-eu-frankfurt-1" },
-    { "direction": "egress", "ip_prefix": "130.162.181.227/32", "region": "oke-prd-uk-london-1" }
+    {
+      "ip_prefix": "130.162.181.227/32",
+      "network_border_group": "oke-prd-uk-london-1",
+      "region": "oke-prd-uk-london-1",
+      "service": "OPTIVIEW_LIVE_EGRESS"
+    },
+    {
+      "ip_prefix": "84.8.154.167/32",
+      "network_border_group": "oke-prd-uk-london-1",
+      "region": "oke-prd-uk-london-1",
+      "service": "OPTIVIEW_LIVE_EGRESS"
+    },
+    {
+      "ip_prefix": "130.162.173.149/32",
+      "network_border_group": "oke-prd-uk-london-1",
+      "region": "oke-prd-uk-london-1",
+      "service": "OPTIVIEW_LIVE_INGRESS"
+    },
+    {
+      "ip_prefix": "143.47.231.95/32",
+      "network_border_group": "oke-prd-uk-london-1",
+      "region": "oke-prd-uk-london-1",
+      "service": "OPTIVIEW_LIVE_INGRESS"
+    }
   ],
-  "syncToken": "1795533375"
+  "syncToken": "1796688000"
 }
 ```
 
-- `ip_prefix`: the address range in CIDR notation. A single IPv4 address is a `/32`.
+- `syncToken`: Unix time as a string. It and `createDate` change whenever the list changes.
+- `createDate`: the UTC time the list changed, in `YYYY-MM-DD-hh-mm-ss` format.
+- `prefixes`: IPv4 entries with `ip_prefix`, `region`, `network_border_group` and `service`.
+- `ipv6_prefixes`: IPv6 entries with `ipv6_prefix`, `region`, `network_border_group` and `service`. This array is always present and is empty when there are no IPv6 entries.
+- `ip_prefix` or `ipv6_prefix`: the address range in CIDR notation. A single IPv4 address is a `/32`.
 - `region`: the region's identifier in the OptiView Live API. An address that serves several regions is listed once for each of them.
-- `direction`: always `egress`, an address OptiView Live connects from.
-- `syncToken` (Unix time, as a string) and `createDate` change whenever the list changes.
+- `network_border_group`: the same value as `region`.
+- `service`: one of the values in the table above.
 
 The file is served as compact JSON on a single line; the example above is formatted for reading.
 
@@ -48,7 +80,7 @@ For example, to list the addresses OptiView Live connects from in one region:
 
 ```bash
 curl -s https://ip-ranges.optiview.dolby.com/live.json \
-  | jq -r '.prefixes[] | select(.region == "oke-prd-uk-london-1" and .direction == "egress") | .ip_prefix'
+  | jq -r '.prefixes[] | select(.region == "oke-prd-uk-london-1" and .service == "OPTIVIEW_LIVE_EGRESS") | .ip_prefix'
 ```
 
 ## Regions without entries
