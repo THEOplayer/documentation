@@ -27,7 +27,7 @@ curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels' \
   }'
 ```
 
-The `streamType` and the `timebase` are set when you create the channel and cannot be changed afterwards. Create one VOD channel per asset, or per group of assets that share the same break positions.
+The `timebase` is set when you create the channel and cannot be changed afterwards. Create one VOD channel per asset, or per group of assets that share the same break positions. If you already monetized the content as a live `wallclock` channel, you can convert that channel to VOD once the stream ends — see [Convert a live channel to VOD](../../how-to-guides/convert-live-channel-to-vod.mdx).
 
 ## Schedule breaks
 
@@ -103,10 +103,11 @@ Each ad source has its own page with everything you need for VOD: the break setu
 
 ## Related resources
 
-| Resource                                            | Description                                             |
-| --------------------------------------------------- | ------------------------------------------------------- |
-| [Breaks](../../concepts/breaks.mdx)                 | Event triggers, controls, layouts, and the asset model. |
-| [Channels](../../concepts/channels.mdx)             | Stream type and timebase.                               |
-| [Interval Rules](../../concepts/interval-rules.mdx) | Place breaks at an interval across the asset.           |
-| [Break Manifest](../../concepts/break-manifest.mdx) | How breaks are delivered to players.                    |
-| [Live](../live/index.mdx)                           | Monetize live streams instead.                          |
+| Resource                                                                             | Description                                                        |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| [Breaks](../../concepts/breaks.mdx)                                                  | Event triggers, controls, layouts, and the asset model.            |
+| [Channels](../../concepts/channels.mdx)                                              | Stream type and timebase.                                          |
+| [Interval Rules](../../concepts/interval-rules.mdx)                                  | Place breaks at an interval across the asset.                      |
+| [Break Manifest](../../concepts/break-manifest.mdx)                                  | How breaks are delivered to players.                               |
+| [Convert a live channel to VOD](../../how-to-guides/convert-live-channel-to-vod.mdx) | Turn a finished live channel into a VOD channel for its recording. |
+| [Live](../live/index.mdx)                                                            | Monetize live streams instead.                                     |

@@ -1,0 +1,122 @@
+---
+sidebar_position: 4.8
+---
+
+# Convert a live channel to VOD
+
+After a live event ends, you can turn its live [channel](../concepts/channels.mdx) into a [VOD](../workflows/vod/index.mdx) channel so the recording keeps the breaks that ran during the live stream.
+
+Use this when your recording preserves the live stream's wallclock timeline (`EXT-X-PROGRAM-DATE-TIME` in HLS, or `availabilityStartTime` and the segment timeline in DASH). Because the channel keeps its `id`, `wallclock` timebase, and positioned breaks, the recording plays the same breaks at the same moments without recreating the channel or its breaks.
+
+:::note[Regional domains]
+The examples below use the US region (`https://us.ads.optiview.dolby.com`). For the EU region, replace `us.` with `eu.` (`https://eu.ads.optiview.dolby.com`).
+:::
+
+## Before you start
+
+- **The live stream has ended** and its recording keeps the original wallclock timeline.
+- **The channel uses the `wallclock` [timebase](../concepts/channels.mdx#timebase).** Live channels on another timebase cannot be converted.
+- **Live-to-VOD conversion is enabled for your organization.** If you do not see **Convert to VOD** in the Dashboard or the API returns `403`, contact Dolby OptiView support to enable it for your organization.
+
+:::caution[One-way conversion]
+Converting a live channel to VOD cannot be undone. A VOD channel cannot be turned back into a live channel.
+:::
+
+## What changes on conversion
+
+The channel keeps its `id` and `timebase`, switches to `streamType: "vod"`, and serves a VOD [Break Manifest](../concepts/break-manifest.mdx) with all playable breaks upfront and no polling interval.
+
+| Live setting or resource                                                                                             | After conversion to VOD                                                                                                                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Breaks with a start time and event-triggered breaks                                                                  | Kept at their wallclock positions with their status (pre-rolls, mid-rolls, post-rolls, and pause ads).                                                                                                                                                        |
+| Breaks without a start time (`CUED` or awaiting vendor preparation)                                                  | Deleted, because they never reached a player.                                                                                                                                                                                                                 |
+| Google Ad Manager pod breaks                                                                                         | Set to **`INACTIVE`** (failed pods keep `ERROR`). Kept with their `id` for reporting, omitted from the Break Manifest, cannot be edited, and can be deleted. They no longer occupy their position, so new, detected, or interval breaks can take their place. |
+| [Break detection](../concepts/marker-detection.mdx)                                                                  | Live detection stops (`detectionState` becomes `STOPPED`). Origins and marker rules are kept: running a VOD detection sync scans the recording and updates detected breaks by position.                                                                       |
+| [Interval rules](../concepts/interval-rules.mdx)                                                                     | Kept, since live rules are valid VOD `wallclock` rules, and automatic live scheduling stops. Syncing `intervalRules` places breaks across the recording once the asset's start and duration are known.                                                        |
+| [Events](../concepts/events.mdx) and channel [integrations](../integrations/index.mdx)                               | Kept without effect. VOD channels ignore them and reject creating new ones.                                                                                                                                                                                   |
+| Live delivery settings (`dvrWindowMs`, `liveOffsetMs`, `pollingIdleSeconds`, `pollingActiveSeconds`, `adPrefetchMs`) | Kept as stored, unused by the VOD Break Manifest.                                                                                                                                                                                                             |
+
+:::warning[Syncing interval rules before asset bounds are known]
+On a VOD `wallclock` channel, interval rules need the recording's `assetStart` and `assetDurationMs`. Running a sync with `intervalRules` enabled before those values are set on the channel or measurable on a VOD origin removes existing interval breaks. See [Asset duration and start](../concepts/interval-rules.mdx#asset-duration-and-start).
+:::
+
+## Convert in the Dashboard
+
+1. In the OptiView Unified Dashboard, open **Ads → Live Channels** and select the channel.
+2. On the **Overview** tab, click **Convert to VOD** on the **Channel details** card.
+3. Review the summary of what stays and what stops, then click **Convert to VOD** to confirm.
+
+The channel opens directly in its VOD view and now appears under **Ads → VOD Assets**. Live-only tabs and settings are removed, and any Google Ad Manager pod breaks from the live stream appear as **Inactive** (kept for reporting, without **Edit**).
+
+If you plan to run [interval rules](../concepts/interval-rules.mdx) or VOD [break detection](../concepts/marker-detection.mdx) on the recording, add the recording as an [origin](../concepts/origins.mdx) and sync it, or set the recording's start and duration on the **Asset** card.
+
+## Convert with the Ads API
+
+Send a `POST` request to `/api/v1/channels/{channelId}/streamType` with `"streamType": "vod"`. Updating a channel with `PATCH /api/v1/channels/{channelId}` does not change `streamType`.
+
+```bash
+curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/<channel-id>/streamType' \
+  -u "$ADS_API_KEY:$ADS_API_SECRET" \
+  -H 'Content-Type: application/json' \
+  -H 'X-Org-ID: <org-id>' \
+  -d '{
+    "streamType": "vod"
+  }'
+```
+
+The endpoint returns `200` with the updated channel (`"streamType": "vod"` and `"detectionState": "STOPPED"`).
+
+### Set asset bounds and sync on conversion
+
+You can optionally include the recording's `assetStart` (ISO 8601 timestamp with offset) and `assetDurationMs` (milliseconds), and queue a VOD channel sync in the same request:
+
+```bash
+curl -X POST 'https://us.ads.optiview.dolby.com/api/v1/channels/<channel-id>/streamType' \
+  -u "$ADS_API_KEY:$ADS_API_SECRET" \
+  -H 'Content-Type: application/json' \
+  -H 'X-Org-ID: <org-id>' \
+  -d '{
+    "streamType": "vod",
+    "assetStart": "2026-12-01T18:00:00Z",
+    "assetDurationMs": 5400000,
+    "sync": {
+      "profiles": false,
+      "breakDetection": false,
+      "intervalRules": true
+    }
+  }'
+```
+
+- **`assetStart`** and **`assetDurationMs`** — optional. Set them when you know the recording's start time and duration, or omit them to let a channel sync measure them from your VOD origin.
+- **`sync`** — optional. Queues a background sync right after the conversion succeeds, with the same options as `POST /api/v1/channels/{channelId}/sync` (`profiles`, `breakDetection`, and `intervalRules`, each defaulting to `true` when `sync` is provided).
+
+### Common error responses
+
+| Status | Cause                                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------------------ |
+| `400`  | The channel does not use the `wallclock` timebase, `streamType` is not `"vod"`, or an asset/sync field is invalid. |
+| `403`  | Live-to-VOD conversion is not enabled for the organization.                                                        |
+| `404`  | The channel was not found.                                                                                         |
+| `409`  | The channel is already a VOD channel.                                                                              |
+
+## Playing the recording
+
+Because the channel keeps its `id`, its [Break Manifest](../concepts/break-manifest.mdx) URL stays the same:
+
+```text
+GET /manifest/v1/:orgId/channels/:channelId
+```
+
+Once converted, that URL serves a VOD Break Manifest: `timebase` stays `wallclock`, `polling` is omitted, and all playable breaks are returned upfront. Point your player at the VOD recording with the same Break Manifest URL and your existing [OptiView Ads SDK](../player-integration/optiview-ads-sdk/index.mdx) setup — the player fetches the manifest once and schedules each break against the recording's wallclock timeline.
+
+Changes you make to the channel's breaks after conversion take effect for viewers who start playback afterwards.
+
+## Related resources
+
+| Resource                                         | Description                                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| [VOD](../workflows/vod/index.mdx)                | Monetize on-demand assets, seeking, and snapback.                                    |
+| [Live](../workflows/live/index.mdx)              | Monetize live streams before conversion.                                             |
+| [Channels](../concepts/channels.mdx)             | Stream type, timebase, and channel settings.                                         |
+| [Breaks](../concepts/breaks.mdx#break-lifecycle) | Break states, including `INACTIVE`.                                                  |
+| [Interval Rules](../concepts/interval-rules.mdx) | Asset duration and start, and how interval rules behave on VOD `wallclock` channels. |
