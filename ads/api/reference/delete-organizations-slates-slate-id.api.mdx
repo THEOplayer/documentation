@@ -1,0 +1,40 @@
+---
+id: delete-organizations-slates-slate-id
+title: 'Delete /organizations/slates/{slateId}'
+description: 'Delete a slate, also while channels use it: channels that use it by `slateId` serve no slate until they use another one, and channels using the default serve none until another slate is the default.'
+sidebar_label: 'Delete /organizations/slates/{slateId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVE1v2zAM/SsCTy2gJuuwk28B2kOwAS26j0sQoIrFxEIdSRXptJ7h/z5QdlI3Q7H7Trblx0fyPVIdWKQyucgueCjgBmtkVEZRbRi1MjUF9VK5GlVZGe+xJtUQKsfF2wFXhsdTtWnVY45d2kdFmA6ofBjYVOPZ1YorbDPa+MAVJhW8JPJ2msH5nQCVxa1paj4x+SPLMXhgdjRFz0BDNMnskTERFKsOqKxwb6DogNuIUABxcn4HvQYnfUfDFWjwZp9/Dg2AhoTPjUtooeDUoD5Ta2nRs9s6aWKbK8iRM+jXEkoxeEKSrJ8/fZHHudhDcw8jEvpeQ4iYjACWFgqw2Y+rkHbGu9/5nK5ykvGRq2SzkzbhbgqDtYY9chXeeLIuXEEBcxPd/HA9f0c8H4jn3cjcgwbCskmO26zixpArF40wrNYaQtpJkau1tHsEfhelh6Yn8JPuFXMU2oyCYsDAubCL+6V6wlZdNIRJTLnMA0JYJmR1EQ3RS0j2ciYGjmWcUpjovmILo7MVGovpzdtXEfPK2b9yTsVT7uTsLLvi/DbkFI5rYbmL7H45fFELS2pxvwQNB0w0MB2upawYiPfGS9SYelyuf4v+rrAOyuAZPf9P6zlaxfjK81gb50WxJtXS7jCiK/FRZL2GbPFksPWwoPJSHJdgraEKxBLXdRtD+DPVfS/Hzw2mdhjYg0nObMTAVQfWkbxbKLampvPdnqp+8TDeApfqw43/oKXjSHqZx4OpG/kCDU/YTu6Zft1PdvXm9tvtj1vo+z8dj/NU
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /organizations/slates/{slateId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/organizations/slates/{slateId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete a slate, also while channels use it: channels that use it by `slateId` serve no slate until they use another one, and channels using the default serve none until another slate is the default.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'slateId', required: true, description: 'Identifier of the slate.' }]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

@@ -1,0 +1,192 @@
+---
+id: get-channels-channel-id-origins-origin-id-history
+title: 'Get /channels/{channelId}/origins/{originId}/history'
+description: 'List the break detection poll history of an origin, newest first: one entry per manifest or playlist fetched, with its outcome, HTTP status, timings and the values derived from it. Kept for the organization originPollRetentionHours.'
+sidebar_label: 'Get /channels/{channelId}/origins/{originId}/history'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /channels/{channelId}/origins/{originId}/history'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/channels/{channelId}/origins/{originId}/history'} context={'endpoint'}></MethodEndpoint>
+
+List the break detection poll history of an origin, newest first: one entry per manifest or playlist fetched, with its outcome, HTTP status, timings and the values derived from it. Kept for the organization originPollRetentionHours.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+    { schema: { type: 'string' }, in: 'path', name: 'originId', required: true, description: 'Identifier of the origin.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    at: { type: 'string', description: 'When the break detection worker started the poll, as an ISO 8601 datetime string.' },
+                    state: { type: 'string', enum: ['ONLINE', 'OFFLINE', 'ERROR'], description: 'Outcome of a detection poll of an origin.' },
+                    error: {
+                      description: 'Why the poll failed; absent when `state` is `ONLINE`.',
+                      type: 'object',
+                      properties: {
+                        reason: {
+                          type: 'string',
+                          enum: ['TIMEOUT', 'NETWORK', 'HTTP', 'PARSE', 'UNSUPPORTED', 'NOT_VOD'],
+                          description: 'Why a detection poll failed.',
+                        },
+                        message: { type: 'string', description: 'Error detail, e.g. the HTTP status line or the parser message.' },
+                      },
+                      required: ['reason', 'message'],
+                      additionalProperties: false,
+                    },
+                    requests: {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          at: { type: 'string', description: 'When the break detection worker fetched the file, as an ISO 8601 datetime string.' },
+                          kind: {
+                            type: 'string',
+                            enum: ['MANIFEST', 'PLAYLIST'],
+                            description:
+                              'What was fetched: the manifest at the origin URL (DASH MPD, HLS multivariant playlist) or an HLS media playlist.',
+                          },
+                          file: { type: 'string', description: 'File name of the fetched manifest or playlist, without path or query.' },
+                          state: { type: 'string', enum: ['ONLINE', 'OFFLINE', 'ERROR'], description: 'Outcome of a detection poll of an origin.' },
+                          error: {
+                            type: 'object',
+                            properties: {
+                              reason: {
+                                type: 'string',
+                                enum: ['TIMEOUT', 'NETWORK', 'HTTP', 'PARSE', 'UNSUPPORTED', 'NOT_VOD'],
+                                description: 'Why a detection poll failed.',
+                              },
+                              message: { type: 'string', description: 'Error detail, e.g. the HTTP status line or the parser message.' },
+                            },
+                            required: ['reason', 'message'],
+                            additionalProperties: false,
+                            description: 'Why the fetch failed; absent when `state` is `ONLINE`.',
+                          },
+                          httpStatus: { description: 'HTTP status of the response; absent when no response arrived.', type: 'number' },
+                          responseTimeMs: { description: 'Milliseconds until the response headers arrived.', type: 'number' },
+                          downloadTimeMs: { description: 'Milliseconds until the whole body was downloaded.', type: 'number' },
+                        },
+                        required: ['at', 'kind', 'file', 'state'],
+                        additionalProperties: false,
+                      },
+                      description:
+                        'Every file the poll fetched, in order (HLS: the multivariant playlist, then the media playlist it follows; DASH: the MPD). The last one decides the outcome.',
+                    },
+                    derivedLiveOffsetMs: {
+                      description:
+                        'Live offset derived from the manifest, in milliseconds: how far a player following it trails wall-clock time (edge lag plus the hold-back the manifest prescribes). Absent when the manifest carries no timing to derive it from.',
+                      type: 'number',
+                    },
+                    derivedDvrWindowMs: {
+                      description:
+                        'DVR window derived from the manifest, in milliseconds: the HLS playlist duration or the DASH `timeShiftBufferDepth`. On a VOD asset this is the asset duration.',
+                      type: 'number',
+                    },
+                    markersDetected: {
+                      description:
+                        'Ad markers the manifest advertised (HLS `CUE-OUT`/`DATERANGE`, DASH `Event`), before rule matching. Absent when the manifest was not parsed.',
+                      type: 'integer',
+                      minimum: -9007199254740991,
+                      maximum: 9007199254740991,
+                    },
+                    markersSkipped: {
+                      description:
+                        'Marker-shaped lines and events that did not become a marker: not an ad-out cue (DASH ad-in, cancel, splice-null), malformed, or no resolvable start. Absent when the manifest was not parsed.',
+                      type: 'integer',
+                      minimum: -9007199254740991,
+                      maximum: 9007199254740991,
+                    },
+                    originId: { type: 'string', description: 'Identifier of the polled origin.' },
+                  },
+                  required: ['at', 'state', 'requests', 'originId'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

@@ -1,0 +1,107 @@
+---
+id: patch-profiles-profile-id
+title: 'Patch /profiles/{profileId}'
+description: 'Update a profile.'
+sidebar_label: 'Patch /profiles/{profileId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJytV99v4zYM/lcEPrWAe233MAzZU9brdsFubdYfG4YiWBmLiXVnS65EN+cF+d8HykriNL0W3S0vtS2K/PiRlL4uQVPIvanZOAsDuK01MilUtXczU9I7yMDTQ0OBf3K6hcEyvhpPGgbsG8ogd5bJsixhXZcmR/F1/CmIwyWEvKAK5YnbmmAAbvqJcoYMau9q8mwoyKrFiuTvLp4PTYX2yBNqnJaktAl1ia0SYzVzXnFBfagpRGBv7BwyqIz9SHbOBQxOV/GXQY0eK2LyAQZ3z+BLm1cZGEFQIxeQJXiQYo104qVPxC7ykSbLZmbIKzfbxbmayOZQOxu63L87OdlP/T3NsClZXSVL+N+oNno/3afwb615aDaYldlk806YWRfrJb6fenxTKVcZhNbm14zchNczCoz8LCCyTQWDO7i4vPn7+q+Ls/P3kMHvt+e38eHq9uJidPELZHB2+dv44/lN/PrzcPTx/D1MniZw3VQV+la5R+rQ5gVaS2VQOXrfGjvv5zBQ98n9vVoUwiHaVklSyjc2ZIrKQOq+w9I3WaDhzXKH5V6ZWVyboSlJrxc3oO+Vs7lMbUKkFhhiqK3tloD7yG5NPk+tlDizTTUlv9cIZ+skF4ULpEoM3GUxM9aEgrQ6yF1Vl8SklfMJ4mGmMMgx0oXBOa2n4EXSflQnamG4cA1vDCPc9cvrrcCOsXxDWs/B6Hrc8XWk8A3OLElvdMyrYKQoPbexLMiMeUE6xnhoqHlTgK4Ikf/YJ3FyUC2c/5xG0zfWSu//J58mKGMF7txTSMyvi/sNrbLxET12HfItnRcdvAM5zbeH8F0qfb9yG4a3vPQz2mCZZIBaGwmM5bjXTzMsw97RfvNaG2cqd42VgZi28Xs8n9IEGN9Lxc2U4f1MuvNsO6W9AXgb1D8L8vT63AlAq+PoJYg76DLIPSGTHvLrN8eNqSgwVrVaFGT3+j956s4Hq0bXl+qH709OlegONpVAEbcxahPVyBujpnMmcixJz0mx263Oq6GflMPotQLYuZb6tPTBvlyiJEPka7y+R7pTGXlxlACGo77MYJyLUoFxWhT3FXHhNvukUUSlDOAYa3P8eHq8dnS83HhaCXbKG2+4jcJnisHkw0b23U0ycH4uSO4mok7WhteiKLpztWe+qUXBXIvbaAWDzmavNMPxSH2mVh00gbyweKik2QLlnlgd1BjCwnl9GEueYGxCYG1+pRaSGCsIdTwpkhz7cuT8/CiWZzfmpZ+jNf9EgnfFyyoD0UtXW1F7/gXlQNiK0B0JOHMRjWGxgMuazR+GFmqogxqOR5DBI/nQBX08jTerC1yh7bkbS5HU14qyA3y51XjPavHECtMXPq5LNDaOiY8XXtcDd0KZwDrtrsauZzIYbHtqkkHhAovtcjnFQLe+XK3k80NDvu364RG9EaEWe0WbIM/6+VOmD/rgKs3NoXpBAX8lkXXNrRT8EctG3iCDz9TuaO/VZJWte0HgdetnHYijG/Gy3b+nlFfZescwz6nmF237wzYe3px9gAym6T+hymnZ5HEh9wsuOrAushJnJn5bQol23uBcbDun8vsXqKipoQ==
+sidebar_class_name: 'patch api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Patch /profiles/{profileId}'}></Heading>
+
+<MethodEndpoint method={'patch'} path={'/api/v1/profiles/{profileId}'} context={'endpoint'}></MethodEndpoint>
+
+Update a profile.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' }]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: { name: { description: 'Human-readable display name for the profile.', type: 'string', minLength: 1 } },
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Unique profile identifier.' },
+              name: { type: 'string', minLength: 1, description: 'Human-readable display name for the profile.' },
+              syncStatus: {
+                type: 'object',
+                properties: {
+                  state: {
+                    type: 'string',
+                    enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                    description:
+                      'Summary over the channels carrying the profile: `RUNNING` while any sync runs, else `QUEUED` while any waits, else `FAILED` if any failed, else `COMPLETED` once a channel was synced, else `NOT_SYNCED`.',
+                  },
+                  percent: {
+                    type: 'number',
+                    description:
+                      'Channels whose last sync finished (completed or failed), as a percentage of the channels carrying the profile; 0 without channels.',
+                  },
+                  channels: {
+                    type: 'object',
+                    properties: {
+                      total: { type: 'number', description: 'Channels carrying the profile.' },
+                      notSynced: { type: 'number', description: 'Channels never synced since the profile was attached.' },
+                      queued: { type: 'number', description: 'Channels whose sync waits for a worker.' },
+                      running: { type: 'number', description: 'Channels whose sync is in progress.' },
+                      completed: { type: 'number', description: 'Channels whose last sync completed.' },
+                      failed: { type: 'number', description: 'Channels whose last sync failed.' },
+                    },
+                    required: ['total', 'notSynced', 'queued', 'running', 'completed', 'failed'],
+                    additionalProperties: false,
+                    description: 'The channels carrying the profile, counted by the state of their last sync of it.',
+                  },
+                },
+                required: ['state', 'percent', 'channels'],
+                additionalProperties: false,
+                description: 'Where the channels carrying the profile stand with their sync of it.',
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the profile was created, as an ISO 8601 datetime string.' },
+              updatedAt: { type: 'string', description: 'Timestamp of the last change to the profile, as an ISO 8601 datetime string.' },
+            },
+            required: ['id', 'name', 'syncStatus', 'createdAt', 'updatedAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

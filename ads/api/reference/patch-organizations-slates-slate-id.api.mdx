@@ -1,0 +1,344 @@
+---
+id: patch-organizations-slates-slate-id
+title: 'Patch /organizations/slates/{slateId}'
+description: 'Update a slate. `assets` is replaced as a whole. Channels using the slate, by `slateId` or as the default, serve the change in their next break manifest.'
+sidebar_label: 'Patch /organizations/slates/{slateId}'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'patch api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Patch /organizations/slates/{slateId}'}></Heading>
+
+<MethodEndpoint method={'patch'} path={'/api/v1/organizations/slates/{slateId}'} context={'endpoint'}></MethodEndpoint>
+
+Update a slate. `assets` is replaced as a whole. Channels using the slate, by `slateId` or as the default, serve the change in their next break manifest.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'slateId', required: true, description: 'Identifier of the slate.' }]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            name: { nullable: true, description: 'Human-readable display name for the slate. Not part of the break manifest.', type: 'string' },
+            minDuration: {
+              nullable: true,
+              description:
+                'Seconds of the break that must remain for the player to start the slate, for channels using this slate without a `minDuration` of their own. Minimum 0; the player uses 5 when omitted.',
+              type: 'number',
+              minimum: 0,
+            },
+            assets: {
+              description:
+                'The slate asset: exactly one static image or video asset (MP4, or an on-demand HLS or DASH presentation), without `duration` since the slate fills the remaining break.',
+              minItems: 1,
+              maxItems: 1,
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  id: {
+                    description:
+                      'Identifies the slate in reporting. Generated when omitted while the slate has no asset stored yet. While it has one, required: its current id updates that slate, another id replaces it with a new one.',
+                    type: 'string',
+                    minLength: 1,
+                  },
+                  mediaType: { type: 'string', enum: ['video', 'image'], description: 'Media type of an asset: `video` or `image`.' },
+                  mimeType: {
+                    description:
+                      'MIME type of the asset media (for example `video/mp4`), when known. Allows the player to determine upfront whether it can play this asset; otherwise it has to try, making asset preparation slower.',
+                    type: 'string',
+                  },
+                  interaction: {
+                    description: 'Optional interaction behavior for the asset, such as a click-through URL.',
+                    type: 'object',
+                    properties: {
+                      clickThrough: {
+                        description: 'Click-through URL opened when the viewer interacts with the ad. Must be a public http(s) URL.',
+                        type: 'string',
+                        format: 'uri',
+                      },
+                    },
+                  },
+                  type: {
+                    type: 'string',
+                    enum: ['static'],
+                    description: 'Asset type discriminator. `static`: a direct content reference such as a media or image URL.',
+                  },
+                  uri: {
+                    anyOf: [
+                      { type: 'string', format: 'uri' },
+                      {
+                        minItems: 1,
+                        type: 'array',
+                        items: {
+                          type: 'object',
+                          properties: {
+                            value: {
+                              type: 'string',
+                              format: 'uri',
+                              description: 'The asset URI for this entry (for example a media or VAST tag URL). Must be a public http(s) URL.',
+                            },
+                            targeting: {
+                              description: 'Optional device targeting that selects when this URI is used.',
+                              type: 'object',
+                              properties: {
+                                deviceType: {
+                                  description:
+                                    'Device type this entry targets. When a break provides several variants, the player selects the one matching the viewer device.',
+                                  type: 'string',
+                                  enum: ['console', 'desktop', 'tablet', 'mobile', 'tv'],
+                                },
+                                platform: {
+                                  description: 'Runtime platform this entry targets.',
+                                  type: 'string',
+                                  enum: ['web', 'android', 'ios', 'tvos', 'roku', 'chromecast'],
+                                },
+                                os: {
+                                  description: 'Operating system this entry targets.',
+                                  type: 'string',
+                                  enum: [
+                                    'android',
+                                    'chromeos',
+                                    'ios',
+                                    'ipados',
+                                    'linux',
+                                    'macos',
+                                    'rokuos',
+                                    'tizen',
+                                    'tvos',
+                                    'vizio',
+                                    'webos',
+                                    'windows',
+                                    'xbox',
+                                  ],
+                                },
+                                osVersion: {
+                                  description:
+                                    'Inclusive range of OS versions this entry targets; requires `os` other than `vizio` or `xbox`. The player compares the device OS version to each bound part by part as integers, over the parts the bound specifies: extra device parts are ignored and a part the device version lacks counts as `0` (a `max` of `3` matches `3.2.1`, a `min` of `6.5` does not match `6.4.9`). A device whose OS version is unknown does not match.',
+                                  type: 'object',
+                                  properties: {
+                                    min: {
+                                      description: 'Lowest OS version this entry targets, inclusive.',
+                                      type: 'string',
+                                      pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                    },
+                                    max: {
+                                      description:
+                                        'Highest OS version this entry targets, inclusive. Compared over the parts it specifies: `3` matches `3.2.1`.',
+                                      type: 'string',
+                                      pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                    },
+                                  },
+                                },
+                              },
+                            },
+                          },
+                          required: ['value'],
+                        },
+                      },
+                    ],
+                    description:
+                      'Location of the static asset: either a single URL string, or an array of URL entries each with optional device targeting. Must be a public http(s) URL.',
+                  },
+                  assetParameters: {
+                    description:
+                      'Optional parameters passed through to the player as a string map, appended as query parameters to the asset URL (to the selected entry when `uri` is an array). Values may contain `$NAME$` macros resolved by the player. Do not set on a signed or tokenized URL, since the added query parameters can invalidate its signature. On create and update: at most 150 parameters; keys up to 128 and values up to 4096 characters.',
+                    type: 'object',
+                    additionalProperties: { type: 'string', maxLength: 4096 },
+                  },
+                },
+                required: ['mediaType', 'type', 'uri'],
+              },
+            },
+            isDefault: {
+              description:
+                "Whether this is the organization's default slate, used by every channel whose slate is enabled without an asset or `slateId` of its own. At most one slate is the default: making one the default takes it from the other. Defaults to `false`.",
+              nullable: true,
+              type: 'boolean',
+            },
+          },
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              minDuration: {
+                description:
+                  'Seconds of the break that must remain for the player to start the slate, for channels using this slate without a `minDuration` of their own. Minimum 0; the player uses 5 when omitted.',
+                type: 'number',
+                minimum: 0,
+              },
+              assets: {
+                minItems: 1,
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', minLength: 1, description: 'Identifies the slate in reporting.' },
+                    mediaType: { type: 'string', enum: ['video', 'image'], description: 'Media type of an asset: `video` or `image`.' },
+                    mimeType: {
+                      description:
+                        'MIME type of the asset media (for example `video/mp4`), when known. Allows the player to determine upfront whether it can play this asset; otherwise it has to try, making asset preparation slower.',
+                      type: 'string',
+                    },
+                    interaction: {
+                      description: 'Optional interaction behavior for the asset, such as a click-through URL.',
+                      type: 'object',
+                      properties: {
+                        clickThrough: {
+                          description: 'Click-through URL opened when the viewer interacts with the ad. Must be a public http(s) URL.',
+                          type: 'string',
+                          minLength: 1,
+                        },
+                      },
+                      additionalProperties: false,
+                    },
+                    type: {
+                      type: 'string',
+                      enum: ['static'],
+                      description: 'Asset type discriminator. `static`: a direct content reference such as a media or image URL.',
+                    },
+                    uri: {
+                      anyOf: [
+                        { type: 'string', minLength: 1 },
+                        {
+                          minItems: 1,
+                          type: 'array',
+                          items: {
+                            type: 'object',
+                            properties: {
+                              value: {
+                                type: 'string',
+                                minLength: 1,
+                                description: 'The asset URI for this entry (for example a media or VAST tag URL). Must be a public http(s) URL.',
+                              },
+                              targeting: {
+                                description: 'Optional device targeting that selects when this URI is used.',
+                                type: 'object',
+                                properties: {
+                                  deviceType: {
+                                    description:
+                                      'Device type this entry targets. When a break provides several variants, the player selects the one matching the viewer device.',
+                                    type: 'string',
+                                    enum: ['console', 'desktop', 'tablet', 'mobile', 'tv'],
+                                  },
+                                  platform: {
+                                    description: 'Runtime platform this entry targets.',
+                                    type: 'string',
+                                    enum: ['web', 'android', 'ios', 'tvos', 'roku', 'chromecast'],
+                                  },
+                                  os: {
+                                    description: 'Operating system this entry targets.',
+                                    type: 'string',
+                                    enum: [
+                                      'android',
+                                      'chromeos',
+                                      'ios',
+                                      'ipados',
+                                      'linux',
+                                      'macos',
+                                      'rokuos',
+                                      'tizen',
+                                      'tvos',
+                                      'vizio',
+                                      'webos',
+                                      'windows',
+                                      'xbox',
+                                    ],
+                                  },
+                                  osVersion: {
+                                    description:
+                                      'Inclusive range of OS versions this entry targets; requires `os` other than `vizio` or `xbox`. The player compares the device OS version to each bound part by part as integers, over the parts the bound specifies: extra device parts are ignored and a part the device version lacks counts as `0` (a `max` of `3` matches `3.2.1`, a `min` of `6.5` does not match `6.4.9`). A device whose OS version is unknown does not match.',
+                                    type: 'object',
+                                    properties: {
+                                      min: {
+                                        description: 'Lowest OS version this entry targets, inclusive.',
+                                        type: 'string',
+                                        pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                      },
+                                      max: {
+                                        description:
+                                          'Highest OS version this entry targets, inclusive. Compared over the parts it specifies: `3` matches `3.2.1`.',
+                                        type: 'string',
+                                        pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                      },
+                                    },
+                                    additionalProperties: false,
+                                  },
+                                },
+                                additionalProperties: false,
+                              },
+                            },
+                            required: ['value'],
+                            additionalProperties: false,
+                          },
+                        },
+                      ],
+                      description:
+                        'Location of the static asset: either a single URL string, or an array of URL entries each with optional device targeting. Must be a public http(s) URL.',
+                    },
+                    assetParameters: {
+                      description:
+                        'Optional parameters passed through to the player as a string map, appended as query parameters to the asset URL (to the selected entry when `uri` is an array). Values may contain `$NAME$` macros resolved by the player. Do not set on a signed or tokenized URL, since the added query parameters can invalidate its signature. On create and update: at most 150 parameters; keys up to 128 and values up to 4096 characters.',
+                      type: 'object',
+                      additionalProperties: { type: 'string' },
+                    },
+                  },
+                  required: ['id', 'mediaType', 'type', 'uri'],
+                  additionalProperties: false,
+                },
+                description: 'The slate asset: one static image or video asset, without `duration`.',
+              },
+              name: { description: 'Human-readable display name for the slate. Not part of the break manifest.', type: 'string' },
+              id: { type: 'string', description: 'Unique slate identifier.' },
+              isDefault: {
+                type: 'boolean',
+                description:
+                  "Whether this is the organization's default slate, used by every channel whose slate is enabled without an asset or `slateId` of its own. At most one slate is the default: making one the default takes it from the other. Defaults to `false`.",
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the slate was created, as an ISO 8601 datetime string.' },
+              updatedAt: { type: 'string', description: 'Timestamp of the last change to the slate, as an ISO 8601 datetime string.' },
+            },
+            required: ['assets', 'id', 'isDefault', 'createdAt', 'updatedAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

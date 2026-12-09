@@ -1,0 +1,303 @@
+---
+id: patch-channels-channel-id-events-event-id-integrations-channel-integration-id
+title: 'Patch /channels/{channelId}/events/{eventId}/integrations/{channelIntegrationId}'
+description: 'Update a channel integration.'
+sidebar_label: 'Patch /channels/{channelId}/events/{eventId}/integrations/{channelIntegrationId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJztWutv20YS/1cGRIFaACXLvVx6Vj4pDzhGk9qI094Bhq8ckSNya3KX2V3KVg3974fZJSVKpB91fNfrnfMlMrk7O8/fPJY3QUIm1qK0QslgEvxUJmgJEOIMpaQchLSUauTXoyAMNH2pyNjXKlkGkxv3p9CUBBOrKwqDWElL0vIrLMtcxG7j/q+Gid8EJs6oQP6lJJ3Mg8l5+5ddlhRMAjX7lWIbhEGpVUnaCjK8w79drzJWC5kGYUCyKoLJeXB2Nj0OLsIded50xQCmAIngZYWQaJUeQcTbowkY0gvSQyMSAkxASMMcsOyrMFiQTJS+i4mjk5OjD++6bExbpMCTGUHkV0cTOFIqzQmmCXxEiSlp2Duafhy4QxMUU2PIOiUUQh5bKkwwOQgbJlBrXAZhIPyL+/SITOwHWvaJUQj5gWRqM0d/W4Sax7fTY3Ak4JKWoOZgM4JcLAiM1YQF0IKkHcE7jDO3pMAlzDC+BLRQKGNBSerzLrgSNhMSUILSKUrxG64Vb8zsgYKdosaCLGn3qGMEiymU6yUN+2dnrxvulcyXIaABBK8VKLB0rLmVBguWthDWuEVOEdHOydEI3hXCWmKju20zTXgJBUoxJ2N5Jz/t7Gv4iYyZRTVHIVxlIvanlzkuSUNBOiUDakHaPW4p8VvTQ/UqIwnCQq4w4ZPR1rRfwVxpoGssypwgiitjf3HaMRFY1ClZVoDbUKC+NF5RZIxQ0ozgZ8wrMs7AHPcoJETfRMNS01xcU7JmF2OtDIPHrv0wSQRzjflpT6i33BKvG7d8MT58uVqtdp3zVJMhab2o7RieEcZKshh7Z2evByAMkMRZTgko2e+7bLSegEQJVJR2CZ79moxhxbJ7qMoCXVuNLf8ajOBz1/qWeYxRa0Gm437eARwfYeM9c6ULtIAy2Tji208fWelzkVZ1+NRblRZpva+RJiVjTQhG1RYxEKMEcyUs+5VyEjBPNqMlv5LK1mgF3mGoMJQvyIRb/pJULj6mQp/muBzBdOZMUBBK7ynCAJOqDCUuij1rx0k3MhuUbjHfZxYnyCsoKmNhRowU0fsPZxEoDdHb6dn7qCFQ66JGmREcW9PWYld5np0Z7dhjBH9nxSgfzWGb6LcGMpFmZOyw1EJpYZdrz7qFK2GcLmDPv58L7dAQ6EuFOTRUBq1I6QVm9v5N3j3fAPpFJyxamN3R5xr92uGyx2lwACXaLGTAzgk9Yvd6cuPEjOiRMSgiIGn1EkrSHhu3MtgPtOxB5bdUaorR6bcyBNE64W0S41bScaa8m3NjlaaEcbZFbR2mjZPoGs8sw5wZwRTq6gZSsSADJGxGeouEav3J4kQj+ESmVNIwEAqta86ixigO04lzYZuM11JGmkbeuA9O6rd6RE/2k1Wes0M2xdlTwe+ul535jDDMaUH5bbUMV1M72Xcny4b/2TQrTDtx9qRZV8AyRCsOGL2EhaAr0k0CbMKnQBtnLEJCHGN6CYVK6HdnR65yXHS+pRyXH+8yoGObtHcCUXDlOXZW8r8Px+PvDw4Pv/vri+9fjA8PO4WcO4BVVog8F4ZiJZMNGHiEcJGVsOjenBOvGK2uBSVQUCLQCZALwybSBBnlia/zZku4ylTO4ZkWDmgqaUXu04vV6H82UThbbnDGGaWo4swlK16ECcQVMXNYW9eZjc+OObnPlabG4zSHmUvIHqzouqSYvcNY1BasKAiMSCXmbcmgUBzrmCuZjoATUcrGFA6ZcQs2C7ysM3b9YHNwYuDXqihByZhGcFK7pU+FY9iTir0DGdt30dvZdN1aXKwuVuET9kRHX9cTHbV7orQSCYPqf0VXxLWqKqZf18t0MMpT7fY3pyqBM9IL9oy2R7h0vpONajXtsfJ8PuLM8lSd0DPM/8lh/s7w7/h1jQdfhwLv/vH53acfpx++AgkaEtGEvRITMEtjqejo0c97QFeScdhQPn8FJ6UVPwu6cr11oz73ersIvwdMSrSWNHP9z3Mc/jYeHl7U/49+GV7cjMOXf1l9E+xK+CO7WNNVXTMBzFv879EoHUHkEtqlkMlQKBMNJpCrK9IxGoKc+FgTQiJSwW1UNIpCiH6JXCcRDaPQ5xd2DefYWG/hWtHtCdfx/vIFh7vGmClu3Lpx4FKrhUhIRx2GvVZ2ehZXRDqlSSzoDiS4BRJb8X4wHu8q7n1VoBxyamOKkOOM+7P57sDBoR87IzuKeQWSY6gxss+zddP5R8PXaWfs0+MPT4dVldRkVL549BDoAcZ/1Y6/uchzVxttwY/HHeerGUrfzYMmU+WWbeNqrE3gPqQ8cdOXsmXC8/Zcd9sqqzAQrHvOgkHjp0Gd8o6TIOwMkLdtdpyQtGIuOJq2W/qAYfH3Heu63kcd6keajziykXQTL486f2sGv7pgAnXPyYx8Nx73ddVzZBs33WnwO2bzd2cbkfRF384tghRfqv7aRmykq8ucHbO23OPec271j07ihxlxhc9p3h3SOENHcbdY/y6CrwD96IuxsGagrpJaG0x3rrMKA0tFmaOlh7GylafrnV3OrtBArIlHKjDXqghBzAHlcgTH0k/BHJxOOiTrgd0llW4IapYy3gBgc16/GA+5nAl9PxI+oiCZ1Bc0sHfbBc0grPuV9ZKefmXgBjjrYsYNdf89xczgnmrm3kZosm6EYK9Taw+cq3mV7Hux/XByromGbOO+5Mag5DeuNdC9YXq6AWLLUZ6vqJ6vqP7/rqj6984xN52c/3x/9Xx/9Xx/dWfIrL7uJumhtzIPyFpN2dM7hvxDB419pVkzHPhTDAPumji2R4puZpfcPbPbrooncDT92DOddPVQXWmFt40Fdte36qfHpoxV34XP8wXP/8AFTxjUzdfU3l/5fxYFGYtFuU5h/YXnpqXzpZ+E47MT+NvL8QHwB3tedndEd4YjeObQHrp0hs5rfu+DYFfX+Aj3www38YizYU3eDNfnDH2TMKw77WG7FR7eMhixmBo3sXZbmZuCbKbWx/gxcBZMgn0sxf7iYL85d/9mffBq35+8f1Mfvdpvn71Z2T58FYSBobjiDOZGWjM0Ip5WfNj5Bef+lKU9v+DxS7PwjEcmPrhby9cmz6wtmaxbFUz8mm7vd3rsMsBeZRh2Chq4HG8o1mRhr0RjrpROBnUJkm7NRbAUnHfq4VNGmDjYqMdP10Ol06Ez//aZJ63upTWR8a7DA6FPm8883/lyqXVo3cw3zW1zvbfVSJ63u7iN89ddUhf5V1v11RokL3Zz/nnz6qIvf3QxdewGc3Pl2BeW5QjWPfw0MTA99bJo41WzOGA9l8rYAt1crNblKfsfPKm/bdnkZjOfu/cj3NoOlq7tfpmjkMxypXOm4uPjnD2D5TrYhL4JwmDShgHPNj/djEbbnLfXbwXqRRhkylg+5uZmhoZ+0vlqxY+/VKSXPmIWqIWf65/fBIkwrrTsb3/asu99qpFrAHdMf2/RQRMVkkNiwb1fMAmCMLh0XriRnSe5T8RSPRt+FEON2p+QnYd4ysO0tGVxvoZs4IXt6Ze+8TwNP9f5pCbVmS6zfH7HNI6ptHeubYP+6fTzm/dBGMzqz835yjWYBBqveIqOV55vVXp35e/R+dlNkKNMK0x5rSfK//4FkMSALA==
+sidebar_class_name: 'patch api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading
+  as={'h1'}
+  className={'openapi__heading'}
+  children={'Patch /channels/{channelId}/events/{eventId}/integrations/{channelIntegrationId}'}
+></Heading>
+
+<MethodEndpoint
+  method={'patch'}
+  path={'/api/v1/channels/{channelId}/events/{eventId}/integrations/{channelIntegrationId}'}
+  context={'endpoint'}
+></MethodEndpoint>
+
+Update a channel integration.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+    { schema: { type: 'string' }, in: 'path', name: 'eventId', required: true, description: 'Identifier of the event.' },
+    { schema: { type: 'string' }, in: 'path', name: 'channelIntegrationId', required: true, description: 'Identifier of the integration.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          oneOf: [
+            {
+              oneOf: [
+                {
+                  type: 'object',
+                  properties: {
+                    type: {
+                      type: 'string',
+                      enum: ['SSAI'],
+                      description: 'Channel integration type discriminator. `SSAI`: server-side ad insertion.',
+                    },
+                    vendor: { type: 'string', enum: ['GOOGLE'], description: 'Ad insertion vendor. `GOOGLE`: Google Ad Manager (GAM).' },
+                    daiAssets: {
+                      minItems: 1,
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          assetKey: {
+                            type: 'string',
+                            minLength: 1,
+                            description:
+                              'Google DAI asset key of the live stream event. Each key may back at most one channel integration within an organization.',
+                          },
+                          ssb: {
+                            type: 'object',
+                            properties: {
+                              assetParameters: {
+                                description:
+                                  "Ad tag parameters of the SSB stream only, as a string map with the same limits as asset `assetParameters`. Emitted in the break manifest as the `assetParameters` of the `ssb` stream, which the player merges over the integration's `assetParameters` when it loads that stream; for example `cust_params` targeting that marks SSB sessions. Values may contain `$`-prefixed player macros.",
+                                type: 'object',
+                                additionalProperties: { type: 'string', maxLength: 4096 },
+                              },
+                            },
+                            description:
+                              'Present when server-side beaconing (SSB) is enabled on the live stream event in Google Ad Manager (an empty object enables it without extra parameters). The break manifest then carries the SSB stream of the event, in the format and with the DRM configuration of the origin the event ingests, so players can switch to it when they cannot insert ads themselves, for example during AirPlay. Absent means SSB is not used.',
+                          },
+                          originId: {
+                            description:
+                              "Channel origin the live stream event ingests; must be an `HLS` or `DASH` origin of the channel. Its format and DRM configuration describe the SSB stream. When omitted, the channel's highest-priority enabled `HLS` or `DASH` origin is used (`HLS` first on equal priority).",
+                            type: 'string',
+                            minLength: 1,
+                          },
+                        },
+                        required: ['assetKey'],
+                      },
+                      description:
+                        'Google DAI live stream events of the server-side (SSAI) path, at least one. The break manifest carries one `ssai` entry per asset.',
+                    },
+                    daiAssetKeys: {
+                      description:
+                        'Deprecated, use `daiAssets`: Google DAI asset keys for the server-side (SSAI) path, stored as `daiAssets` without origin or SSB settings. A request gives either `daiAssets` or `daiAssetKeys`. Responses mirror the `assetKey` of each `daiAssets` entry here.',
+                      minItems: 1,
+                      type: 'array',
+                      items: { type: 'string', minLength: 1 },
+                    },
+                    assetParameters: {
+                      nullable: true,
+                      type: 'object',
+                      additionalProperties: { type: 'string', maxLength: 4096 },
+                      description:
+                        'Session-level Google Ad Manager (GAM) ad tag parameters as a string map, with the same limits as asset `assetParameters`. Emitted in the break manifest as the `assetParameters` of this integration, which the player applies to every viewer session of the matching delivery mode. Values may contain `$`-prefixed player macros.',
+                    },
+                    streamDelayMs: {
+                      nullable: true,
+                      type: 'integer',
+                      minimum: 0,
+                      maximum: 9007199254740991,
+                      description:
+                        'Delay in milliseconds of the stream served to Google: the proxied media playlists are held back by whole segments until they trail the origin by at least this much, so the ad cue of a break is in place before Google reaches it. The expected start time signaled to Google moves along. Changing it on a live stream makes the stream Google reads jump once. Omitted means 0 (no delay).',
+                    },
+                  },
+                  required: ['type', 'vendor'],
+                },
+              ],
+            },
+            {
+              oneOf: [
+                {
+                  type: 'object',
+                  properties: {
+                    type: {
+                      type: 'string',
+                      enum: ['SGAI'],
+                      description: 'Channel integration type discriminator. `SGAI`: server-guided ad insertion.',
+                    },
+                    vendor: { type: 'string', enum: ['GOOGLE'], description: 'Ad insertion vendor. `GOOGLE`: Google Ad Manager (GAM).' },
+                    customAssetKey: {
+                      type: 'string',
+                      minLength: 1,
+                      description:
+                        'Google Ad Manager (GAM) custom asset key of the Pod Serving live stream used for the server-guided (SGAI) path. A key may back at most one channel integration within an organization.',
+                    },
+                    assetParameters: {
+                      nullable: true,
+                      type: 'object',
+                      additionalProperties: { type: 'string', maxLength: 4096 },
+                      description:
+                        'Session-level Google Ad Manager (GAM) ad tag parameters as a string map, with the same limits as asset `assetParameters`. Emitted in the break manifest as the `assetParameters` of this integration, which the player applies to every viewer session of the matching delivery mode. Values may contain `$`-prefixed player macros.',
+                    },
+                  },
+                  required: ['type', 'vendor', 'customAssetKey'],
+                },
+              ],
+            },
+            {
+              type: 'object',
+              properties: {
+                type: {
+                  type: 'string',
+                  enum: ['EXTERNAL'],
+                  description:
+                    'Channel integration type discriminator. `EXTERNAL`: an ad system the player application runs itself; OptiView only delivers its configuration.',
+                },
+                vendor: {
+                  type: 'string',
+                  pattern: '^[a-z0-9][a-z0-9._-]{0,63}$',
+                  description:
+                    'Name of the external ad system (e.g. `mediakind-ios`): lowercase letters, digits, `.`, `_` and `-`, starting with a letter or digit, at most 64 characters. Emitted as the `provider` of the external vendor configuration entry.',
+                },
+                name: {
+                  nullable: true,
+                  type: 'string',
+                  minLength: 1,
+                  maxLength: 100,
+                  description: 'Human-readable label of the integration for operators; never delivered to players.',
+                },
+                assetParameters: {
+                  nullable: true,
+                  type: 'object',
+                  additionalProperties: { type: 'string', maxLength: 4096 },
+                  description:
+                    'Parameters of the external ad system as a string map, with the same limits as asset `assetParameters`. Emitted unresolved in the break manifest as the `assetParameters` of the external vendor configuration entry; the player fills in `$`-prefixed macros and hands the result to the application.',
+                },
+              },
+              required: ['type', 'vendor'],
+            },
+          ],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Unique channel integration identifier within the channel.' },
+              channelId: { type: 'string', description: 'Identifier of the channel this integration belongs to.' },
+              eventId: { description: 'Identifier of the event this integration belongs to; absent for channel-level integrations.', type: 'string' },
+              templateId: {
+                description:
+                  'Identifier of the integration template this integration was created from, if any. Informational: the integration is not kept in sync with the template.',
+                type: 'string',
+              },
+              type: {
+                type: 'string',
+                enum: ['SSAI', 'SGAI', 'EXTERNAL'],
+                description:
+                  'Channel integration type: `SSAI` (server-side ad insertion), `SGAI` (server-guided ad insertion) or `EXTERNAL` (an ad system the player application runs itself; OptiView only delivers its configuration).',
+              },
+              vendor: {
+                type: 'string',
+                description:
+                  'Ad insertion vendor: `GOOGLE` (Google Ad Manager) for `SSAI`/`SGAI`, the free-form external ad system name for `EXTERNAL`.',
+              },
+              daiAssets: {
+                description: 'Google DAI live stream events of the server-side (SSAI) path.',
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    assetKey: {
+                      type: 'string',
+                      minLength: 1,
+                      description:
+                        'Google DAI asset key of the live stream event. Each key may back at most one channel integration within an organization.',
+                    },
+                    ssb: {
+                      type: 'object',
+                      properties: {
+                        assetParameters: {
+                          description:
+                            "Ad tag parameters of the SSB stream only, as a string map with the same limits as asset `assetParameters`. Emitted in the break manifest as the `assetParameters` of the `ssb` stream, which the player merges over the integration's `assetParameters` when it loads that stream; for example `cust_params` targeting that marks SSB sessions. Values may contain `$`-prefixed player macros.",
+                          type: 'object',
+                          additionalProperties: { type: 'string', maxLength: 4096 },
+                        },
+                      },
+                      additionalProperties: false,
+                      description:
+                        'Present when server-side beaconing (SSB) is enabled on the live stream event in Google Ad Manager (an empty object enables it without extra parameters). The break manifest then carries the SSB stream of the event, in the format and with the DRM configuration of the origin the event ingests, so players can switch to it when they cannot insert ads themselves, for example during AirPlay. Absent means SSB is not used.',
+                    },
+                    originId: {
+                      description:
+                        "Channel origin the live stream event ingests; must be an `HLS` or `DASH` origin of the channel. Its format and DRM configuration describe the SSB stream. When omitted, the channel's highest-priority enabled `HLS` or `DASH` origin is used (`HLS` first on equal priority).",
+                      type: 'string',
+                      minLength: 1,
+                    },
+                  },
+                  required: ['assetKey'],
+                  additionalProperties: false,
+                },
+              },
+              daiAssetKeys: {
+                description: 'Deprecated, use `daiAssets`: the `assetKey` of each `daiAssets` entry.',
+                type: 'array',
+                items: { type: 'string' },
+              },
+              customAssetKey: {
+                description: 'Google Ad Manager (GAM) custom asset key of the Pod Serving live stream used for the server-guided (SGAI) path.',
+                type: 'string',
+              },
+              name: {
+                type: 'string',
+                minLength: 1,
+                maxLength: 100,
+                description: 'Human-readable label of the integration for operators; never delivered to players.',
+              },
+              assetParameters: {
+                description:
+                  'Session-level parameters applied to every viewer session of this integration: GAM ad tag parameters for `GOOGLE`, the external ad system parameters for `EXTERNAL`.',
+                type: 'object',
+                additionalProperties: { type: 'string' },
+              },
+              streamDelayMs: {
+                type: 'integer',
+                minimum: 0,
+                maximum: 9007199254740991,
+                description:
+                  'Delay in milliseconds of the stream served to Google: the proxied media playlists are held back by whole segments until they trail the origin by at least this much, so the ad cue of a break is in place before Google reaches it. The expected start time signaled to Google moves along. Changing it on a live stream makes the stream Google reads jump once. Omitted means 0 (no delay).',
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the channel integration was created, as an ISO 8601 datetime string.' },
+            },
+            required: ['id', 'channelId', 'type', 'vendor', 'createdAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

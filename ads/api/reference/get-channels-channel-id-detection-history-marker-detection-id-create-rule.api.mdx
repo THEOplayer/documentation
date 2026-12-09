@@ -1,0 +1,124 @@
+---
+id: get-channels-channel-id-detection-history-marker-detection-id-create-rule
+title: 'Get /channels/{channelId}/detection/history/{markerDetectionId}/createRule'
+description: 'Drafts a marker rule from the recorded marker (not saved): stream and marker type plus the conditions it satisfies, re-parsed on every call. 409 unless the detection has canCreateRule true and the marker can be turned into a rule.'
+sidebar_label: 'Get /channels/{channelId}/detection/history/{markerDetectionId}/createRule'
+hide_title: true
+hide_table_of_contents: true
+api: eJzlV01v20YQ/SuDRQ42QFpJ0xzKnARbsI0mtmHLTgpDKEfkSNyY3GV2l1JUgf+9mCVF0ZbipGl66skyOTvvzZsPzq5FSjYxsnRSKxGJE4MzZwGhQPNABkyVE8yMLsBlBIYSbVJKN28PlHZgcUHpYQTWGcICUHWv3aokKPPK+sOJVqlkGAuSTzlpZ5JsAIbCEo2lFLQCWpBZQYJ5fgS/vvwNKpWTbRyk5ChhB5ChhQTVsSF0dM0UnanIQ7NhC5+ggimBq4yiFKRyGtAHdCQCUaLBghwZK6L7tbBJRgWKaC2YtIiEdUaquagDIVmXEl0mAqGw4JdJhkpRfp6KQBj6XElDqYiYQ/BEz/OUlJMzSQb0rJGhOXsk6uCfwjZxnWxk+CH4Vputlk1Oj0Q9YWe21MqSZUa/vHzJf57UB82wyh1ct5YiEIlWjpRjWyzLXCbItoNPlg/sCVFPP1HiOAVGl2ScbOCa8hl7m6dyBIJUVYjoXpy9uxGBOBnenInJ02BvmgL0Vfe4gD0vsuB0BPHZu5sYtIGYvcSchxbt66jHtyOPOh5dDy9O+ffobnQx3qXwvlf4TkOBLsmO4OzdTQTx8e0ohoN49HEcfgz9Pw7n9rCl0rreWvQeebsjYL4RxB46hoP3VycQjxakXBN4zL2jnD30IXXddmp0VXqFDWF6qfLV/lI53rbnttm2rd7rV7SgFcGcHUcgnYWUEs1j4eZ4PApfv4GZpDy1MNMG0NNuqHGoqFiORxEvM20JSlzlGlPQJSnLZpjC1BA+BKBdRmYpLXkwdM7IaeXIwlK6TFfOEy7JhC1XrcjCQXx+EgeQVsbXow0gRcf0NyRbQFZ2VJRuBcuMFCjtMqnmYKhAyaeWmUwyKPCBWmF4QgJCwrkNeU6JTQEJNAZXIhDSUfEdkl8qAswdGYVOLiiCEqVhFHRQVNYB5nlbQ89gaEWXMz/Enm+wbxV5p+tuWV+hbIo64gmKy01RdEd8yT3Qap//vR3SnQSebUETJaWQoKVQKkvKStYkX3nXC8yrveQfO79jM5+lrX8vZIYLegvxi8ur8fnd+ejDn8OLP17ETYGqFXj3R6Ku+/P0vgFr4tpQmAQC06ZPML/q6TvD3O4keLhXrF6CmZfnO5cLUh2P4N/m0iaOXr/5RiJ9l26+C09buO2O5xLbgfHQp2NdFKjScaNZpeTniq6Mnhss/IcKFyjzi6oQgbA0L0g535ds79/3H96WcuPo6ePdmE72DZ8fq5pGkS4zgZ/NzxbNWzDULhhoYWmkc6T8IpLookTjFw/eRLSSCeZ8uPhPCu17kvntwpvUTM2PtmGe96Sbap0Tqh3tPmTEw7k3GXk3U7q37e2G2/vUB5vYn36veiyel6KuPWd+iu1WFIk5ubBdtGzYbWtht/WEmbROm1W4s1KFSbdUMjmc834oOgMmU5DLdIviN0mXiUgMsJSDxavBBnaw7nDrQQc8aIEH6x3kevAI2lJSGelWfrJP0cpkWDHQ/SQQ2sw5zPsJL20bwxtetJrx0DPvMpg5V7Jbb8UZZZudfA6vzuGBVnBQWf4sFXToi9lSYsjBQYnWLrVJmx2jpdFBYCl/9yXsd9eMMCWz3V6/hNrMQ5nuYF6aOSr5l88eyG5jbepGqpn2ENLl7OWydPJO0hKGqYXh1Tk3DBnbeFq8Ylqltq5Av3y20Kfk4Kcl5hH59Xb9/f/cndp0O/riBmWOUrHqlfHzoumGe64FTs0rbuRWeBGIqH9z6jiJQLTqs8m+W04vAZNAZNo6xlivp2jp1uR1zY8/V2RWTYMs0EiccsHcr0UqLf9O98/OfgYPrtspdQjPXNy+IsCmCdR2iEeiner9KyN/3X8Spa9e5n6I4q7w9aQONn3MSjZ2wySh0vU87Fz76v6UPB2NRV3/DWMkrkg=
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /channels/{channelId}/detection/history/{markerDetectionId}/createRule'}></Heading>
+
+<MethodEndpoint
+  method={'get'}
+  path={'/api/v1/channels/{channelId}/detection/history/{markerDetectionId}/createRule'}
+  context={'endpoint'}
+></MethodEndpoint>
+
+Drafts a marker rule from the recorded marker (not saved): stream and marker type plus the conditions it satisfies, re-parsed on every call. 409 unless the detection has canCreateRule true and the marker can be turned into a rule.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+    { schema: { type: 'string' }, in: 'path', name: 'markerDetectionId', required: true, description: 'Identifier of the marker detection record.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              streamType: { type: 'string', enum: ['HLS', 'DASH'], description: 'Stream type a marker rule applies to: `HLS` or `DASH`.' },
+              type: {
+                type: 'string',
+                enum: ['CUE', 'DATERANGE', 'EVENT'],
+                description:
+                  'Marker type to match. HLS: `CUE` (`EXT-X-CUE` tags) or `DATERANGE` (`EXT-X-DATERANGE` tags). DASH: `EVENT` (MPD `EventStream` events).',
+              },
+              conditionGroups: {
+                readOnly: true,
+                description:
+                  'Conditions the detected marker satisfies, as one group: its decoded SCTE-35 fields for a DASH event or an HLS `DATERANGE` whose payload opens an ad break, otherwise its attributes without the per-marker ones (`ID`, durations, dates, SCTE-35 payloads). Empty when nothing remains, which makes the draft a catch-all.',
+                type: 'array',
+                items: {
+                  readOnly: true,
+                  description: 'One alternative: pairs that must all match.',
+                  type: 'array',
+                  items: {
+                    oneOf: [
+                      {
+                        type: 'object',
+                        properties: {
+                          type: { type: 'string', enum: ['attribute'], description: 'Pair type: a raw marker attribute.' },
+                          key: { type: 'string', description: 'Marker attribute name, matched case-insensitively.' },
+                          value: { type: 'string', description: 'Value the attribute must have; `$OPTIVIEW_ANY$` for any value.' },
+                        },
+                        required: ['type', 'key', 'value'],
+                        additionalProperties: false,
+                        description: 'A raw marker attribute that must have the given value.',
+                      },
+                      {
+                        type: 'object',
+                        properties: {
+                          type: { type: 'string', enum: ['scte35'], description: 'Pair type: a field of the decoded SCTE-35 payload.' },
+                          key: {
+                            type: 'string',
+                            enum: [
+                              'spliceCommandType',
+                              'uniqueProgramId',
+                              'availNum',
+                              'segmentationTypeId',
+                              'segmentationUpidType',
+                              'segmentationUpid',
+                            ],
+                            description: 'Decoded SCTE-35 field.',
+                          },
+                          value: {
+                            type: 'string',
+                            description:
+                              'Value the field must have, or `$OPTIVIEW_ANY$` for any value; returned as written and compared in canonical form.',
+                          },
+                        },
+                        required: ['type', 'key', 'value'],
+                        additionalProperties: false,
+                        description: 'A field of the decoded SCTE-35 payload that must have the given value.',
+                      },
+                    ],
+                  },
+                },
+              },
+              catchAll: { type: 'boolean', description: 'Whether the draft has no conditions.' },
+            },
+            required: ['streamType', 'type', 'conditionGroups', 'catchAll'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

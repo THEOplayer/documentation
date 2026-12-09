@@ -1,0 +1,40 @@
+---
+id: delete-templates-breaks-template-id
+title: 'Delete /templates/breaks/{templateId}'
+description: 'Delete a template.'
+sidebar_label: 'Delete /templates/breaks/{templateId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJyFU01v2kAQ/SurOYG04FL15BtSOKBWSpSmvSAOg3fAK+z1ZndMQi3/92ps8xmlPRmbmffevDfTgKGYBevZVg5SeKCCmBQqptIXyDQFDR4DlsQUIqSrBmKWU4mQNsBHT5BC5GDdDloNVjA8cg4aHJby5wloaUBDoNfaBjKQcqhJ35EvDTm2W0tBVVvFOV2paNfSHX3lIkXh/vrlmzzu5W+xLlg9D5XQthoqTwGlYGkgBdNNODkhx8kmEO7j5EYn405mhZdTFaw1lMR5dYHojOEcUkjQ2+QwS86YSY+ZNBfQFjREyupg+di5uMFos3ktAKu1hirsRN5qLYOeCn+K0/24V+Vn33NmL7BdFaR9Ddy7On9aqj0d1aiOFCSUsUJnVKQsEKuRxxjfqmDGUwlwkHGmQG+/0xGGZHNCQ+GS7fukCruJNR84H8MOnf3Tua7sOdZpl4d126qjsFwIyqNn+9vSm5qbqOZPS9BwoBB7pMNMZPkqcolOugbqYVH/6/mNrgayyjE5/mzTh6mZ3jnxBVon5HUopLUPeyWWiMKZlJ/XQ0NPDxrSq01aa8iryNLWNBuM9CsUbSufX2sKxz76AwaLG7Fi1YCxUX4bSLdYxPsTuR5g9Dwc01j963A+GeqUr5NwD1jU8gYa9nS8Pdp23V6t/sPix+JlAW37F047caM=
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/breaks/{templateId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/breaks/{templateId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete a template.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'templateId', required: true, description: 'Identifier of the template.' }]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

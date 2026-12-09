@@ -1,0 +1,43 @@
+---
+id: delete-channels-channel-id-profiles-profile-id
+title: 'Delete /channels/{channelId}/profiles/{profileId}'
+description: 'Detach a profile from the channel. Its copies go on the next sync.'
+sidebar_label: 'Delete /channels/{channelId}/profiles/{profileId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJytVMtu2zAQ/BViTwlAW03Rk24GkoPRAjHSx8XwgRFXFhGZZMiVY1XgvxcrS7LjogUS5KQHlzOzM1x2oDEWwXgyzkIOt0iqqIQSPrjS1CjK4HaCKhRFpazFei6WFEXhvMEotk44269aPJCIrS3mIMGroHZIGCLk6w5iUeFOQd4BtR4hh0jB2C0kCYY5vaIKJFi148WBZ6lBQsDnxgTUkFNoUF5oXWq0ZEqDQbjylUZI8q20Q7/voh32ziFteHP0zkaMzPz50xd+XHpcqqYm8TBUQkoSnMeguGCpIQeNNRLOhn7ibDJlNnDF2blgUlu2GlbDImwk7JAqd8LqY6EKcsiUN9n+JhvBs25CT9kIn3UTfgIJEYsmGGr7PB9VNMWiYbD1RoILW9a83nD3Y+F3Nv/owVn5FEVF5Bm2r4L8WAOXTi9WS/GErbhqIgbO6Vooq0XEIiCJK69ifHFBX3Peo4yJQnnzFVsYwq5QaQynuA8zF7Yzo//ivA9bZc3vPgphpqjnfUjGlq6nMFQzyr0n88vgi1joKBarJUjYY4hHpP0Ny/Iu0k5Z3jVQ3/Z5iDf5/0pjB4WzhJY+al4HxwgPlPlaGcvCm1Az1fHQrNlO7u4G5DihESTk59M6auf/p9O5kVC5SIzRdY8q4s9Qp8S/nxsM7fEM7VUw6pE9XXegTeR3DXmp6ng5f+fdXz0Mk3ot/nMZ/KPB8ZxYPiR7VTf8BRKesH11DfFd8kGSpoviXZJOnqZNOhvw27tvdz/uIKU/JgP8sQ==
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /channels/{channelId}/profiles/{profileId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/channels/{channelId}/profiles/{profileId}'} context={'endpoint'}></MethodEndpoint>
+
+Detach a profile from the channel. Its copies go on the next sync.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+    { schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

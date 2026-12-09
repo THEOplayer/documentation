@@ -1,0 +1,43 @@
+---
+id: delete-routes-route-id-schedule-rules-rule-id
+title: 'Delete /routes/{routeId}/schedule/rules/{ruleId}'
+description: 'Delete a schedule rule of a route.'
+sidebar_label: 'Delete /routes/{routeId}/schedule/rules/{ruleId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJytVE1vGjEQ/SvWnEDysqXqaW9I4YBaKRH9uCAOBg+slcV27FkSuvJ/r2Y/gFBFaqJeWFgP7715b8YNaIzbYDwZZ6GAO6yQUCgRtyXqukIR+MPthBLB1YQTkOBVUAckDBGKVQNcelBQNEAnj1BApGDsHpIEw5heUQkSrDrwYYuy0CAh4FNtAmooKNQob5QsNFoyO4OB2anEgT/Jd1PW1ccYX5kwgbRmiOidjRiZ/POnL/y4tXCn6orEsq+ElCQ4j0FxwUJDAbp1OWsbilnvSDawZcwWs7NqUns2GpZtOawlHJBKdwFqI6ESCsiVN/lxmnfIedNDp3zAzlvsvOnAE0iIuK2DoVMb5UZFs53VjLVaS3Bhz3pXa+58KPzO3nf9X5WfkyiJPMO2VVB0NXDr9exhIR7xJEZ1xMAxjYWyWkTcBiQx8irGZxf0mOMeZJwplDdf8QR91iUqjeGS9kvmwj4z+i/O+7BX1vxuYxDmHPakDcjYnWspDFWMcu/J/DL4LGY6itnDAiQcMcQO6ThlWd5FOijL/+qp++15j/2vJDawdZbQ0r9uYm8I4QvlvlLGsq46VAzVjcSK3WLxU57/boIkFJctHOD5mMW1p93orSWULhKDNM1GRfwZqpT49VON4dTNyFEFozbs2aoBbSJ/11DsVBVvN+y6vdGy38WxeHPT3+hvmALLI3BUVc2/QMIjnq7uF74m/pOcm2vgY7I6S9M6Xa3v3fzb/MccUvoDl0XjnA==
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /routes/{routeId}/schedule/rules/{ruleId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/routes/{routeId}/schedule/rules/{ruleId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete a schedule rule of a route.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'routeId', required: true, description: 'Identifier of the route.' },
+    { schema: { type: 'string' }, in: 'path', name: 'ruleId', required: true, description: 'Identifier of the schedule rule.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

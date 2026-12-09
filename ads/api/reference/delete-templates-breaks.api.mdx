@@ -1,0 +1,59 @@
+---
+id: delete-templates-breaks
+title: 'Delete /templates/breaks'
+description: 'Bulk delete templates by IDs.'
+sidebar_label: 'Delete /templates/breaks'
+hide_title: true
+hide_table_of_contents: true
+api: eJyFVMFu2zAM/RWBpxZQkmXYybe0ySFYgRZdt0vgA2MzjhrbUiU6qWf43wfajpN2A+aLbYl8fI98UgMphcQbx8aWEMFdlR9USjkxKabC5cgU1LZW62WYggZPbxUFvrNpDVHT/RpPKUTsK9KQ2JKpZNlC53KToODOXoOANxCSPRUoX1w7ggjs9pUSBg3OW0eeDQXZNWn3Kky5ZioCRHN9zkDvsQYNpt8YkQJ7U2agJemByoz3EM1b/UneOqWSzc6QD8ruFO+vVbIdlE/VglVOGFjZkpQJ6qxzCm2rr1RvOqpx2/bLwdky9BK+fvkmr4/ll7TDKmf1PER2aCK8a9M6hQh6BpOR1WTrCQ8BNDBmQSq+nLcg1lAQ7+0lTzqJIh1m6MzsOJ+NQLMRKFBSecM1RJsGthhMsqgkZxNrsD4TGpu4jS+BP2Rsvayr8LH1e2YnsF0URH0MfG794mmtDlSrmyqQL7GgW4VlqgIlnljdOAzhZH16O4V2pDGWQGe+Uzd2gdoTpuRBg8BABO8T67OJSf+q+egzLM3vrrvKjLPvpyimfL7YefWOhctptN/mbKm4lbI729ExLCHw6Nj8MnRSizSoxdMaNBzJh77qcS4SnA1cYGf7geayP1b/GskH2s3lGP33PA79YXrnmcvRlFK68rmg9E7YSPOE31zCR+9oGIrHGvY2sAQ2zRYD/fR528ryW0W+7m1xRG9wK9I30o5hAOKfA9UQwX1PePIidCQ8r/qxfboD2mvLLlcPq5eVMBluk8KmkuXxJDcNniACkPMh+Z37urUGciyzCjOJ7VHl+QMoyqOH
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/breaks'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/breaks'} context={'endpoint'}></MethodEndpoint>
+
+Bulk delete templates by IDs.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            ids: {
+              minItems: 1,
+              type: 'array',
+              items: { type: 'string', minLength: 1 },
+              description: 'Identifiers of the templates to delete. At least one is required.',
+            },
+          },
+          required: ['ids'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

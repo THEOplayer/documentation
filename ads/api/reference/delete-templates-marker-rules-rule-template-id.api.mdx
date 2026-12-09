@@ -1,0 +1,42 @@
+---
+id: delete-templates-marker-rules-rule-template-id
+title: 'Delete /templates/markerRules/{ruleTemplateId}'
+description: 'Delete a marker rule template. Rules created from it are kept.'
+sidebar_label: 'Delete /templates/markerRules/{ruleTemplateId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJytVMFu2kAQ/ZXVnBJpgabqyTek5IBaKRFNe0EcBu+AV9jezeyYhFr+92qMIYSkUg492V6P33vz3oxbcJRy9lF8qCGDWypJyKCpkLfEhpuSjFAVSxQam3lTUjI5Ewo5s+ZQGS8GmcyWoozBQkTGioQ4QbZoIeUFVQhZC7KPBBkkYV9voLPglS+iFGChxkpfKtvjQDZzYIHpqfFMDjLhhuyF2JmjWvzaE5uwNlLQx6qhWypSiqFOlFTL1y/f9HLZ+hqbUsx8qISusxAiMWrBzEEGrndndEROowNf78ronXjBjZoAx8MESwsVSRFesXrHpIAMJhj9ZHczOYFPzsAn7Vv0Diwkyhv2su99XmHy+bRRpMXSQuCNCl4stfVj4U/N4mDAWfkpmUIkKmxfBdmhBi49nz7MzJb25qpJxBrbtcHamUQ5k5iriCk9B3bXY414kHGiwOi/0x6G7AtCR/ya/sso8Gbk3TvOe95g7f/0ORh/Cn3cJ+TrdegpvJSKch/F//b0bKYumenDDCzsiNMBaXejsmJIUmGtXw3Uw9h/3vw3AlvIQy1Uy/9YoMEqoReZxBJ9rYobLpXmMCoL9VHbutHy03BZONMMFrKLgVxaKEIS/b5tV5joF5ddp8dPDfH+MDg7ZI8rNXLRgvNJ7x1kayzT5fqdd301Hxb12nx2Kf/R6XFSah2THZaNPoGFLe3f/yC6ZXe2Ubd3P+4e76Dr/gKCaawL
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/markerRules/{ruleTemplateId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/markerRules/{ruleTemplateId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete a marker rule template. Rules created from it are kept.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'ruleTemplateId', required: true, description: 'Identifier of the marker rule template.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>
