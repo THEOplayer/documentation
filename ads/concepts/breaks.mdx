@@ -117,19 +117,21 @@ A break moves through a small set of states:
 - **`CUED`** — the break is prepared but has no start time yet. It waits for you to [punch](#break-punching) it. A break created without a `start` enters this state (after preparation completes, or immediately when no vendor preparation is needed).
 - **`READY`** — the break has a start time and is ready to be announced to players. A break created with a `start` and no vendor preparation begins in this state.
 - **`SIGNALED`** — the break has been announced to players through the [Break Manifest](./break-manifest.mdx) or through [SSAI cue injection](../integrations/google/dai.mdx).
+- **`INACTIVE`** — the break is kept for reporting only and is no longer delivered. Live Google Ad Manager pod breaks move to this state when their channel is [converted to VOD](../how-to-guides/convert-live-channel-to-vod.mdx); they cannot be edited, can be deleted, and do not block new breaks at their position.
 - **`ERROR`** — the break could not be delivered, for example because it passed its scheduling window before preparation completed.
 
 ![Break lifecycle diagram](../assets/img/breaks/break-lifecycle.svg)
 
 At a high level, the transitions are:
 
-| Transition          | What happens                                                                              |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| `PREPARING → READY` | Preparation completed and the break has a start time; it can now be announced to players. |
-| `PREPARING → CUED`  | Preparation completed for a break without a start time; it now waits to be punched.       |
-| `PREPARING → ERROR` | The break missed its scheduling window before preparation could complete.                 |
-| `CUED → READY`      | You punched the break: its start time is set and it becomes eligible for delivery.        |
-| `READY → SIGNALED`  | The break was announced to players.                                                       |
+| Transition                      | What happens                                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `PREPARING → READY`             | Preparation completed and the break has a start time; it can now be announced to players.      |
+| `PREPARING → CUED`              | Preparation completed for a break without a start time; it now waits to be punched.            |
+| `PREPARING → ERROR`             | The break missed its scheduling window before preparation could complete.                      |
+| `CUED → READY`                  | You punched the break: its start time is set and it becomes eligible for delivery.             |
+| `READY → SIGNALED`              | The break was announced to players.                                                            |
+| `READY` / `SIGNALED → INACTIVE` | A live Google Ad Manager pod break is kept for reporting when the channel is converted to VOD. |
 
 ## Break punching
 

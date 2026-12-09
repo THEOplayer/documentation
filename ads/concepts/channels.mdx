@@ -46,7 +46,7 @@ The `timebase` determines which timeline break start times are expressed on:
 
 Use `wallclock` for live channels. For VOD channels, use `mediatime` (recommended) or `wallclock`.
 
-Choose the stream type and the timebase when creating the channel; both are fixed afterwards, and all breaks on the channel use the same timebase.
+Choose the stream type and the timebase when creating the channel. The timebase is fixed afterwards, and all breaks on the channel use the same timebase. A live `wallclock` channel can be converted one-way to `vod` once the live stream has ended — see [Convert a live channel to VOD](../how-to-guides/convert-live-channel-to-vod.mdx).
 
 ### DVR window
 
@@ -124,5 +124,6 @@ A channel is the parent or lookup point for the rest of the OptiView Ads model:
 | [Events](./events.mdx)                    | An event on your channel for which you want to prepare breaks.                  |
 | [Origins](./origins.mdx)                  | Manifest URLs monitored for ad markers. A channel can have multiple origins.    |
 | [Break detection](./marker-detection.mdx) | Configure marker rules to turn ad markers in your stream into breaks.           |
+| [Interval Rules](./interval-rules.mdx)    | Place breaks at a fixed interval or on a recurring schedule.                    |
 | [Break Manifest](./break-manifest.mdx)    | The manifest that announces the channel's breaks to players.                    |
 | [Integrations](../integrations/index.mdx) | The channel's default integrations, which an [event](./events.mdx) can replace. |

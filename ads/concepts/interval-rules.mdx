@@ -67,7 +67,7 @@ Each slot gets one break, described by the rule's `break`:
 | `duration`     | Optional. The duration of the break in seconds, in place of the template's. Required when the template has no duration. Without it, the template's duration applies, also after the template changes.                                          |
 | `resumeOffset` | Optional. Where the content resumes, in seconds from the start of the break, in place of the template's. `0` inserts the break without skipping content. Without it, the template's resume offset applies, and otherwise the break's duration. |
 
-A break takes room on the channel until the content resumes: on a VOD channel up to its resume point, on a live channel for its `duration`. When a break, plus the rule's [minimum spacing](#limits), takes longer than the interval, the slots that fall inside it are [left out](#why-a-break-is-missing). For example, a 65-second break every 60 seconds plays at every other slot.
+A break takes room on the channel until the content resumes: on a VOD channel up to its resume point, and on a live channel up to the later of its `duration` and its resume point. When a break, plus the rule's [minimum spacing](#limits), takes longer than the interval, the slots that fall inside it are [left out](#why-a-break-is-missing). For example, a 65-second break every 60 seconds plays at every other slot.
 
 ## Limits
 
