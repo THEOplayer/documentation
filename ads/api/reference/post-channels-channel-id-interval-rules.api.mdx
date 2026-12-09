@@ -1,0 +1,276 @@
+---
+id: post-channels-channel-id-interval-rules
+title: 'Post /channels/{channelId}/intervalRules'
+description: 'Create an interval rule on a channel on the `mediatime` or `wallclock` timebase. On a VOD channel its breaks are placed by the next channel sync (`intervalRules`), as the last step: at its slots inside the asset, filling around the breaks already there. On a live channel its breaks are placed ahead of each slot as the stream reaches it.'
+sidebar_label: 'Post /channels/{channelId}/intervalRules'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'post api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Post /channels/{channelId}/intervalRules'}></Heading>
+
+<MethodEndpoint method={'post'} path={'/api/v1/channels/{channelId}/intervalRules'} context={'endpoint'}></MethodEndpoint>
+
+Create an interval rule on a channel on the `mediatime` or `wallclock` timebase. On a VOD channel its breaks are placed by the next channel sync (`intervalRules`), as the last step: at its slots inside the asset, filling around the breaks already there. On a live channel its breaks are placed ahead of each slot as the stream reaches it.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' }]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            name: { description: 'Display name of the rule. Optional.', type: 'string', minLength: 1 },
+            break: {
+              type: 'object',
+              properties: {
+                templateId: { type: 'string', minLength: 1, description: 'Identifier of the break template that plays.' },
+                duration: {
+                  description:
+                    "Duration of the break in seconds, in place of the template's. Required when the template has no duration; without it the template's duration applies, also after the template changes.",
+                  type: 'number',
+                  minimum: 0,
+                  exclusiveMinimum: true,
+                },
+                resumeOffset: {
+                  description:
+                    "Seconds after the start of the break where the content resumes, in place of the template's. `0` inserts the break without skipping content. Defaults to the template's resume offset, else to the break's duration, which replaces that much content.",
+                  type: 'number',
+                  minimum: 0,
+                },
+              },
+              required: ['templateId'],
+              description: 'The break placed at every interval. One break can play several ads through its template.',
+            },
+            interval: {
+              description:
+                'Seconds between breaks. On a mediatime channel, required: a break starts at every multiple of the interval from the start of the asset, never at the start itself and only when it ends before the asset does. On a wallclock channel, the slots are at `startDate` and every interval after it, at least the deployment minimum apart (60 seconds by default); a rule there has either an `interval` or a `schedule`.',
+              type: 'number',
+              minimum: 1,
+            },
+            schedule: {
+              description:
+                'Wallclock channels only, instead of an `interval`: the slots are the times a cron expression matches in a timezone, from `startDate` on. Rejected when two consecutive slots come closer than the deployment minimum (60 seconds by default).',
+              type: 'object',
+              properties: {
+                cron: {
+                  type: 'string',
+                  minLength: 1,
+                  description:
+                    'Cron expression of the slots: five fields (minute, hour, day of month, month, day of week), or six with seconds first. For example `*/15 18-22 * * 1-5`: every 15 minutes from 18:00 to 23:00 on weekdays.',
+                },
+                timezone: {
+                  type: 'string',
+                  minLength: 1,
+                  description:
+                    'IANA timezone the expression is read in, for example `Europe/Brussels`. Slots keep their local time across daylight-saving changes: a time the clock skips moves an hour later, a time it repeats has one slot.',
+                },
+              },
+              required: ['cron', 'timezone'],
+            },
+            startDate: {
+              description:
+                'Wallclock channels only, and required there: when the rule starts. With an `interval`, the first slot is at this time; with a `schedule`, it is the first slot when it matches the schedule, otherwise the first match after it.',
+              anyOf: [
+                {
+                  type: 'string',
+                  format: 'date-time',
+                  pattern:
+                    '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$',
+                },
+                { type: 'number' },
+              ],
+            },
+            endDate: {
+              description: 'Wallclock channels only: when the rule ends, exclusive. No slot starts at or after it. Runs until disabled when absent.',
+              anyOf: [
+                {
+                  type: 'string',
+                  format: 'date-time',
+                  pattern:
+                    '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$',
+                },
+                { type: 'number' },
+              ],
+            },
+            minSpacing: {
+              description:
+                'Minimum seconds between a break of the rule and any other break, on both sides: from where the previous break is over to the next break (on live channels the later of its end and where the content resumes after it, on VOD channels where the content resumes). A break that comes closer is left out. To the breaks of a rule applied before it, the larger spacing of the two rules applies. Defaults to `0`.',
+              type: 'number',
+              minimum: 0,
+            },
+            excludeStart: {
+              description: 'VOD channels only: no break starts in the first N seconds of the asset. Defaults to `0`.',
+              type: 'number',
+              minimum: 0,
+            },
+            excludeEnd: {
+              description: 'VOD channels only: no break ends in the last N seconds of the asset. Defaults to `0`.',
+              type: 'number',
+              minimum: 0,
+            },
+            maxBreaks: {
+              description:
+                'VOD channels only: maximum number of breaks the rule places in the asset: the first ones that fit, in asset order. Breaks left out do not count. Unlimited when absent.',
+              type: 'integer',
+              minimum: 0,
+              exclusiveMinimum: true,
+              maximum: 9007199254740991,
+            },
+            priority: {
+              default: 0,
+              description:
+                "Order among the channel's interval rules: a sync applies them from lowest to highest priority, oldest first on a tie, each filling around the breaks the earlier ones placed. Negatives are allowed. Defaults to `0`.",
+              type: 'integer',
+              minimum: -9007199254740991,
+              maximum: 9007199254740991,
+            },
+            enabled: {
+              default: true,
+              description:
+                'Whether the rule places breaks. On a VOD channel a sync removes the breaks of a disabled rule; on a live channel the breaks already placed stay. Defaults to `true`.',
+              type: 'boolean',
+            },
+            id: {
+              description: 'Unique interval rule identifier within the channel. Provided by the customer or auto-generated when omitted.',
+              type: 'string',
+              minLength: 1,
+            },
+          },
+          required: ['break'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '201': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              name: { description: 'Display name of the rule. Optional.', type: 'string', minLength: 1 },
+              break: {
+                type: 'object',
+                properties: {
+                  templateId: { type: 'string', minLength: 1, description: 'Identifier of the break template that plays.' },
+                  duration: {
+                    description:
+                      "Duration of the break in seconds, in place of the template's. Required when the template has no duration; without it the template's duration applies, also after the template changes.",
+                    type: 'number',
+                    minimum: 0,
+                    exclusiveMinimum: true,
+                  },
+                  resumeOffset: {
+                    description:
+                      "Seconds after the start of the break where the content resumes, in place of the template's. `0` inserts the break without skipping content. Defaults to the template's resume offset, else to the break's duration, which replaces that much content.",
+                    type: 'number',
+                    minimum: 0,
+                  },
+                },
+                required: ['templateId'],
+                additionalProperties: false,
+                description: 'The break placed at every interval. One break can play several ads through its template.',
+              },
+              interval: {
+                description:
+                  'Seconds between breaks. On a mediatime channel, required: a break starts at every multiple of the interval from the start of the asset, never at the start itself and only when it ends before the asset does. On a wallclock channel, the slots are at `startDate` and every interval after it, at least the deployment minimum apart (60 seconds by default); a rule there has either an `interval` or a `schedule`.',
+                type: 'number',
+                minimum: 1,
+              },
+              schedule: {
+                description:
+                  'Wallclock channels only, instead of an `interval`: the slots are the times a cron expression matches in a timezone, from `startDate` on. Rejected when two consecutive slots come closer than the deployment minimum (60 seconds by default).',
+                type: 'object',
+                properties: {
+                  cron: {
+                    type: 'string',
+                    minLength: 1,
+                    description:
+                      'Cron expression of the slots: five fields (minute, hour, day of month, month, day of week), or six with seconds first. For example `*/15 18-22 * * 1-5`: every 15 minutes from 18:00 to 23:00 on weekdays.',
+                  },
+                  timezone: {
+                    type: 'string',
+                    minLength: 1,
+                    description:
+                      'IANA timezone the expression is read in, for example `Europe/Brussels`. Slots keep their local time across daylight-saving changes: a time the clock skips moves an hour later, a time it repeats has one slot.',
+                  },
+                },
+                required: ['cron', 'timezone'],
+                additionalProperties: false,
+              },
+              startDate: {
+                description:
+                  'Wallclock channels only, and required there: when the rule starts. With an `interval`, the first slot is at this time; with a `schedule`, it is the first slot when it matches the schedule, otherwise the first match after it. An ISO 8601 datetime string.',
+                type: 'string',
+              },
+              endDate: {
+                description:
+                  'Wallclock channels only: when the rule ends, exclusive. No slot starts at or after it. Runs until disabled when absent. An ISO 8601 datetime string.',
+                type: 'string',
+              },
+              minSpacing: {
+                description:
+                  'Minimum seconds between a break of the rule and any other break, on both sides: from where the previous break is over to the next break (on live channels the later of its end and where the content resumes after it, on VOD channels where the content resumes). A break that comes closer is left out. To the breaks of a rule applied before it, the larger spacing of the two rules applies. Defaults to `0`.',
+                type: 'number',
+                minimum: 0,
+              },
+              excludeStart: {
+                description: 'VOD channels only: no break starts in the first N seconds of the asset. Defaults to `0`.',
+                type: 'number',
+                minimum: 0,
+              },
+              excludeEnd: {
+                description: 'VOD channels only: no break ends in the last N seconds of the asset. Defaults to `0`.',
+                type: 'number',
+                minimum: 0,
+              },
+              maxBreaks: {
+                description:
+                  'VOD channels only: maximum number of breaks the rule places in the asset: the first ones that fit, in asset order. Breaks left out do not count. Unlimited when absent.',
+                type: 'integer',
+                minimum: 0,
+                exclusiveMinimum: true,
+                maximum: 9007199254740991,
+              },
+              priority: { type: 'number', description: "Order among the channel's interval rules; lower applies first." },
+              enabled: { type: 'boolean', description: 'Whether the rule places breaks.' },
+              id: { type: 'string', description: 'Unique interval rule identifier within the channel.' },
+              createdAt: { type: 'string', description: 'Timestamp when the interval rule was created, as an ISO 8601 datetime string.' },
+            },
+            required: ['break', 'priority', 'enabled', 'id', 'createdAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

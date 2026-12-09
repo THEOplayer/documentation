@@ -1,0 +1,248 @@
+---
+id: get-organizations-slates
+title: 'Get /organizations/slates'
+description: "List the organization's slates with pagination, filtering, and sorting. Channels use one by `slate.slateId`, or the default (`isDefault`) when their slate has neither an asset nor a `slateId`."
+sidebar_label: 'Get /organizations/slates'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /organizations/slates'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/organizations/slates'} context={'endpoint'}></MethodEndpoint>
+
+List the organization's slates with pagination, filtering, and sorting. Channels use one by `slate.slateId`, or the default (`isDefault`) when their slate has neither an asset nor a `slateId`.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    minDuration: {
+                      description:
+                        'Seconds of the break that must remain for the player to start the slate, for channels using this slate without a `minDuration` of their own. Minimum 0; the player uses 5 when omitted.',
+                      type: 'number',
+                      minimum: 0,
+                    },
+                    assets: {
+                      minItems: 1,
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          id: { type: 'string', minLength: 1, description: 'Identifies the slate in reporting.' },
+                          mediaType: { type: 'string', enum: ['video', 'image'], description: 'Media type of an asset: `video` or `image`.' },
+                          mimeType: {
+                            description:
+                              'MIME type of the asset media (for example `video/mp4`), when known. Allows the player to determine upfront whether it can play this asset; otherwise it has to try, making asset preparation slower.',
+                            type: 'string',
+                          },
+                          interaction: {
+                            description: 'Optional interaction behavior for the asset, such as a click-through URL.',
+                            type: 'object',
+                            properties: {
+                              clickThrough: {
+                                description: 'Click-through URL opened when the viewer interacts with the ad. Must be a public http(s) URL.',
+                                type: 'string',
+                                minLength: 1,
+                              },
+                            },
+                            additionalProperties: false,
+                          },
+                          type: {
+                            type: 'string',
+                            enum: ['static'],
+                            description: 'Asset type discriminator. `static`: a direct content reference such as a media or image URL.',
+                          },
+                          uri: {
+                            anyOf: [
+                              { type: 'string', minLength: 1 },
+                              {
+                                minItems: 1,
+                                type: 'array',
+                                items: {
+                                  type: 'object',
+                                  properties: {
+                                    value: {
+                                      type: 'string',
+                                      minLength: 1,
+                                      description:
+                                        'The asset URI for this entry (for example a media or VAST tag URL). Must be a public http(s) URL.',
+                                    },
+                                    targeting: {
+                                      description: 'Optional device targeting that selects when this URI is used.',
+                                      type: 'object',
+                                      properties: {
+                                        deviceType: {
+                                          description:
+                                            'Device type this entry targets. When a break provides several variants, the player selects the one matching the viewer device.',
+                                          type: 'string',
+                                          enum: ['console', 'desktop', 'tablet', 'mobile', 'tv'],
+                                        },
+                                        platform: {
+                                          description: 'Runtime platform this entry targets.',
+                                          type: 'string',
+                                          enum: ['web', 'android', 'ios', 'tvos', 'roku', 'chromecast'],
+                                        },
+                                        os: {
+                                          description: 'Operating system this entry targets.',
+                                          type: 'string',
+                                          enum: [
+                                            'android',
+                                            'chromeos',
+                                            'ios',
+                                            'ipados',
+                                            'linux',
+                                            'macos',
+                                            'rokuos',
+                                            'tizen',
+                                            'tvos',
+                                            'vizio',
+                                            'webos',
+                                            'windows',
+                                            'xbox',
+                                          ],
+                                        },
+                                        osVersion: {
+                                          description:
+                                            'Inclusive range of OS versions this entry targets; requires `os` other than `vizio` or `xbox`. The player compares the device OS version to each bound part by part as integers, over the parts the bound specifies: extra device parts are ignored and a part the device version lacks counts as `0` (a `max` of `3` matches `3.2.1`, a `min` of `6.5` does not match `6.4.9`). A device whose OS version is unknown does not match.',
+                                          type: 'object',
+                                          properties: {
+                                            min: {
+                                              description: 'Lowest OS version this entry targets, inclusive.',
+                                              type: 'string',
+                                              pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                            },
+                                            max: {
+                                              description:
+                                                'Highest OS version this entry targets, inclusive. Compared over the parts it specifies: `3` matches `3.2.1`.',
+                                              type: 'string',
+                                              pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                            },
+                                          },
+                                          additionalProperties: false,
+                                        },
+                                      },
+                                      additionalProperties: false,
+                                    },
+                                  },
+                                  required: ['value'],
+                                  additionalProperties: false,
+                                },
+                              },
+                            ],
+                            description:
+                              'Location of the static asset: either a single URL string, or an array of URL entries each with optional device targeting. Must be a public http(s) URL.',
+                          },
+                          assetParameters: {
+                            description:
+                              'Optional parameters passed through to the player as a string map, appended as query parameters to the asset URL (to the selected entry when `uri` is an array). Values may contain `$NAME$` macros resolved by the player. Do not set on a signed or tokenized URL, since the added query parameters can invalidate its signature. On create and update: at most 150 parameters; keys up to 128 and values up to 4096 characters.',
+                            type: 'object',
+                            additionalProperties: { type: 'string' },
+                          },
+                        },
+                        required: ['id', 'mediaType', 'type', 'uri'],
+                        additionalProperties: false,
+                      },
+                      description: 'The slate asset: one static image or video asset, without `duration`.',
+                    },
+                    name: { description: 'Human-readable display name for the slate. Not part of the break manifest.', type: 'string' },
+                    id: { type: 'string', description: 'Unique slate identifier.' },
+                    isDefault: {
+                      type: 'boolean',
+                      description:
+                        "Whether this is the organization's default slate, used by every channel whose slate is enabled without an asset or `slateId` of its own. At most one slate is the default: making one the default takes it from the other. Defaults to `false`.",
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the slate was created, as an ISO 8601 datetime string.' },
+                    updatedAt: { type: 'string', description: 'Timestamp of the last change to the slate, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['assets', 'id', 'isDefault', 'createdAt', 'updatedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

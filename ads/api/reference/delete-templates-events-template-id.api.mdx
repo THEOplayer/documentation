@@ -1,0 +1,40 @@
+---
+id: delete-templates-events-template-id
+title: 'Delete /templates/events/{templateId}'
+description: 'Delete /templates/events/{templateId}'
+sidebar_label: 'Delete /templates/events/{templateId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJyNk8tu2zAQRX+FmJUN0FZddKWdAXthtECCNO3G8IIWxxYRiWTIkRJV0L8XI9nyIwXSlR4cnnncOy14FVSJhCFCum0hZjmWCtIWqPEIKUQKxh6hk2AspOAV5SDBqpIPCUtfKMKNBgkBXysTUENKoUIJGmMWjCfj+OJGoyVzMBiEOwjKUWCNlsQZMYdux4zonY0YuYKvX77x45azwoOqChJPp0joOgnOY1AcsNGQgsYCCWdncpz1meLsplpSR+4Yns9RsLsvedVzRDKCkgGUtBdSBxJKpNxdEoMcppRCorxJ6sWngIhZFQw1vQJ7FU22rBiw3Ulw4chNbXc8nnPgT1ZpGNJV+KhZTuQZ20dBOsTAfXvLx414wUZMqoiBBZ0KZbWImAUkMfEqxjcX9HTO4p/KGFMob75jAydX5Kg0hosv3mcuHGdGf8j5EI7Kmj+9VsKMlpj3Khp7cH0KQwVTHjyZ3wbfxFJHsXzcgIQaQxxI9YLL8i5SqSzfOqX+X9Fu6hrbInynxBfKWKZXoeCzQc0t98wlLNg9o2skDHyQkF4ZbCchd5H4WtvuVcRfoeg6/v1aYWgGbWsVjNpzr9sWtIn8riE9qCLe708LmbOEliCFydNp06bi862S/27tLKNlDWtVVPwFEl6wud3rbtddOXy1/rF+XkPX/QW263Qb
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/events/{templateId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/events/{templateId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete /templates/events/\{templateId\}
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'templateId', required: true, description: 'Identifier of the event template.' }]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

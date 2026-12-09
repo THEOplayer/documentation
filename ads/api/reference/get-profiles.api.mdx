@@ -1,0 +1,148 @@
+---
+id: get-profiles
+title: 'Get /profiles'
+description: 'List all profiles with pagination, filtering, and sorting. A profile is a reusable set of profile breaks and marker rule templates for VOD channels on the `mediatime` timebase; a channel sync applies them to every channel carrying the profile (see `/channels/:channelId/profiles`).'
+sidebar_label: 'Get /profiles'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /profiles'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/profiles'} context={'endpoint'}></MethodEndpoint>
+
+List all profiles with pagination, filtering, and sorting. A profile is a reusable set of profile breaks and marker rule templates for VOD channels on the `mediatime` timebase; a channel sync applies them to every channel carrying the profile (see `/channels/:channelId/profiles`).
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Unique profile identifier.' },
+                    name: { type: 'string', minLength: 1, description: 'Human-readable display name for the profile.' },
+                    syncStatus: {
+                      type: 'object',
+                      properties: {
+                        state: {
+                          type: 'string',
+                          enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                          description:
+                            'Summary over the channels carrying the profile: `RUNNING` while any sync runs, else `QUEUED` while any waits, else `FAILED` if any failed, else `COMPLETED` once a channel was synced, else `NOT_SYNCED`.',
+                        },
+                        percent: {
+                          type: 'number',
+                          description:
+                            'Channels whose last sync finished (completed or failed), as a percentage of the channels carrying the profile; 0 without channels.',
+                        },
+                        channels: {
+                          type: 'object',
+                          properties: {
+                            total: { type: 'number', description: 'Channels carrying the profile.' },
+                            notSynced: { type: 'number', description: 'Channels never synced since the profile was attached.' },
+                            queued: { type: 'number', description: 'Channels whose sync waits for a worker.' },
+                            running: { type: 'number', description: 'Channels whose sync is in progress.' },
+                            completed: { type: 'number', description: 'Channels whose last sync completed.' },
+                            failed: { type: 'number', description: 'Channels whose last sync failed.' },
+                          },
+                          required: ['total', 'notSynced', 'queued', 'running', 'completed', 'failed'],
+                          additionalProperties: false,
+                          description: 'The channels carrying the profile, counted by the state of their last sync of it.',
+                        },
+                      },
+                      required: ['state', 'percent', 'channels'],
+                      additionalProperties: false,
+                      description: 'Where the channels carrying the profile stand with their sync of it.',
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the profile was created, as an ISO 8601 datetime string.' },
+                    updatedAt: { type: 'string', description: 'Timestamp of the last change to the profile, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['id', 'name', 'syncStatus', 'createdAt', 'updatedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

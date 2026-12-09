@@ -1,0 +1,59 @@
+---
+id: delete-templates-events
+title: 'Delete /templates/events'
+description: 'Delete /templates/events'
+sidebar_label: 'Delete /templates/events'
+hide_title: true
+hide_table_of_contents: true
+api: eJx9VE1v2zAM/SsCTy2gNMuwk2/ZkkOwAi26bpfAB8ZmbLW2pEp0Wi/wfx8oJ+7HhuUQJ+Ij+R755CMEeuoo8ldX9pAd018TqISMQ0caCmeZLEsIvW9MgWycnT9EZ+UsFjW1KL+49wQZuN0DFQwafHCeAhuKEjVlerTGbpjaCNlCnzMwBOxBgxkDU6XIwdgKtCRdk624hmwxaCgpFsF4oQEZbEqybPaGQlRur7gmRQeyrJha3yBTVOxUSQ0xXaklq4YwsnKWlInqrPYKhkG/0b5NhPNhGI+jdzaOQj5/+iKP9yRWtMeuYXV3QqZqIj8Na1NCBiOD2cRqllhG0MBYRel4fw5B/lHkKiWr+ZQ9n7Jb4tq9NpDBo0wK5ujN/LD4V06koguGe8i2R9hhNMWyk5xtrsGFSvhu8yF/Bf6QLY/638CnTdXMXsomFGQjBj6KWN5u1CP16qKLFCy2dKnQlipSEYjVhccYn10oL69gmGhMLdCb75RcIqVqwpICaJAykMHLzIVqZsq/et6ECq35ndagzGSVcd3i4btX969fsPUNTW7dnh2YD9J27xIdwwKBG8/ml6FntSyjWt5uQMOBQhy7HhYiwbvILaZbcqL5nzW+oz2pZnrhuW/QWCnYhUZi4363MhLpuhALTdbRcCqZa6hdZAEejzuM9DM0wyDHTx2Fflz2AYPBnQjaisjTWMUVj9RDBt/Gyz+7FzoCb7pxGR9eBOKVyYir9fX6fg0adqdXSutKyQr4DDp9ZwByPSQ/eSqdHaFBW3VYCXasKp8/PGuW1w==
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/events'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/events'} context={'endpoint'}></MethodEndpoint>
+
+Delete /templates/events
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            ids: {
+              minItems: 1,
+              type: 'array',
+              items: { type: 'string', minLength: 1 },
+              description: 'Identifiers of the event templates to delete. At least one is required.',
+            },
+          },
+          required: ['ids'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

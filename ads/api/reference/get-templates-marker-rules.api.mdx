@@ -1,0 +1,199 @@
+---
+id: get-templates-marker-rules
+title: 'Get /templates/markerRules'
+description: 'List the marker rule templates of the organization with pagination, filtering, and sorting. A channel marker rule can be created from one (`ruleTemplateId`), and a profile applies its rule templates to every VOD channel carrying the profile.'
+sidebar_label: 'Get /templates/markerRules'
+hide_title: true
+hide_table_of_contents: true
+api: eJzlWW1v20YS/iuDRYGzAUqW06a9yMgHIRYS45LYZytpC8M4rsmRuA25y+wuraiG/vthZlciJTmWk+KAAvdNInfn9ZlX3oscXWZV7ZXRYijeKufBFwiVtJ/Qgm1KBI9VXUqPDsyUXxo7k1r9KekSzJUvoJYzpfl/AlNVerRKzxKQOgdnrFd61ocRZIXUGssN4pnUcIuQWZQec5haU4HRCAcpvZ5E1md5ehjISaitmaoSQdZ1qdCB8m5bTm8A79Au4OP56ZprJq1dKD1jFSKRvkhELa2s0KN1Ynh9L1xWYCXF8F7kOJVN6cXwOBF+UaMYCqU9ztCKRFRKq6qp+GUlv4TfLwaDX45fvHj2/Kdffhq8eHG8TIQis35u0C5EIrSsiEotZygSYfFzoyzmYjiVpcNkyxcXcoagm+oWLSlk0TdW92FSIEyVdZ6MjqAcHPfFMnlQ8GeDp0p+PBg8IuyV+vMJAr8PspopKI+Va4WGGi1Lm8At+jmihmN25vFgsC17FNd5QpD4ikwBYvslOucfsoTLq3+/jcAE/FJbdI6wezA19F9WdYmQOi99416+vByPTn8/yRvLgH458y9/HKSHfRjLrACLzjQ2QyJjXISfmWuQZWnmvZICyEwjL3lbkrOwzB3ra2q00hvrvktriqRv0DkzVSV7DgnfFFqtaCyPNxyacLs4gdriVH0BGd6FkE57KZB5iDrqnALH2BxtH04DvJiExjk6HwF5EKN45Du3DvtieUNSu9poh47UfTYYBJx2BY9k4TKeFInIjPaoPZ3laM/YI0d/OLrwgP3M7R+YkY1qS6b2KrDLpe+ektZKMiujdP9tle96aNvoH7T63DycNUHlqL2aKrRsWKV3ciihITp5xyjK1aVcAL1dpV8in4ArCHVKO48yD0HnIDM6V3TVgdLscaVnAXs5esw4YxfKeWMXfRjdOtQe5gXqNWEopANtNKfGHVg6b1FWE368axPUlEquxZu3VyIRp6OrN+Jm21JXTAHoKsgNg63yuTdDSN+8vUrBWEiJSsoG8nu4vvowZq6T8eXo/Wv6Pf44fj/ZFeFdYMoieAOV9FnRhzdvr4aQvvowTuEgHf826f3W4z9eztxhFCWSbk90HvG5PpC8Q0iZdQoH7y5OIR3fofZB8ZQKk/bukFVau+u1NU3NaLMo83NdLsTQ22YnuEeUVajQ3qFrzUc1lLVovUiFWNKRVdTPmAMcMPi5ktdSWXc4bO8wCXQBD1Ivwh0oTJm7VfHtPArnQp0lWoQ45VdU+jDSkErvrbptPKbhyIqFBCvnK/HXh+CAYZ5Jhz2lHWqnSNNycXgCElKXefzx+Q6lkLNibOSYmRxzuHo1Gfd+fA61XJRG5iBnkkIlBInURqtMlnAnywZZM016dIhG0ShgTeNBBsKcz2Xeo0eRcijIFh3aO8wjxfSH84vJ2cez8a//Gb3//Ye0JawX8YiZgtQd1Y2NinS6r0K6/qbaDqTFUGowB6M3QEl6rIBHDo1OiwnHkWmD+6Tb8YzbJsYEwOhywZ0byd+TZRnTQ4RTJ0fsJNXHgXyuSY01mIdRCF9ID1XjPOkYI/MRHkbj+ZS7tsdT+L7UsTbGbrK4ILDRveFXQMuB/AkX+4vEu224E9qTiI38AdgzaYbLfuIfGVXk6JY+G7KQd3iyi0gq7Ws09sVy2W0srgOzoNdKhJtEyDykK1ledOz7YBsyejjCWweTXCzvTN2hXsuR/FVfhnDZ48in5IzHHLtmRk0JvqJOS+eTYLOGe4ELa2ZWVme5SIS8k6p831QiEQ5nFWrPZZ/O8/vuww+1WhHafryr0+mW5KzW96EmWGTtmYQr3qOgOYndPeaUUOZWec91I6fOs5YWOfW0yXZqbPU/AdqTCsBe4N0sSTROdKOy3O3Efi3QF9Q2rMqlcvy7TY1kHX5i9FTNGjJA6JfYKFXbdQw7dTIW0FWgUL6mZ7JsuGmnBBwKrTZtdyfLjYrdh8tgUS6s9GJVt9p+sA+UjKnT557vgGoAJeb0kDJ/qwTn/U7OvTWmRKlbzNOlmyVFpTJW+cWupcZBemo1eWIAWZk4dsdZ/B9uRxd3AlTULFQotYNCzcjYKybrXnVX1gTmhcqKWBjn1Ny05iul8x1lwjRN8YGaanm3s28V3e/3NYNoVVpYtGLFlUZkwcNvt9tPII1mOMvThMbOVU+dJl2kpCRYaH3Xc9X+iJ6oCp2XVd229d0mey7datcSGkQNZ1fn8M+fB8eQS49eVQiBNHO+tSg/tVuY/fzP2mknRiSTaMehiNCNhY8vKJjWJ+IgwAp0OkrBqOO9zVnunjDQtXPLlo3aBVBsOYjlYlMMZtfU+bcbPupN2GPAz3jMoEcr2k8w/VaaVFwn2ukrWSXO7RGihXYXNruO3DBlV9HHs+/DtqRFlJlSF0x7geCo9UZw/4TN+7D2VIzSx/ZhbGLlIkdw6L+6GGsXWHs5bC+wyAHofIxhohMGUeNluZ/ahI51BA40GcyrLSQveEBm1jjHHS/xcC0TUtl9OyemAtx1hA1ULEzMbhdbcR3ZWfQFDTeE+LaifLH2PlToJS1g1lJ0fLYjCm9qNsCzB45Lrtphr6aMpgwlZuh7611wL2S/SyoVpJGc0ZpXrCKBFavQFybeZO6+EENxJGt1dHd8tCZ1tEnKYdaEAnh9L26lU9mooYvXN4kwdkaiXN/Q6mt18IrWVcGfneNr5xbe10SWT1FBojM7vh5dnMEnXMBB42h4qvAwbNkxs+jhoJbOzY3Nw34hitEmylr9ixstXi8WKHNGU9wvfukZO+txptka1rr7/nadFdyn9NQwC+VLjPvHjwrnMModjC7OqK1D6wKlu2OOSON8JTkxRNav0cNXDb0hzH27FPy//FoRPenxiz+qS6k0lylbhjzK+CM3k9WP6fga57Tsb616k4jCOE+n7+9vpcMPtlwu6XFYOhOmc+Vik/RQjHcd8S2fKr6iAg9aq1QUpxfB4+DTxfjODxB7JYpZ8Tul+ht/hHhU8/VHlr+q99/nQ8Sj+sbPK622N/THKlKXU3myypgUHOHOKMuw7t7a+Uyx7NaX1+OJWC7/C1eSQGc=
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /templates/markerRules'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/templates/markerRules'} context={'endpoint'}></MethodEndpoint>
+
+List the marker rule templates of the organization with pagination, filtering, and sorting. A channel marker rule can be created from one (`ruleTemplateId`), and a profile applies its rule templates to every VOD channel carrying the profile.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Unique marker rule template identifier within the organization.' },
+                    name: {
+                      description:
+                        'Display name of the rule, shown instead of its conditions in listings and detection history. Absent when the rule has none.',
+                      type: 'string',
+                    },
+                    streamType: { type: 'string', enum: ['HLS', 'DASH'], description: 'Stream type a marker rule applies to: `HLS` or `DASH`.' },
+                    type: {
+                      type: 'string',
+                      enum: ['CUE', 'DATERANGE', 'EVENT'],
+                      description:
+                        'Marker type to match. HLS: `CUE` (`EXT-X-CUE` tags) or `DATERANGE` (`EXT-X-DATERANGE` tags). DASH: `EVENT` (MPD `EventStream` events).',
+                    },
+                    conditionGroups: {
+                      readOnly: true,
+                      description:
+                        'Alternatives a marker can match the rule on, as a list of groups (arrays of pairs): the rule matches when any group holds, and a group holds when every pair in it matches. An `attribute` pair matches a raw marker attribute (name case-insensitively); a `scte35` pair matches a field of the decoded SCTE-35 payload against its canonical value and never matches a marker without a decodable ad-out payload. The reserved value `$OPTIVIEW_ANY$` matches any value of an attribute or field the marker has. `scte35` pairs are allowed on `DATERANGE` and `EVENT` rules, and in the same group as `attribute` pairs on `DATERANGE` rules only. A catch-all has no groups.',
+                      type: 'array',
+                      items: {
+                        readOnly: true,
+                        description: 'One alternative: pairs that must all match.',
+                        type: 'array',
+                        items: {
+                          oneOf: [
+                            {
+                              type: 'object',
+                              properties: {
+                                type: { type: 'string', enum: ['attribute'], description: 'Pair type: a raw marker attribute.' },
+                                key: { type: 'string', description: 'Marker attribute name, matched case-insensitively.' },
+                                value: { type: 'string', description: 'Value the attribute must have; `$OPTIVIEW_ANY$` for any value.' },
+                              },
+                              required: ['type', 'key', 'value'],
+                              additionalProperties: false,
+                              description: 'A raw marker attribute that must have the given value.',
+                            },
+                            {
+                              type: 'object',
+                              properties: {
+                                type: { type: 'string', enum: ['scte35'], description: 'Pair type: a field of the decoded SCTE-35 payload.' },
+                                key: {
+                                  type: 'string',
+                                  enum: [
+                                    'spliceCommandType',
+                                    'uniqueProgramId',
+                                    'availNum',
+                                    'segmentationTypeId',
+                                    'segmentationUpidType',
+                                    'segmentationUpid',
+                                  ],
+                                  description: 'Decoded SCTE-35 field.',
+                                },
+                                value: {
+                                  type: 'string',
+                                  description:
+                                    'Value the field must have, or `$OPTIVIEW_ANY$` for any value; returned as written and compared in canonical form.',
+                                },
+                              },
+                              required: ['type', 'key', 'value'],
+                              additionalProperties: false,
+                              description: 'A field of the decoded SCTE-35 payload that must have the given value.',
+                            },
+                          ],
+                        },
+                      },
+                    },
+                    catchAll: {
+                      description:
+                        'Whether the rule is the catch-all for the configured stream and marker type: it matches every marker and is evaluated only when no conditional rule matches. Requires a rule without conditions. Only present (as `true`) on catch-all rules.',
+                      type: 'boolean',
+                      enum: [true],
+                    },
+                    priority: {
+                      description:
+                        "Evaluation order among the channel's conditional rules; lower means higher priority. Absent on catch-all rules, which are always evaluated last.",
+                      type: 'number',
+                    },
+                    enabled: {
+                      type: 'boolean',
+                      description:
+                        'Whether the rule is evaluated. Only one catch-all can be enabled per organization, `channelId`, `streamType`, and marker `type`.',
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the marker rule was created, as an ISO 8601 datetime string.' },
+                    breakTemplateId: {
+                      type: 'string',
+                      description: 'Identifier of the break template a rule created from this template applies when it matches.',
+                    },
+                    profileIds: { type: 'array', items: { type: 'string' }, description: 'The profiles that apply this template.' },
+                    updatedAt: { type: 'string', description: 'Timestamp of the last change to the template, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['id', 'streamType', 'type', 'conditionGroups', 'enabled', 'createdAt', 'breakTemplateId', 'profileIds', 'updatedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

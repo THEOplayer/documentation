@@ -1,0 +1,43 @@
+---
+id: delete-profiles-profile-id-breaks-profile-break-id
+title: 'Delete /profiles/{profileId}/breaks/{profileBreakId}'
+description: 'Remove a profile break from the profile; the channels drop its copy on their next sync.'
+sidebar_label: 'Delete /profiles/{profileId}/breaks/{profileBreakId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VMtu2zAQ/BViTwlA203Rk3pykRyMFkiQPi6GD7S4sohIJLOknKgC/71YveKkaIE27cnWajUznFluBxpDTsZH4yxkcIu1O6JQwpMrTIViT6juREGuFrHEqfy+f8hLZS1WQWhyXpgYRO58K5zlt4aExccoQmvzJUjwilSNESlAtu0g5CXWCrIOYusRMgiRjD1AkmBYiFexBAlW1fxypN1okEB43xhCDVmkBuWLA2w02mgKgyRccSp5CUn+Je0H9uA13IOLS0g7hgje2YCBRbx9845/nsNcYqGaKorbsRNSkuA8kuKGjYYMNFYYcTHCh8Xsz6JnmgtPyqM6sPFwM34COwk1xtI9wfUhxRIyWClvVseL1YS/6maCtBoY5tJIkUBCwLwhE9s+4L0KJl83jLfdSXB0YOXbHXswNX7mNAYnTtrnbMoYPcP2XZANPfDS9fXNRtxhK86agMTBnQtltQiYE0Zx5lUID470OQ/AJGOmUN58xBbG9EtUGukp/8eFo8PC6J84r+mgrPneByLMHPuyj8rYwvUUJlaMcu2j+WbwQax1EOubDUg4IoUB6XjBsrwLsVaWvxqpL/tIxJ9G8ExmB7mzEW38rxd7dDLiY1z5ShnLB2qoYv5hnrZsM5/6gkdsGkAJ2em1Hs50Up1mdyehdCEyTNftVcCvVKXE5fsGqR3G66jIqD3bve1Am8D/NWSFqsLLa3rqytnteKHPxW8Wxy/OOI2Q5fk5qqrhJ5Bwh+2zlcV7599KmvbJa4RN9qZdOtkEl1efrr5cQUo/AJQ4GnQ=
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /profiles/{profileId}/breaks/{profileBreakId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/profiles/{profileId}/breaks/{profileBreakId}'} context={'endpoint'}></MethodEndpoint>
+
+Remove a profile break from the profile; the channels drop its copy on their next sync.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' },
+    { schema: { type: 'string' }, in: 'path', name: 'profileBreakId', required: true, description: 'Identifier of the profile break.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

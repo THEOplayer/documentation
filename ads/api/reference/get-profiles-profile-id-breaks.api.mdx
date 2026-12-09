@@ -1,0 +1,127 @@
+---
+id: get-profiles-profile-id-breaks
+title: 'Get /profiles/{profileId}/breaks'
+description: 'The profile breaks of the profile, oldest first: the break templates it places on every VOD channel carrying it, each at its own `start`.'
+sidebar_label: 'Get /profiles/{profileId}/breaks'
+hide_title: true
+hide_table_of_contents: true
+api: eJzNV1Fv20YM/ivEPSWAHNtFtzbewxCgQxEMW4Im7R7SAKYlSrpGulPvKKeu4f8+8E62lTixkz0tT47NIz9+JL/jLVVGPnW6YW2NmqjrkqBxNtcVwcwR3nmwOfD22wRslZFnyLXzPAk/BUNgqpsKmTxohqbClDxYAzQnt4AvFx8gLdEYqiBF5xbaFKA5AcK0BGTQ7MHeG5h6RsfTE5WoBh3WxOS8mtwslU9LqlFNliqjHNuK1WScKF40pCZKG6aCnEpUrY2u2zr8WOOP+Pl0NHo3Pj1988vbd29Hp6fjVaK0pPu9JbdQiTJYi5cGC1KJcvS91Y4yNcmx8pQ84ugSCwLT1jNywBYccevMCQh1gRQQN6A9jE/UKnkS+JvRS5GPR6M9YK/0zxcA/jtitTloptpvQUNDLqBNYEZ8T2RgDGgyGI9Gj7F3cD07bQq1xtQglz1IsUfOsweY2LU7kM4zMqxzHWH1+utErW7lsG+s8eQl8pvRKJLXd/AhUgmfOkuVqNQaJsNii01T6RTFdvjNy4EnUrGzb5SyNJqzDTnWMVyG3LdC51BYD9QdPq2zXbIeJ//Z6O8tgX6OgzhQUoAeowe97qM0UevpfImn652ZjvOcBU9hQAPJZnGRh9Hs3MWZ6HfySHpoP2Hx111IZMTBjaK51PT2McYPWv6rtUG2DnLrAIPWGB6w00VBjjIIUAPo6GVPmJiViE4bmolMthv0ssIFuRgGuESGLpYHjIxN1gIGR107CnWLGaZ3MKNCG/8bIDSOBs5W1XEC0xBwCkdSsLmm+zCRradoKJ8As+MErIMpmWwKRxuHZDLKgpn1HB2GZDOqcLE7MleUWpN5mFFuHfWUOyD2gDmLopXUJZhrR/4E/orFhFECnX7BSOR5T9FX/fG/iZbJtpKYZVowYXXZa4UgXasdzv8pqQO7no7ubtnitwYw3DDoPfEEEIw1A0MFsp5vpNrm4DsGcmfrcD5kvh6XcDoQvW6ldXnhaLqUJCbwNWbxVSXRQjipcPH7apoAnRQn/eKGWqSOkCk7e7L5Ho2drskz1g3cl2R2BQHu0UPnLwH0AvP86gLe/zoaQ4ZMrGtJSZyH2G2TvT52R0aFnsONXZDcFztgXgDgURfoTCUPboieJCWb+dvy1cd/oGmeErBwCdscHPm2Yh/VFAsRDB0vhP26FHaBya62Pb8LBOa07yKCJ352Kdhe3gcjPL68hVLyTNnm8o76bhmrw96uxawHOPqskdNSNjIpc1gzAFNnvQesqhDDb4NIyv71kYIXwDnqCmcVBcnehNvtlm4V6y05McMHIPa3xRO16qoPNTHKPb9B0avZDpSwEDxongPtKH+Jkm+DuVy5qiAedM3vB5spGMQdW7LCQtZcddnZSIyauLTd4QCASzVRQ2z0cD4err0Nlxt3q+HGn6e0dZoX4X6eodfpWSvHb24TZV0hmG5uRW3XhleyHsXC9sw3VS6ZG3EbrNQk2uwU/ezyHO5oAUetJydL4XFYJz2ljhiOGvT+3rosSmMHY7tpNfpPCquWuCoJs9BW3W75Y2BdMQgi8jDmhSvQ6J+xsNudKtZRm9yGEJor8XLRsP6i6R7OMg9nl+cqUXNyPnqaj8NoWs81BoXoQn8khgN0P4C03K6i/6sHVccz0w8eNhVqEy4JV0W5C90hRRBOxlutlvQmfd3ukr5NVGk9y6HlcoaePrtqtZKv40NFGi/TXob9mYdJn6fXPKqeyeSOFts33ByrVkzCK+blMP7jU+kgok7Dtqhu5R+nBdYrmTr61GnTMexZ+Z9BtB41s+ij2SDdVHl1u0rWIyjw4u9naUoN907uvLNWfdn6+Me1Wq3+BUN0pII=
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /profiles/{profileId}/breaks'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/profiles/{profileId}/breaks'} context={'endpoint'}></MethodEndpoint>
+
+The profile breaks of the profile, oldest first: the break templates it places on every VOD channel carrying it, each at its own `start`.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    { schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Unique identifier of the profile break.' },
+                    profileId: { type: 'string', description: 'Identifier of the profile.' },
+                    templateId: { type: 'string', description: 'The break template placed.' },
+                    start: {
+                      anyOf: [
+                        { type: 'number', minimum: 0 },
+                        {
+                          type: 'object',
+                          properties: {
+                            type: { type: 'string', enum: ['event'], description: 'Discriminator for an event-triggered start.' },
+                            event: {
+                              type: 'string',
+                              enum: ['start', 'pause', 'end'],
+                              description:
+                                'Player event that triggers a break: `start` (content playback begins; a pre-roll), `pause` (the viewer pauses; a pause ad), or `end` (playback ended; a post-roll).',
+                            },
+                            delay: {
+                              description: 'Seconds before the break starts after the event fires. Minimum 0, default 0.',
+                              type: 'number',
+                              minimum: 0,
+                            },
+                          },
+                          required: ['type', 'event'],
+                          additionalProperties: false,
+                        },
+                      ],
+                      description:
+                        'Where the profile places the break on a VOD asset: a non-negative number of seconds from the start of the asset, or an event trigger (`{type: "event", event, delay?}`, e.g. a pre-roll).',
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the profile break was created, as an ISO 8601 datetime string.' },
+                    updatedAt: { type: 'string', description: 'Timestamp of the last change to the profile break, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['id', 'profileId', 'templateId', 'start', 'createdAt', 'updatedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

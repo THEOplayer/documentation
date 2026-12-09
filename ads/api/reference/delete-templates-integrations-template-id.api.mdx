@@ -1,0 +1,42 @@
+---
+id: delete-templates-integrations-template-id
+title: 'Delete /templates/integrations/{templateId}'
+description: 'Delete /templates/integrations/{templateId}'
+sidebar_label: 'Delete /templates/integrations/{templateId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVE2P2jAQ/SvWnEAypFQ95YYEB9RKu9pue0E5mHhIrE1srz1hN43y36shED62h+0pBI/fh99zOvAqqBoJQ4R020HMS6wVpB1Q6xFSiBSMLaCXYCyk4BWVIMGqmhcJa18pwo0GCQFfGxNQQ0qhQQkaYx6MJ+N440ajJbM3GITbCypRGEtYBMXr4gw0hz5jpOidjRhZx9cv3/hxi7bCvWoqEk+nSeh7Cc7jALfRkILGCglnZ+Q4u+KLsxvlpAp2D8/nWcju5a+OaCIZ4ZJruKS74PUgoUYq3UUEyOHcUkiUN8lh8UmYiHkTDLXHZHYqmnzZMMw2k+BCwTa3GR/YefAnpzcc29X4mGVJ5Bn2OAXpMAP3VpePG/GCrZg0EQMHPRXKahExD0hi4lWMby7o6ZxLcZIxUihvvmMLp7aUqDSGS1/eZy4UM6M/cD6EQlnzZyiDGasyP+Zq7N4dKQxVjPLgyfw2+CaWOorl4wYkHDDEAemwYFneRaqV5V0n6v8L8EbdaI7wnRJfKWOZowkVrw3Jbtk5C1lwn8YesfgLC0hIr4qXSShdJN7cdTsV8Veo+p7/fm0wtEPOBxWM2rHvbQfaRP6tId2rKt7fsQ5yZwktQQqTp9NtnIrP3jz5b5vnYC2nelBVw28g4QXb2y9An/VXzV+tf6yf19D3fwFhq4Wp
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/integrations/{templateId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/integrations/{templateId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete /templates/integrations/\{templateId\}
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'templateId', required: true, description: 'Identifier of the integration template.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

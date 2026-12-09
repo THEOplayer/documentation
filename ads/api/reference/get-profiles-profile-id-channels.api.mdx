@@ -1,0 +1,107 @@
+---
+id: get-profiles-profile-id-channels
+title: 'Get /profiles/{profileId}/channels'
+description: 'The channels carrying the profile, most recently attached first, each with the state of its last sync of the profile.'
+sidebar_label: 'Get /profiles/{profileId}/channels'
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVm1P40YQ/iuj/VKQDEnQtVfyLTooinoNlECrCkXVxJ7Ee2evfbtjIBf5v1ezthPnBQLth+aTY88+88zLPjNLFZELrc5ZZ0b11V1MEMZoDCUOQrR2oc0cOCbIbTbTCQWQZo7BUkiGkwUgM4YxRTDT1nEAhGEMT5pjf8gxMkE2A80OEnQMbmFCedGCPFWBytFiSkzWqf7DUrkwphRVf6kimmGRsOr3AsWLnFRfacM0J6sClWqj0yL1H1N8rp7Pu92PvfPzsx8/fPzQPT/vlYHSEtq3guxCBcpgKig5zkkFytK3QluKVH+GiaNgKx83OCcwRTolC5yBJS6sOQVJkw8YBAa0g96pKoO9xM+6b2Xe63ZfITvW399AeFRx9Smn1K1JQ07Wsw1gSvxEZKAHaCLodbvb3Gu6jq02c9VwypHjFqWqeMNogxPbYofSMCLDeqYrWhuFLydy2OWZceTE81m3WyWvDXBRpRJua0sVqDAzTIbFFvM80SGKbeeLkwN7QsmmXyhkaTSb5WRZV+4i5LYVWouSdZ+6w6d1tJusw8HX1+ukTgIk2nyVAqj6w/C/oHqgqkLbWRxhSlvWATzFZEAzxOggM/4q7hRfruxYLvI+XmSkcx/U6Pru7/Ffo0+XFypQv99f3vuH2/vRaDi6UoH6dP3bzefLO//2l8Hw8+WFmmxH1RKfH3bkQrtW2wRKvo4XJqRowLux/ilhSaBrkJk22sUUBYAO0MBwfA0//9TtQYRMrFMRK4lpbwrI2szuc7PY9oI6ER9NXiMd7QVsZLMi/3qxV8E0HfMkETS6y9lmRQ9FV5bt+/ogTdxuvXa5N2hOAoVRpIUTJjete+BlqNxXS6+N2QwsuSJh5+uW41wbrIwO3S8v0WurSoZ30tOW6KZTKo/giF/U6rWmHvSwramSPnJM0UpTPSBnjMlhtDsxaxGuMFPkMG5mrVd/wNBmzgEmiffh1k4kZPd+Tx4F8BF1gtOEYJbZtbvdzqgnZGv2VBFukHi9LfbUqq4+pMQo8rti0arZDhWv0xvNc6Ad5RcoeevNRVPVnLgRXXeyGl8nzbojceFc9g91U1uJl5Q4zurjngLHqq86mOvOY6/T4HWWK8Cy00J0FBZW88JvNVN0OhwUAvAwCVRm58LrYSJTsDEcy+SqitsyX1U6Zs4F1lupfmWzU/jBzRC+0gKOCkdWpsGxn/SOQksMRzk695TZ6Nh3VE1jPQRz/Sv5KShQMWHkW6se+88nmZ2feNHY9Hlt52j096q4ejWfqlpqM8u8C82JoFznrP/Q9ASDyMHgZqgC9UjWVUiPPX89M8cpepWoXV8Rw8GEb5BarveE/22zrbPK9MydPEFtJLjCJpXA+V6QlEsGepUCVq0XqH57xVqFOAlUnDmWY8vlFB3d26Qs5XW1M0qjRdrJBX9hR2xn5T377QuxfKXFep1+xKQQE79Qvp3Gv9xaDzKqdWvNaiJ/rBZa78zU0W2tR8fwykL7AqPmaplFm82K6arO5aQMmisn9KrvgzCknFsnd1besi1UV5d3qiz/AYE0vms=
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /profiles/{profileId}/channels'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/profiles/{profileId}/channels'} context={'endpoint'}></MethodEndpoint>
+
+The channels carrying the profile, most recently attached first, each with the state of its last sync of the profile.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    { schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Identifier of the channel-profile link.' },
+                    channelId: { type: 'string', description: 'Identifier of the channel.' },
+                    name: { description: 'Name of the channel, when it has one.', type: 'string' },
+                    syncState: {
+                      type: 'string',
+                      enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                      description: "The channel's last sync of this profile.",
+                    },
+                    lastSyncedAt: { description: 'When the last sync finished, as an ISO 8601 datetime string.', type: 'string' },
+                    error: { description: 'Why the last sync failed, when it did.', type: 'string' },
+                    attachedAt: { type: 'string', description: 'When the profile was attached to the channel, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['id', 'channelId', 'syncState', 'attachedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

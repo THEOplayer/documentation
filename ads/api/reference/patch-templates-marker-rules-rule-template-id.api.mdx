@@ -1,0 +1,261 @@
+---
+id: patch-templates-marker-rules-rule-template-id
+title: 'Patch /templates/markerRules/{ruleTemplateId}'
+description: 'Update a marker rule template. Channel rules created from it keep their copy; channels carrying a profile that applies it follow on their next sync.'
+sidebar_label: 'Patch /templates/markerRules/{ruleTemplateId}'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'patch api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Patch /templates/markerRules/{ruleTemplateId}'}></Heading>
+
+<MethodEndpoint method={'patch'} path={'/api/v1/templates/markerRules/{ruleTemplateId}'} context={'endpoint'}></MethodEndpoint>
+
+Update a marker rule template. Channel rules created from it keep their copy; channels carrying a profile that applies it follow on their next sync.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'ruleTemplateId', required: true, description: 'Identifier of the marker rule template.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            name: {
+              nullable: true,
+              description: 'Display name of the rule, shown instead of its conditions in listings and detection history. Optional.',
+              type: 'string',
+              minLength: 1,
+            },
+            streamType: { description: 'Stream type a marker rule applies to: `HLS` or `DASH`.', type: 'string', enum: ['HLS', 'DASH'] },
+            type: {
+              description:
+                'Marker type to match. HLS: `CUE` (`EXT-X-CUE` tags) or `DATERANGE` (`EXT-X-DATERANGE` tags). DASH: `EVENT` (MPD `EventStream` events).',
+              type: 'string',
+              enum: ['CUE', 'DATERANGE', 'EVENT'],
+            },
+            conditionGroups: {
+              nullable: true,
+              description:
+                'Alternatives a marker can match the rule on, as a list of groups (arrays of pairs): the rule matches when any group holds, and a group holds when every pair in it matches. An `attribute` pair matches a raw marker attribute (name case-insensitively); a `scte35` pair matches a field of the decoded SCTE-35 payload against its canonical value and never matches a marker without a decodable ad-out payload. The reserved value `$OPTIVIEW_ANY$` matches any value of an attribute or field the marker has. `scte35` pairs are allowed on `DATERANGE` and `EVENT` rules, and in the same group as `attribute` pairs on `DATERANGE` rules only. A catch-all has no groups. Defaults to `[]`.',
+              type: 'array',
+              items: {
+                minItems: 1,
+                type: 'array',
+                items: {
+                  oneOf: [
+                    {
+                      type: 'object',
+                      properties: {
+                        type: { type: 'string', enum: ['attribute'], description: 'Pair type: a raw marker attribute.' },
+                        key: { type: 'string', minLength: 1, description: 'Marker attribute name, matched case-insensitively.' },
+                        value: { type: 'string', description: 'Value the attribute must have; `$OPTIVIEW_ANY$` for any value.' },
+                      },
+                      required: ['type', 'key', 'value'],
+                      description: 'A raw marker attribute that must have the given value.',
+                    },
+                    {
+                      description: 'A field of the decoded SCTE-35 payload that must have the given value.',
+                      type: 'object',
+                      properties: {
+                        type: { type: 'string', enum: ['scte35'], description: 'Pair type: a field of the decoded SCTE-35 payload.' },
+                        key: {
+                          type: 'string',
+                          enum: [
+                            'spliceCommandType',
+                            'uniqueProgramId',
+                            'availNum',
+                            'segmentationTypeId',
+                            'segmentationUpidType',
+                            'segmentationUpid',
+                          ],
+                          description: 'Decoded SCTE-35 field.',
+                        },
+                        value: {
+                          type: 'string',
+                          minLength: 1,
+                          description:
+                            'Value the field must have, or `$OPTIVIEW_ANY$` for any value; stored as written and compared in canonical form.',
+                        },
+                      },
+                      required: ['type', 'key', 'value'],
+                    },
+                  ],
+                },
+                description: 'One alternative: pairs that must all match.',
+              },
+            },
+            catchAll: {
+              nullable: true,
+              description:
+                'Whether the rule is the catch-all for the configured stream and marker type: it matches every marker and is evaluated only when no conditional rule matches. Requires a rule without conditions. Defaults to true when the rule has no conditions.',
+              type: 'boolean',
+            },
+            priority: {
+              nullable: true,
+              description:
+                "Evaluation order among the channel's conditional rules: break detection tries them from lowest to highest priority and applies the first match, falling back to the catch-all. Lower means higher priority; negatives are allowed. Not allowed on a catch-all, which is always evaluated last. Defaults to 0.",
+              type: 'integer',
+              minimum: -9007199254740991,
+              maximum: 9007199254740991,
+            },
+            enabled: {
+              description:
+                'Whether the rule is evaluated. Only one catch-all can be enabled per organization, `channelId`, `streamType`, and marker `type`. Defaults to true.',
+              nullable: true,
+              type: 'boolean',
+            },
+            breakTemplateId: {
+              description: 'Identifier of the break template a rule created from this template applies when it matches (`templateId` on the rule).',
+              type: 'string',
+              minLength: 1,
+            },
+            profileIds: {
+              nullable: true,
+              description:
+                'The profiles that apply this template to every VOD channel carrying them. Each must exist. Replaced as a whole on update; the channels follow on their next sync. A profile may apply one enabled catch-all per stream and marker type (`409` otherwise).',
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 1,
+                description: 'Customer-supplied resource identifier. Must be non-empty and must not contain a colon (":").',
+              },
+            },
+          },
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Unique marker rule template identifier within the organization.' },
+              name: {
+                description:
+                  'Display name of the rule, shown instead of its conditions in listings and detection history. Absent when the rule has none.',
+                type: 'string',
+              },
+              streamType: { type: 'string', enum: ['HLS', 'DASH'], description: 'Stream type a marker rule applies to: `HLS` or `DASH`.' },
+              type: {
+                type: 'string',
+                enum: ['CUE', 'DATERANGE', 'EVENT'],
+                description:
+                  'Marker type to match. HLS: `CUE` (`EXT-X-CUE` tags) or `DATERANGE` (`EXT-X-DATERANGE` tags). DASH: `EVENT` (MPD `EventStream` events).',
+              },
+              conditionGroups: {
+                readOnly: true,
+                description:
+                  'Alternatives a marker can match the rule on, as a list of groups (arrays of pairs): the rule matches when any group holds, and a group holds when every pair in it matches. An `attribute` pair matches a raw marker attribute (name case-insensitively); a `scte35` pair matches a field of the decoded SCTE-35 payload against its canonical value and never matches a marker without a decodable ad-out payload. The reserved value `$OPTIVIEW_ANY$` matches any value of an attribute or field the marker has. `scte35` pairs are allowed on `DATERANGE` and `EVENT` rules, and in the same group as `attribute` pairs on `DATERANGE` rules only. A catch-all has no groups.',
+                type: 'array',
+                items: {
+                  readOnly: true,
+                  description: 'One alternative: pairs that must all match.',
+                  type: 'array',
+                  items: {
+                    oneOf: [
+                      {
+                        type: 'object',
+                        properties: {
+                          type: { type: 'string', enum: ['attribute'], description: 'Pair type: a raw marker attribute.' },
+                          key: { type: 'string', description: 'Marker attribute name, matched case-insensitively.' },
+                          value: { type: 'string', description: 'Value the attribute must have; `$OPTIVIEW_ANY$` for any value.' },
+                        },
+                        required: ['type', 'key', 'value'],
+                        additionalProperties: false,
+                        description: 'A raw marker attribute that must have the given value.',
+                      },
+                      {
+                        type: 'object',
+                        properties: {
+                          type: { type: 'string', enum: ['scte35'], description: 'Pair type: a field of the decoded SCTE-35 payload.' },
+                          key: {
+                            type: 'string',
+                            enum: [
+                              'spliceCommandType',
+                              'uniqueProgramId',
+                              'availNum',
+                              'segmentationTypeId',
+                              'segmentationUpidType',
+                              'segmentationUpid',
+                            ],
+                            description: 'Decoded SCTE-35 field.',
+                          },
+                          value: {
+                            type: 'string',
+                            description:
+                              'Value the field must have, or `$OPTIVIEW_ANY$` for any value; returned as written and compared in canonical form.',
+                          },
+                        },
+                        required: ['type', 'key', 'value'],
+                        additionalProperties: false,
+                        description: 'A field of the decoded SCTE-35 payload that must have the given value.',
+                      },
+                    ],
+                  },
+                },
+              },
+              catchAll: {
+                description:
+                  'Whether the rule is the catch-all for the configured stream and marker type: it matches every marker and is evaluated only when no conditional rule matches. Requires a rule without conditions. Only present (as `true`) on catch-all rules.',
+                type: 'boolean',
+                enum: [true],
+              },
+              priority: {
+                description:
+                  "Evaluation order among the channel's conditional rules; lower means higher priority. Absent on catch-all rules, which are always evaluated last.",
+                type: 'number',
+              },
+              enabled: {
+                type: 'boolean',
+                description:
+                  'Whether the rule is evaluated. Only one catch-all can be enabled per organization, `channelId`, `streamType`, and marker `type`.',
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the marker rule was created, as an ISO 8601 datetime string.' },
+              breakTemplateId: {
+                type: 'string',
+                description: 'Identifier of the break template a rule created from this template applies when it matches.',
+              },
+              profileIds: { type: 'array', items: { type: 'string' }, description: 'The profiles that apply this template.' },
+              updatedAt: { type: 'string', description: 'Timestamp of the last change to the template, as an ISO 8601 datetime string.' },
+            },
+            required: ['id', 'streamType', 'type', 'conditionGroups', 'enabled', 'createdAt', 'breakTemplateId', 'profileIds', 'updatedAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

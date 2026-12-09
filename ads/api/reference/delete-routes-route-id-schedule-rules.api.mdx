@@ -1,0 +1,61 @@
+---
+id: delete-routes-route-id-schedule-rules
+title: 'Delete /routes/{routeId}/schedule/rules'
+description: 'Delete several schedule rules of a route by ID. Unknown IDs are ignored.'
+sidebar_label: 'Delete /routes/{routeId}/schedule/rules'
+hide_title: true
+hide_table_of_contents: true
+api: eJytVMtu2zoQ/RViVglA29cXXWnnNlkYt0CL9LExvBibY5mJRLLkyI4r6N+LoSTbTRqgi6uNJM7rnDMzbMFQ2kYb2HoHBdxRRUwq0YEiVipt92SailRsKkrK7xSq6BsmtTmp5d1UfXNPzh+dWt4lhZGULZ2PZKagIdKPhhK/9+YERZt/bSQDBceGNGy9Y3IsJgyhslsUCLPHJDhakMo1yhefAkEBfvNIWwYNIfpAkS0lsVqTX7V1S6Y6QTHXYwTGiCfQYHvDOVPiaF0JWoI+kit5D8W80y+UWBpybHeWYubN+1EE9spklaZqwaoiTKy8I2WTGjlOoev0FeNVhrnuOjkOGLEmppigWP2B6ACv02AFR0DegwaHtRiz+EsD+pWeb6E/g5fIKXRrCU3Bu9QL+O8/7+T1cgx22FSsHgbPzEdkz01aGiig12CS06bJgGsyDswkawUaGEvhCQ/ZD9YaauK9v2SQjgrFAmYY7Owwn/UpZ+2Qs5uNSWdj0kTbJlo+ZQE3mOx20UiK1VqDj6XgW62F6ej4RUTu+V65nyXfMwdJm72g6H3gpaaLz0v1RCd10ySK0o9bhc6oRNtIrG4CpnT00dxOpXcDjHMJDPY/ytMoqfaEhuKlrc8TH8uJNa9qfoolOvszy67suan9gMmuPFy27P4Z61DReStW4yit8yztfIZjWVzgU2D73dJRLUxSi89L0HCgmPqqh7lQCD5xjXkbB5jD7fAXHfqNRXtZ9v/zghmUZXrmWajQOgHdxEoK9iO1EtmF2VwWpp9ADcVlicbyYs7I1xr2PrGEtu0GE32LVdfJ8Y+G4qkfsQNGixuRcdWCsUm+DRQ7rNLLRbymfvMwrOytenM932A1DpGTCTpg1cgfaHii09Wl0Emjh9ESaL31Qw9g8lVyXKJfXbrd9W7e3X+8/3oPGjbD9V17k+8fPIpWeOzr+0wz71U+a6FCVzZYim+fVZ5fkA8yjQ==
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /routes/{routeId}/schedule/rules'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/routes/{routeId}/schedule/rules'} context={'endpoint'}></MethodEndpoint>
+
+Delete several schedule rules of a route by ID. Unknown IDs are ignored.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'routeId', required: true, description: 'Identifier of the route.' }]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            ids: {
+              minItems: 1,
+              type: 'array',
+              items: { type: 'string', minLength: 1 },
+              description: 'Identifiers of the rules to delete. At least one is required.',
+            },
+          },
+          required: ['ids'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

@@ -1,0 +1,200 @@
+---
+id: get-channels-channel-id-interval-rules
+title: 'Get /channels/{channelId}/intervalRules'
+description: 'List the interval rules of a channel, by default in the order a sync applies them, with pagination, filtering, and sorting.'
+sidebar_label: 'Get /channels/{channelId}/intervalRules'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /channels/{channelId}/intervalRules'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/channels/{channelId}/intervalRules'} context={'endpoint'}></MethodEndpoint>
+
+List the interval rules of a channel, by default in the order a sync applies them, with pagination, filtering, and sorting.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    name: { description: 'Display name of the rule. Optional.', type: 'string', minLength: 1 },
+                    break: {
+                      type: 'object',
+                      properties: {
+                        templateId: { type: 'string', minLength: 1, description: 'Identifier of the break template that plays.' },
+                        duration: {
+                          description:
+                            "Duration of the break in seconds, in place of the template's. Required when the template has no duration; without it the template's duration applies, also after the template changes.",
+                          type: 'number',
+                          minimum: 0,
+                          exclusiveMinimum: true,
+                        },
+                        resumeOffset: {
+                          description:
+                            "Seconds after the start of the break where the content resumes, in place of the template's. `0` inserts the break without skipping content. Defaults to the template's resume offset, else to the break's duration, which replaces that much content.",
+                          type: 'number',
+                          minimum: 0,
+                        },
+                      },
+                      required: ['templateId'],
+                      additionalProperties: false,
+                      description: 'The break placed at every interval. One break can play several ads through its template.',
+                    },
+                    interval: {
+                      description:
+                        'Seconds between breaks. On a mediatime channel, required: a break starts at every multiple of the interval from the start of the asset, never at the start itself and only when it ends before the asset does. On a wallclock channel, the slots are at `startDate` and every interval after it, at least the deployment minimum apart (60 seconds by default); a rule there has either an `interval` or a `schedule`.',
+                      type: 'number',
+                      minimum: 1,
+                    },
+                    schedule: {
+                      description:
+                        'Wallclock channels only, instead of an `interval`: the slots are the times a cron expression matches in a timezone, from `startDate` on. Rejected when two consecutive slots come closer than the deployment minimum (60 seconds by default).',
+                      type: 'object',
+                      properties: {
+                        cron: {
+                          type: 'string',
+                          minLength: 1,
+                          description:
+                            'Cron expression of the slots: five fields (minute, hour, day of month, month, day of week), or six with seconds first. For example `*/15 18-22 * * 1-5`: every 15 minutes from 18:00 to 23:00 on weekdays.',
+                        },
+                        timezone: {
+                          type: 'string',
+                          minLength: 1,
+                          description:
+                            'IANA timezone the expression is read in, for example `Europe/Brussels`. Slots keep their local time across daylight-saving changes: a time the clock skips moves an hour later, a time it repeats has one slot.',
+                        },
+                      },
+                      required: ['cron', 'timezone'],
+                      additionalProperties: false,
+                    },
+                    startDate: {
+                      description:
+                        'Wallclock channels only, and required there: when the rule starts. With an `interval`, the first slot is at this time; with a `schedule`, it is the first slot when it matches the schedule, otherwise the first match after it. An ISO 8601 datetime string.',
+                      type: 'string',
+                    },
+                    endDate: {
+                      description:
+                        'Wallclock channels only: when the rule ends, exclusive. No slot starts at or after it. Runs until disabled when absent. An ISO 8601 datetime string.',
+                      type: 'string',
+                    },
+                    minSpacing: {
+                      description:
+                        'Minimum seconds between a break of the rule and any other break, on both sides: from where the previous break is over to the next break (on live channels the later of its end and where the content resumes after it, on VOD channels where the content resumes). A break that comes closer is left out. To the breaks of a rule applied before it, the larger spacing of the two rules applies. Defaults to `0`.',
+                      type: 'number',
+                      minimum: 0,
+                    },
+                    excludeStart: {
+                      description: 'VOD channels only: no break starts in the first N seconds of the asset. Defaults to `0`.',
+                      type: 'number',
+                      minimum: 0,
+                    },
+                    excludeEnd: {
+                      description: 'VOD channels only: no break ends in the last N seconds of the asset. Defaults to `0`.',
+                      type: 'number',
+                      minimum: 0,
+                    },
+                    maxBreaks: {
+                      description:
+                        'VOD channels only: maximum number of breaks the rule places in the asset: the first ones that fit, in asset order. Breaks left out do not count. Unlimited when absent.',
+                      type: 'integer',
+                      minimum: 0,
+                      exclusiveMinimum: true,
+                      maximum: 9007199254740991,
+                    },
+                    priority: { type: 'number', description: "Order among the channel's interval rules; lower applies first." },
+                    enabled: { type: 'boolean', description: 'Whether the rule places breaks.' },
+                    id: { type: 'string', description: 'Unique interval rule identifier within the channel.' },
+                    createdAt: { type: 'string', description: 'Timestamp when the interval rule was created, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['break', 'priority', 'enabled', 'id', 'createdAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

@@ -1,0 +1,179 @@
+---
+id: get-templates-integrations
+title: 'Get /templates/integrations'
+description: 'List the integration templates of the organization with pagination, filtering, and sorting.'
+sidebar_label: 'Get /templates/integrations'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /templates/integrations'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/templates/integrations'} context={'endpoint'}></MethodEndpoint>
+
+List the integration templates of the organization with pagination, filtering, and sorting.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Unique channel integration identifier within the channel.' },
+                    type: {
+                      type: 'string',
+                      enum: ['SSAI', 'SGAI', 'EXTERNAL'],
+                      description:
+                        'Channel integration type: `SSAI` (server-side ad insertion), `SGAI` (server-guided ad insertion) or `EXTERNAL` (an ad system the player application runs itself; OptiView only delivers its configuration).',
+                    },
+                    vendor: {
+                      type: 'string',
+                      description:
+                        'Ad insertion vendor: `GOOGLE` (Google Ad Manager) for `SSAI`/`SGAI`, the free-form external ad system name for `EXTERNAL`.',
+                    },
+                    daiAssets: {
+                      description: 'Google DAI live stream events of the server-side (SSAI) path, without an origin.',
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          assetKey: {
+                            type: 'string',
+                            minLength: 1,
+                            description:
+                              'Google DAI asset key of the live stream event. Each key may back at most one channel integration within an organization.',
+                          },
+                          ssb: {
+                            type: 'object',
+                            properties: {
+                              assetParameters: {
+                                description:
+                                  "Ad tag parameters of the SSB stream only, as a string map with the same limits as asset `assetParameters`. Emitted in the break manifest as the `assetParameters` of the `ssb` stream, which the player merges over the integration's `assetParameters` when it loads that stream; for example `cust_params` targeting that marks SSB sessions. Values may contain `$`-prefixed player macros.",
+                                type: 'object',
+                                additionalProperties: { type: 'string', maxLength: 4096 },
+                              },
+                            },
+                            additionalProperties: false,
+                            description:
+                              'Present when server-side beaconing (SSB) is enabled on the live stream event in Google Ad Manager (an empty object enables it without extra parameters). The break manifest then carries the SSB stream of the event, in the format and with the DRM configuration of the origin the event ingests, so players can switch to it when they cannot insert ads themselves, for example during AirPlay. Absent means SSB is not used.',
+                          },
+                        },
+                        required: ['assetKey'],
+                        additionalProperties: false,
+                      },
+                    },
+                    daiAssetKeys: {
+                      description: 'Deprecated, use `daiAssets`: the `assetKey` of each `daiAssets` entry.',
+                      type: 'array',
+                      items: { type: 'string' },
+                    },
+                    customAssetKey: {
+                      description: 'Google Ad Manager (GAM) custom asset key of the Pod Serving live stream used for the server-guided (SGAI) path.',
+                      type: 'string',
+                    },
+                    name: { type: 'string', description: 'Human-readable display name for the template.' },
+                    assetParameters: {
+                      description:
+                        'Session-level parameters applied to every viewer session of this integration: GAM ad tag parameters for `GOOGLE`, the external ad system parameters for `EXTERNAL`.',
+                      type: 'object',
+                      additionalProperties: { type: 'string' },
+                    },
+                    streamDelayMs: {
+                      type: 'integer',
+                      minimum: 0,
+                      maximum: 9007199254740991,
+                      description:
+                        'Delay in milliseconds of the stream served to Google: the proxied media playlists are held back by whole segments until they trail the origin by at least this much, so the ad cue of a break is in place before Google reaches it. The expected start time signaled to Google moves along. Changing it on a live stream makes the stream Google reads jump once. Omitted means 0 (no delay).',
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the channel integration was created, as an ISO 8601 datetime string.' },
+                    description: { description: 'Free-text description of the template.', type: 'string' },
+                  },
+                  required: ['id', 'type', 'vendor', 'name', 'createdAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

@@ -1,0 +1,131 @@
+---
+id: patch-profiles-profile-id-breaks-profile-break-id
+title: 'Patch /profiles/{profileId}/breaks/{profileBreakId}'
+description: 'Change the template or the `start` of a profile break. The channels follow on their next sync.'
+sidebar_label: 'Patch /profiles/{profileId}/breaks/{profileBreakId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJztV0tv4zYQ/isDnhKAjp0eisI9FN7dAg3aIsa+evAa8FgcS2wkUktSdlxD/70YUrblOE26jx4KrE8mOZz5Zr55UDuhyGdO10FbI8biZYEmJwgFQaCqLjEQWBfXCx/QhQXYFSDUzq50SbB0hHdX8LYgyAo0hkoPK1uWdgPW8DXtwNB9AL812ZWQwtHHhnx4YdVWjHdxqR0pMQ6uISkyawKZwEdY16XOkIEN//SMbid8VlCF/C9saxJjYZd/UhaEFLWzNbmgycfTDvuN4tWpi4w1wj56GCzUJWbEADvFPjhtciFFpc1vZPJQiPF1K0UMwrnSPwpyKWz7yESFPm4la9YAwvvbV4DeUxgDgrFmYCjHoNcEpqmW5Di6njJrlIeVs1W8H23yCS/ibcmkoAFakwkQnM5zcnCx2DH6MXwQ8eCDkElCgqIStz+1Cwl0lV9FAmngbFless9otrcrMZ4dwprAJO911VRiPGrls0GPp7uzCJJhBbOESczlg9C90ryqtMFgHax6jg06x0ilEFyJVnZanjCTGJKixsZT3FfnRqclbsnt41fgIYgeMPE1PiT8RZeUTOl2idkdLCnXxv/YD6OERTS4gAtmaa1pQw7iVhLkf4DqMlK3IKMWcHFQSEaRimLWhz0vLYMucXuebW+6DFnSynZpl3IsIvaAq0CpaJODK+3IX8HviUwYcT6ssCkDjHop/xjpreyV6CxJ7jmYt/M2/jjWDisK5HzMorMy7UhqpdCMv8ZQCCkMVnzYVcyNEvKsH5z6faPIBL3SqU561cbB+kyzLzhwX2K764GinbMKX1vjUz18NxqdU/eqC/zrTlJ8tZ6n1WNVcWr9ndEfGwL9rC+yx8qzWp+k5UEvflrTI7059lEVNR1677d+9a1ffUa/kgKV0owJy2kvFVZYemrPYv5/numtFJkjDKQmjybfg7LTFfmAVQ2bgsx5Q4ANeuj0SUDPMG/e3MIP34+uQWGgoCt2iZVH202tPt12F4wSfYiPyTw+zM7A/AsAD7JAKyFPpkyvJclD/R3j1cf/TNKk8ce7sWlzj+MxkxWDzp4fHAwPIvzDxnHwBMx5boppd4WNVhQKe9AW2wM/QcUQaz1cXw/36oe7g/52mAwctjoLLTtJWeN02MamuUSvs0nD+mZzKazLGfdsziWwF3zDUyf1yZ74gcwihJrVRikxTjJn3E6mN3BHW7hoPDkeu5eARnExOApwUaP3G+tUytcOxsEE1vpX2opudheEKhZ7N73vB9blg8jsqc1bl6PRf0U6eoMuZQXP1NfHL5Cf77GqS3r4xXBM1W7ijOILYmWjoA58Q9zWQb/XtIGJ8jCZ3ggp1uR8ArG+jiPU+lBhHOId6imTCZ9K3omDu+N74b//WuuoCHQfhnWJ2sTidiXDSAk5Y57Y9+tjjXkhxbhfb8m13u4+9+dSFNYHVrPbLdHTO1e2LW9/bMhtU36u0WlcctBnO6G05/+qK8AngnPxumsBl/DEA+UffNznoOEEXGPZ8EpIcUfbkxcrvzK+LqT9E+xLgO3D285bua8cDl4SepnwDN6m4bhXcvb2ZN/SjUmWUR2elO23rOnk7ctfmPbuI7+yii853PArGzcJsY0Bih0m7u1EiSZvMGfZpJR/fwPonMF8
+sidebar_class_name: 'patch api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Patch /profiles/{profileId}/breaks/{profileBreakId}'}></Heading>
+
+<MethodEndpoint method={'patch'} path={'/api/v1/profiles/{profileId}/breaks/{profileBreakId}'} context={'endpoint'}></MethodEndpoint>
+
+Change the template or the `start` of a profile break. The channels follow on their next sync.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' },
+    { schema: { type: 'string' }, in: 'path', name: 'profileBreakId', required: true, description: 'Identifier of the profile break.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            templateId: { description: 'The break template to place.', type: 'string', minLength: 1 },
+            start: {
+              description:
+                'Where the profile places the break on a VOD asset: a non-negative number of seconds from the start of the asset, or an event trigger (`{type: "event", event, delay?}`, e.g. a pre-roll).',
+              anyOf: [
+                { type: 'number', minimum: 0 },
+                {
+                  type: 'object',
+                  properties: {
+                    type: { type: 'string', enum: ['event'], description: 'Discriminator for an event-triggered start.' },
+                    event: {
+                      type: 'string',
+                      enum: ['start', 'pause', 'end'],
+                      description:
+                        'Player event that triggers a break: `start` (content playback begins; a pre-roll), `pause` (the viewer pauses; a pause ad), or `end` (playback ended; a post-roll).',
+                    },
+                    delay: {
+                      description: 'Seconds before the break starts after the event fires. Minimum 0, default 0.',
+                      type: 'number',
+                      minimum: 0,
+                    },
+                  },
+                  required: ['type', 'event'],
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Unique identifier of the profile break.' },
+              profileId: { type: 'string', description: 'Identifier of the profile.' },
+              templateId: { type: 'string', description: 'The break template placed.' },
+              start: {
+                anyOf: [
+                  { type: 'number', minimum: 0 },
+                  {
+                    type: 'object',
+                    properties: {
+                      type: { type: 'string', enum: ['event'], description: 'Discriminator for an event-triggered start.' },
+                      event: {
+                        type: 'string',
+                        enum: ['start', 'pause', 'end'],
+                        description:
+                          'Player event that triggers a break: `start` (content playback begins; a pre-roll), `pause` (the viewer pauses; a pause ad), or `end` (playback ended; a post-roll).',
+                      },
+                      delay: {
+                        description: 'Seconds before the break starts after the event fires. Minimum 0, default 0.',
+                        type: 'number',
+                        minimum: 0,
+                      },
+                    },
+                    required: ['type', 'event'],
+                    additionalProperties: false,
+                  },
+                ],
+                description:
+                  'Where the profile places the break on a VOD asset: a non-negative number of seconds from the start of the asset, or an event trigger (`{type: "event", event, delay?}`, e.g. a pre-roll).',
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the profile break was created, as an ISO 8601 datetime string.' },
+              updatedAt: { type: 'string', description: 'Timestamp of the last change to the profile break, as an ISO 8601 datetime string.' },
+            },
+            required: ['id', 'profileId', 'templateId', 'start', 'createdAt', 'updatedAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

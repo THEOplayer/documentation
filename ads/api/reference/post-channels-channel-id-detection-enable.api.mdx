@@ -1,12 +1,12 @@
 ---
 id: post-channels-channel-id-detection-enable
 title: 'Post /channels/{channelId}/detection/enable'
-description: 'Enable automatic ad-break detection for a channel. Starts the per-channel detection scheduler.'
+description: 'Deprecated: use `POST /:channelId/detection/sync`. Run automatic ad-break detection on a channel. A live channel starts its detection loop (`detectionState` `RUNNING` until stopped; calling it again changes nothing). A VOD channel queues one run over the asset (`QUEUED`, `RUNNING`, then `COMPLETED` or `FAILED`), the same as `POST /:channelId/sync` with `breakDetection` only; calling it again runs it again, keeping the detected breaks that still come out the same and rebuilding, adding or removing the others.'
 sidebar_label: 'Post /channels/{channelId}/detection/enable'
 hide_title: true
 hide_table_of_contents: true
-api: eJy1VlFvGkcQ/iujfQLpMJAmTU2fqFKlqI1s2U7yYCF5fDvAxnu7l925w9Tiv1ezd+Az0LQv5gW4nZv55ptvZ+ZJaYp5MCUb79RE/e7w3hJgxb5ANjmgHtwHwgfQxJSLFSx8AIR8hc6RPYNrxsAReEVQUhi0zzv2MV+RriyFM5WpEgMWxBSimtw+KTkrUE2eFG9KUhMVORi3VNtMGcFTIq9UphwWctj6nmmVqUDfKxNIqwmHirKDPGaaHJuFoQB+kbDt8KrtXF6OpXeRokR+MxrJ10sHH2iBlWW4ai1VpnLvmByLLZalNTmK7fBblBdOpOLvv1HOknPwJQU2TTijj9M9hP/Zme/VHjOYfTZnwkzDxiHiP6oC3SAQ6lRCbWJpcQNinEr2goTsmG82Bd1jpFPoyFWFmtyqNVqbW58/SFYc1fwQ+I0pCAItKJDLCapIOgVvNWDcEpKcInj3LKIJ3O0930Fvdn0Bv/w8GoNGJoHVBx/gruR4Bz1XFRRMDmWgSI5TDUCMImNR9hNBug5fjdN+/SmeqOyXK+gFWhun+7BOZmAcFMZaEyn3TscMpNbB2wR45dewwAD3mD80MrfICx8KsN4/xJRfmxR70GRNTUF+Cv8U4hm0YkrnP43kA713UBhXMcU+rFfkwHmGSNwpjXFMSwpC/2Nuq2hq+mScKaQUjeYLfGz+no9G78fn52/evX3/dnR+Pt5mSlBcLBaR+BQJf5mawCKTyzfgk9khCZN94m3OGwogXtPvFaEGDmhshEBoUwmkqLwy8bk5/JZ6R5QW0RQJMBBQjbZCJg24ROMig/PrxEds3m8QvSRuBD3n25P+SZqKHTujH1OTV5F9MY2R+E/aHJPz0fulJfgwnUFjCii28ECbZ0ULKZFCTWGwrIwmDb3rj9NZH6RlncFV256SbU1O+wCl161QTl7AstHbTFu6bkpwDK3hs0BnFhQZ2ldAOAg1WqlhWz5AXUvTEbzPWtxprcEBJgLmbGp6SfV49DqabOFOU8jXy1FXQimga5Nrkj1I8XUy3E+9ZpB2W/2995bQHfX6ryviFYXOzD0cuKFysdVc925dEeqBd3Yj1y4PhEyATkNVSt/8FdgvRcaGoTaY9PrskhK8oTYxDQtyuvTG8UGvWqCNlDpq415P+b9n182uFzcMd8YOrDG2QHUGGKVCR70eGrdnarvtDvlbmZudIXWC6i7KeaZQayPHaC878zeltJVPpuRpmh8zLauGj7zbXuJgv2oM9nEGDWmCApeyvqgPuyOJVxCv/M5R2nR4pSZqiKUZ1uPhzvPwae96O9z7Hu59R8qrYHiT1qN7jCafVuLodp4pH5YC9XYuO8zO8Fr2jma16Jjvq7RiLsVtshIZis1R0aaXs9TeelWkICtDP0kpUh6IoVdijGsfdDNeWxj7EFga6aPtyiaTId2fdml7HPiwHKTqvYx5EZbozN/NBH+x4qTtb+FTCMNWvFyUbL4YWsNUR5hezlSmagqx8VSPm/4ZucC0i7WhL31k+N/Mv0D39Lzuvf5S3PLI9MjD0qJxkk4VrMBoZHQrJEvOY5F5m5DK1KS7Eu+9p40tZTXP1ErkOLlVT09ycT4Hu93K4+8VhU0jqxqDSdYiubYl6Paq/ICW3m7G9eEH6/a/ZLeTjhPdyDog/1SmHmQgdxb97Xyb7SQl8JrzaZ5TyZ03jxbybfdGXl5c36jt9h9jW38Y
-sidebar_class_name: 'post api-method'
+api: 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
+sidebar_class_name: 'post api-method menu__list-item--deprecated'
 info_path: ads/api/reference/optiview-ads-api
 custom_edit_url: null
 hide_send_button: true
@@ -25,7 +25,13 @@ import Translate from '@docusaurus/Translate';
 
 <MethodEndpoint method={'post'} path={'/api/v1/channels/{channelId}/detection/enable'} context={'endpoint'}></MethodEndpoint>
 
-Enable automatic ad-break detection for a channel. Starts the per-channel detection scheduler.
+:::caution[deprecated]
+
+This endpoint has been deprecated and may be replaced or removed in future versions of the API.
+
+:::
+
+Deprecated: use `POST /:channelId/detection/sync`. Run automatic ad-break detection on a channel. A live channel starts its detection loop (`detectionState` `RUNNING` until stopped; calling it again changes nothing). A VOD channel queues one run over the asset (`QUEUED`, `RUNNING`, then `COMPLETED` or `FAILED`), the same as `POST /:channelId/sync` with `breakDetection` only; calling it again runs it again, keeping the detected breaks that still come out the same and rebuilding, adding or removing the others.
 
 <Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
   <Translate id="theme.openapi.request.title">Request</Translate>
@@ -47,51 +53,328 @@ Enable automatic ad-break detection for a channel. Starts the per-channel detect
             type: 'object',
             properties: {
               id: { type: 'string', description: 'Unique channel identifier.' },
+              externalId: {
+                description:
+                  'Your own identifier for the channel, unique within the organization. The channel endpoints and the break manifest accept it in place of the channel id, and channels can be filtered on it. Can be changed later; `null` on update removes it.',
+                type: 'string',
+                minLength: 1,
+                maxLength: 100,
+              },
               name: { description: 'Human-readable display name for the channel.', type: 'string' },
               timebase: {
                 type: 'string',
-                enum: ['wallclock', 'pts'],
+                enum: ['wallclock', 'pts', 'mediatime'],
                 description:
-                  'Time reference used for scheduling breaks on a channel: `wallclock` (ISO 8601 datetime) or `pts` (numeric presentation timestamp).',
+                  'Time reference used for scheduling breaks on a channel: `wallclock` (ISO 8601 datetime), `pts` (numeric presentation timestamp) or `mediatime` (seconds from the start of the asset; VOD channels only).',
+              },
+              streamType: {
+                type: 'string',
+                enum: ['live', 'vod'],
+                description:
+                  'Whether the channel serves a live stream (`live`) or video-on-demand (`vod`). VOD channels may schedule breaks on the `mediatime` timebase and their break manifest is fetched once, without polling.',
               },
               dvrWindowMs: {
                 description:
-                  'DVR (rewind) window in milliseconds, controlling how far back the platform looks for breaks to deliver to players. Defaults to 300000 (5 minutes) when not set.',
+                  'DVR (rewind) window in milliseconds, controlling how far back the platform looks for breaks to deliver to players. When not set, the DVR window measured on the highest-priority online origin is used, or 300000 (5 minutes) when none was measured.',
                 type: 'integer',
+                minimum: 0,
                 exclusiveMinimum: true,
                 maximum: 9007199254740991,
               },
               liveOffsetMs: {
+                type: 'number',
                 description:
-                  'Live latency offset in milliseconds: how far the player live playhead trails real time on this channel. Break start times are evaluated against now minus this offset. Defaults to 0 (no offset).',
-                type: 'integer',
-                minimum: 0,
-                maximum: 9007199254740991,
+                  'Live latency offset in milliseconds; break start times are evaluated against now minus this offset. Absent when the channel follows the live offset measured on its highest-priority online origin.',
               },
-              customAssetKey: {
-                description: 'Google DAI custom asset key used for the server-guided (SGAI) path. Required for vendor pod breaks.',
-                type: 'string',
+              detectionRetentionHours: { type: 'number', description: 'Effective detection history retention in hours.' },
+              detectionPollIntervalMs: {
+                description:
+                  'How often break detection polls the origins of this channel, in milliseconds (1000 to 10000). An origin with its own `detectionPollIntervalMs` uses that instead. When not set, detection follows the refresh pace of the stream manifest; `null` on update removes it.',
+                type: 'integer',
+                minimum: 1000,
+                maximum: 10000,
+              },
+              overlapCorrection: {
+                type: 'object',
+                properties: {
+                  enabled: { type: 'boolean', description: 'Whether break detection corrects small overlaps.' },
+                  maxOverlapMs: { type: 'number', description: 'Largest overlap in milliseconds that is corrected.' },
+                },
+                required: ['enabled', 'maxOverlapMs'],
+                additionalProperties: false,
+                description: 'Effective overlap correction of break detection.',
               },
               pollingIdleSeconds: {
                 description: 'Break manifest polling interval in seconds advertised to players when no break is active. Defaults to 10 when not set.',
                 type: 'integer',
+                minimum: 0,
                 exclusiveMinimum: true,
                 maximum: 9007199254740991,
               },
               pollingActiveSeconds: {
                 description: 'Break manifest polling interval in seconds advertised to players during an active break. Defaults to 1 when not set.',
                 type: 'integer',
+                minimum: 0,
                 exclusiveMinimum: true,
                 maximum: 9007199254740991,
               },
+              adStartDelay: {
+                description:
+                  'Delay in seconds of played media time before any break may start, emitted at the top level of the break manifest. Enforced player-side. Omitted means 0 (no delay).',
+                type: 'number',
+                minimum: 0,
+              },
+              delivery: {
+                minItems: 1,
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    mode: {
+                      type: 'string',
+                      enum: ['sgai', 'ssai'],
+                      description: 'Ad insertion architecture the player should use: `sgai` or `ssai`.',
+                    },
+                    targeting: {
+                      description:
+                        'Player-side match criteria for this rule. The player uses the mode of the first rule whose targeting matches the current device; a rule without targeting acts as the default.',
+                      type: 'object',
+                      properties: {
+                        deviceType: {
+                          description:
+                            'Device type this entry targets. When a break provides several variants, the player selects the one matching the viewer device.',
+                          type: 'string',
+                          enum: ['console', 'desktop', 'tablet', 'mobile', 'tv'],
+                        },
+                        platform: {
+                          description: 'Runtime platform this entry targets.',
+                          type: 'string',
+                          enum: ['web', 'android', 'ios', 'tvos', 'roku', 'chromecast'],
+                        },
+                        os: {
+                          description: 'Operating system this entry targets.',
+                          type: 'string',
+                          enum: [
+                            'android',
+                            'chromeos',
+                            'ios',
+                            'ipados',
+                            'linux',
+                            'macos',
+                            'rokuos',
+                            'tizen',
+                            'tvos',
+                            'vizio',
+                            'webos',
+                            'windows',
+                            'xbox',
+                          ],
+                        },
+                        osVersion: {
+                          description:
+                            'Inclusive range of OS versions this entry targets; requires `os` other than `vizio` or `xbox`. The player compares the device OS version to each bound part by part as integers, over the parts the bound specifies: extra device parts are ignored and a part the device version lacks counts as `0` (a `max` of `3` matches `3.2.1`, a `min` of `6.5` does not match `6.4.9`). A device whose OS version is unknown does not match.',
+                          type: 'object',
+                          properties: {
+                            min: { description: 'Lowest OS version this entry targets, inclusive.', type: 'string', pattern: '^[0-9]+(\\.[0-9]+)*$' },
+                            max: {
+                              description:
+                                'Highest OS version this entry targets, inclusive. Compared over the parts it specifies: `3` matches `3.2.1`.',
+                              type: 'string',
+                              pattern: '^[0-9]+(\\.[0-9]+)*$',
+                            },
+                          },
+                          additionalProperties: false,
+                        },
+                      },
+                      additionalProperties: false,
+                    },
+                  },
+                  required: ['mode'],
+                  additionalProperties: false,
+                },
+                description:
+                  'Ordered delivery steering rules emitted in the break manifest. The player uses the mode (`sgai` or `ssai`) of the first rule whose targeting matches its device; a rule without targeting acts as the default. Non-empty when provided; when omitted the player defaults to `sgai`.',
+              },
+              slate: {
+                description: 'Media the player shows during the part of a break that no ad covers. Absent when the channel has no slate.',
+                type: 'object',
+                properties: {
+                  minDuration: {
+                    description:
+                      "Seconds of the break that must remain for the player to start the slate. Minimum 0; when omitted, a channel using one of the organization's slates takes that slate's `minDuration`, else the player uses 5.",
+                    type: 'number',
+                    minimum: 0,
+                  },
+                  assets: {
+                    description:
+                      "The slate asset: one static image or video asset, without `duration`. Absent when the channel uses one of the organization's slates.",
+                    minItems: 1,
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      properties: {
+                        id: { type: 'string', minLength: 1, description: 'Identifies the slate in reporting.' },
+                        mediaType: { type: 'string', enum: ['video', 'image'], description: 'Media type of an asset: `video` or `image`.' },
+                        mimeType: {
+                          description:
+                            'MIME type of the asset media (for example `video/mp4`), when known. Allows the player to determine upfront whether it can play this asset; otherwise it has to try, making asset preparation slower.',
+                          type: 'string',
+                        },
+                        interaction: {
+                          description: 'Optional interaction behavior for the asset, such as a click-through URL.',
+                          type: 'object',
+                          properties: {
+                            clickThrough: {
+                              description: 'Click-through URL opened when the viewer interacts with the ad. Must be a public http(s) URL.',
+                              type: 'string',
+                              minLength: 1,
+                            },
+                          },
+                          additionalProperties: false,
+                        },
+                        type: {
+                          type: 'string',
+                          enum: ['static'],
+                          description: 'Asset type discriminator. `static`: a direct content reference such as a media or image URL.',
+                        },
+                        uri: {
+                          anyOf: [
+                            { type: 'string', minLength: 1 },
+                            {
+                              minItems: 1,
+                              type: 'array',
+                              items: {
+                                type: 'object',
+                                properties: {
+                                  value: {
+                                    type: 'string',
+                                    minLength: 1,
+                                    description: 'The asset URI for this entry (for example a media or VAST tag URL). Must be a public http(s) URL.',
+                                  },
+                                  targeting: {
+                                    description: 'Optional device targeting that selects when this URI is used.',
+                                    type: 'object',
+                                    properties: {
+                                      deviceType: {
+                                        description:
+                                          'Device type this entry targets. When a break provides several variants, the player selects the one matching the viewer device.',
+                                        type: 'string',
+                                        enum: ['console', 'desktop', 'tablet', 'mobile', 'tv'],
+                                      },
+                                      platform: {
+                                        description: 'Runtime platform this entry targets.',
+                                        type: 'string',
+                                        enum: ['web', 'android', 'ios', 'tvos', 'roku', 'chromecast'],
+                                      },
+                                      os: {
+                                        description: 'Operating system this entry targets.',
+                                        type: 'string',
+                                        enum: [
+                                          'android',
+                                          'chromeos',
+                                          'ios',
+                                          'ipados',
+                                          'linux',
+                                          'macos',
+                                          'rokuos',
+                                          'tizen',
+                                          'tvos',
+                                          'vizio',
+                                          'webos',
+                                          'windows',
+                                          'xbox',
+                                        ],
+                                      },
+                                      osVersion: {
+                                        description:
+                                          'Inclusive range of OS versions this entry targets; requires `os` other than `vizio` or `xbox`. The player compares the device OS version to each bound part by part as integers, over the parts the bound specifies: extra device parts are ignored and a part the device version lacks counts as `0` (a `max` of `3` matches `3.2.1`, a `min` of `6.5` does not match `6.4.9`). A device whose OS version is unknown does not match.',
+                                        type: 'object',
+                                        properties: {
+                                          min: {
+                                            description: 'Lowest OS version this entry targets, inclusive.',
+                                            type: 'string',
+                                            pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                          },
+                                          max: {
+                                            description:
+                                              'Highest OS version this entry targets, inclusive. Compared over the parts it specifies: `3` matches `3.2.1`.',
+                                            type: 'string',
+                                            pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                          },
+                                        },
+                                        additionalProperties: false,
+                                      },
+                                    },
+                                    additionalProperties: false,
+                                  },
+                                },
+                                required: ['value'],
+                                additionalProperties: false,
+                              },
+                            },
+                          ],
+                          description:
+                            'Location of the static asset: either a single URL string, or an array of URL entries each with optional device targeting. Must be a public http(s) URL.',
+                        },
+                        assetParameters: {
+                          description:
+                            'Optional parameters passed through to the player as a string map, appended as query parameters to the asset URL (to the selected entry when `uri` is an array). Values may contain `$NAME$` macros resolved by the player. Do not set on a signed or tokenized URL, since the added query parameters can invalidate its signature. On create and update: at most 150 parameters; keys up to 128 and values up to 4096 characters.',
+                          type: 'object',
+                          additionalProperties: { type: 'string' },
+                        },
+                      },
+                      required: ['id', 'mediaType', 'type', 'uri'],
+                      additionalProperties: false,
+                    },
+                  },
+                  name: { description: 'Human-readable display name for the slate. Not part of the break manifest.', type: 'string' },
+                  enabled: { type: 'boolean', description: 'Whether the channel serves a slate.' },
+                  slateId: {
+                    description:
+                      "The organization slate (`/organizations/slates`) the channel uses. Without `slateId` and `assets`, the channel uses the organization's default slate.",
+                    type: 'string',
+                    minLength: 1,
+                  },
+                },
+                required: ['enabled'],
+                additionalProperties: false,
+              },
+              assetDurationMs: {
+                description:
+                  'VOD channels only: duration of the asset in milliseconds in effect, the value set on the channel or else the one measured on its highest-priority enabled origin. Absent when neither has one.',
+                type: 'number',
+              },
+              assetStart: {
+                description:
+                  'VOD channels on the `wallclock` timebase only: start of the asset in effect, as an ISO 8601 datetime string, the value set on the channel or else the one measured on its highest-priority enabled origin. Absent when neither has one.',
+                type: 'string',
+              },
+              maxDetectionRetentionHours: { type: 'number', description: "The organization's maximum for detectionRetentionHours." },
               detectionEnabled: {
                 type: 'boolean',
+                deprecated: true,
                 description:
-                  'Whether automatic break detection runs for this channel. Read-only on create and update; toggle it via the detection enable/disable endpoints. Defaults to false.',
+                  'Deprecated: use `detectionState`. `true` unless `detectionState` is `STOPPED`. Read-only on create and update; kept until clients have moved to `detectionState`.',
+              },
+              detectionState: {
+                type: 'string',
+                enum: ['QUEUED', 'RUNNING', 'COMPLETED', 'FAILED', 'STOPPED'],
+                description:
+                  'State of break detection on a channel, changed with `POST /channels/:channelId/detection/run` and `/stop`: `QUEUED` (a VOD run waits for a worker), `RUNNING` (the live detection loop runs, or a VOD run is in progress), `COMPLETED` (the VOD run evaluated the asset), `FAILED` (the VOD run reached no origin serving a VOD manifest, or broke off), `STOPPED` (detection is stopped or never ran).',
               },
               createdAt: { type: 'string', description: 'Timestamp when the channel was created, as an ISO 8601 datetime string.' },
             },
-            required: ['id', 'timebase', 'detectionEnabled', 'createdAt'],
+            required: [
+              'id',
+              'timebase',
+              'streamType',
+              'detectionRetentionHours',
+              'overlapCorrection',
+              'maxDetectionRetentionHours',
+              'detectionEnabled',
+              'detectionState',
+              'createdAt',
+            ],
             additionalProperties: false,
           },
         },

@@ -1,0 +1,40 @@
+---
+id: delete-profiles-profile-id
+title: 'Delete /profiles/{profileId}'
+description: 'Delete a profile. Refused (409) while a channel carries it: detach it from the channels first.'
+sidebar_label: 'Delete /profiles/{profileId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJy9U8tu20AM/JUFTzYg20mRS3UzkByMFkiQPi6GDxstZRGRdzdcyokr6N8LyvIjDtJjT3pwSA6HwxYcpoIpCgUPOdxijYLGmsihpBqn5hHLJqEzo5urr2PzWlGt4aKy3mNtCstMmAxJbhyKLSpDYkoOGyMVHmDJlMRJppBBtGw3KMgJ8mULqahwYyFvQXYRIYckTH4NXQakfKKVCjLwdqPBgdTCQQaMLw0xOsiFG8wu5lg49EIlIZtQ9lQOA0G30uQUg0+YtPOXqxt9XApR2qYW8zggoesyCBHZKmDhIAfXazUZCqfJOTuxax0QHoYgrDLYoFThlNiLIRXkMLORZtvr2aHSrD2W6iCDhEXDJLtesCebqJg3mrdcZRB4rVyWK53qAPyhou5nO4MfJa5EopbtUZDvMXCp4PxhYZ5xZ0ZNQlb9x8Z6ZxIWjGJG0ab0GtiNp7qrgcaxhY30DXcwLLFC65BPa3ybBF5PyH3oec9r6+lPL7Gh4wqnvfjky9C3IKm1yn0U+k34auYumfnDAjLYIqd9pe210oohycZ6zRpaD/7+TOp3dFooghf08j/uYhBO8E1msbbklX/DtdLY22SpquqQ1+qcg68yyE++W2VQhSSKbdsnm/AX112nv18a5N3eMlvLZJ9UwmULjpK+O8hLW6fLMzpXYPQ4HNzY/OO4PhnkYAuvntjautEvyOAZd+/Oult1Z3dye/f97ucddN1ft8mVmw==
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /profiles/{profileId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/profiles/{profileId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete a profile. Refused (409) while a channel carries it: detach it from the channels first.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' }]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

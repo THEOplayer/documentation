@@ -1,0 +1,111 @@
+---
+id: get-channels-channel-id-profiles
+title: 'Get /channels/{channelId}/profiles'
+description: "The profiles the channel carries, with the state of the channel's last sync of each, in precedence order (the first attached wins where two overlap), 20 per page by default. VOD channels on the `mediatime` timebase only."
+sidebar_label: 'Get /channels/{channelId}/profiles'
+hide_title: true
+hide_table_of_contents: true
+api: eJzdV21v20YM/ivEfVkCKLEddOvifTKarDDWOVnjtBgCY6Ul2rpWOml3VFzX0H8feJJs+SVx2o/zB0PW8ciHbw/plYrIhVbnrDOj+mocE+Q2m+mEHHBMEMZoDCUQorWaXAALzbE/cYxMkM3aYj85SNAxuKUJ5YgwjAPQBnJLIUVkQoLMRmThRG7NtHUMyIxhTBEstHGwiMkS8CKD7JFsgvlpABddyMlCjnOC6RIimmGR8Dl8uLlqLDvIjEfyKaVII+uUPoF8T9ERZCZZnqtA5WgxJSbrVP9hpVwYU4qqv1K1StXvBYqXOam+0oZpTlYFKtVGp0XqD1P8Wj1fdruve5eXFz+/ev2qe3nZKwOlJYL/FmSXKlAGU9EimFWgLP1baEuR6s8wcRTshP1WPDNFOiULnIElLqw5h/E6Rt517aB3rsrgIPCL7kuR97rdZ8De6W8vADyqsGYz0Eyp24BeJyqAKfGCyEAP0ETQ63Z3sddwHVtt5qrBlCPHG0h1eofRFia2xR6kYUSG9UxXsFpFea7KiVx2eWYcObF80e1WwWsruKpCCe9rSRWoMDNMhkUW8zzRIYps57OTCwdcyaafKWQpNJvlZFlX5iLkthRaixJ1H7rjt3W0H6wXO39WdzMk2nyRBKj6xfCHtNaXvaIqQ7tRHGFKO9K/AU4dGZbeNu0DWKCDiBJiisBpE5I06V5ZCJvcCdscQkxGavpBjW7G/9z9PXpzfaUC9df99b1/eH8/Gg1Hb1Wg3tz8efvueuzf/j4Yvru+UpNdf8dPMxnH2m15L6d3SxNSNOD9KHxsPN0omWmjXUxRAOgADQzvbuDXX7o9iJBJmAoqnw6GgKzN7CEzy10rqBOx4UOtGSIdHVTYkG4F/vky+HgobWvW5qxdb0e9g9tmvEhHLWU4+Nj6sdCHF4+Fc1WWbUp4kD5pV3e7brb8nQQKo0iLc5jctlrNM115qCg8/WYzsOSKhF3VRzjXBiuhYy3sp8BGqmL6vTi3p0BTcpVFcMRPjoMNbR+1sEvbEj5y0n0NbXuFnDEmx7WNRawFuNKZIoexNnOfSj9gAEObOQeYJN6G2xgRl933W/JaAB9RJzhNCGaZ3Zjbr4x6CLfGW+XhFojny+JArursQ0qMwvBrFK2c7UHxo2CreI6Uo3wCJW+9uNC2mhOfNXvP2XpCNlTvxC+cy4qjmmYTKylxnNXXPQSOVV91MNedx16n0ddZrRWWnZZGR2FhNS/94jRFp8NBIQoeJoHK7FxwPUxk0DaCdzIcq+S2xNeZjplzUeulVL+S2Uv84HYIX2gJJ4UjKwPn1C8TjkJLDCc5OrfIbHTqK6qGsZmzuf6D/KAVVTFh5Eur3iy+nmV2fuZJY9vmjZ2j0d+q5Or1CKxyqc0s8yY0J6LlJmf9QdMCBpGDwe1QBeqRrKs0PfZ8e2aOU/QsUZt+SwxHA74FarVZRf7vO3qdPKav3MkT1EZiWNik4lFfcpJZCXRPVrRatwpUv70s5q3KjzPHcm21Ekv3NilLeV1tv1LPkXbCI09su+3gf8+m/oQvX2i5+WPwiEkhIn41fjmMH9y/jyKq6XGDaiI/rBZY3xmpk/c17Z3CM6v5E4iaDjbLNpoG6SbP5aQMms4WeNX5IAwp59bNveW9bPPh2+uxKsv/AO1AKio=
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /channels/{channelId}/profiles'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/channels/{channelId}/profiles'} context={'endpoint'}></MethodEndpoint>
+
+The profiles the channel carries, with the state of the channel's last sync of each, in precedence order (the first attached wins where two overlap), 20 per page by default. VOD channels on the `mediatime` timebase only.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Identifier of the channel-profile link.' },
+                    profileId: { type: 'string', description: 'Identifier of the profile.' },
+                    name: { description: 'Name of the profile; absent when the profile was deleted since.', type: 'string' },
+                    syncState: {
+                      type: 'string',
+                      enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                      description: "The channel's last sync of this profile.",
+                    },
+                    lastSyncedAt: { description: 'When the last sync finished, as an ISO 8601 datetime string.', type: 'string' },
+                    error: { description: 'Why the last sync failed, when it did.', type: 'string' },
+                    attachedAt: {
+                      type: 'string',
+                      description:
+                        'When the profile was attached to the channel, as an ISO 8601 datetime string. Profiles apply in this order: the first attached wins where two overlap.',
+                    },
+                  },
+                  required: ['id', 'profileId', 'syncState', 'attachedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

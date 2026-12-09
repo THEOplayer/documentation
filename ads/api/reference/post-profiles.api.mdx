@@ -1,0 +1,109 @@
+---
+id: post-profiles
+title: 'Post /profiles'
+description: 'Create a profile. Break templates join it through its `/:profileId/breaks`, marker rule templates through their own `profileIds` (`/templates/markerRules`).'
+sidebar_label: 'Post /profiles'
+hide_title: true
+hide_table_of_contents: true
+api: eJzNV1Fv4zYM/iuEnlrAvVz3MAzZU67XbcFubda0G4YiWBibsXW1JVeim+aC/PeBkpM46eGy7oZheQhimSI/fvwoMSuVkU+drllbo/rqwhEyAULt7FyX9AbeOcIHYKrqEpk8fLTagGbgwtkmL0Czh2mv39oPs95MNvhpAhW6B3LgmpI6+zf7uCDtwC4MTLd7/RROpr2tbS96uGlK8tPTNypRjh4b8vzOZkvVX4VH7ShTfXYNJSq1hsmwvMK6LnWKklbvo5fcVsqnBVUov3hZk+orO/tIKatE1c7W5FiTl7c6k+99Yu6MfmxoQwvojAzruSb3BkbOPumMMpgtJStIG8+2IgfWATZsz3Iy5JApg0VBBmylmSmTfFocnp02uUpUpc0HMjkXqn++TpTBijpwP2uWHAD9qanQnDnCDGclQaZ9XeISxBXMrQsIN8VV63XSIfE+Bpys13Hd19b4SMk3b89fcvKe5tiUDDetpfqXK3CY9t+tiPpPqEuUX5p0zMiNP56RZ+TPAiLTVEL91fXtn+M/ri4u36tE/Xp3eRd+3NxdXQ2vflSJurj+ZfTh8jas/jAYfrh8ryaHCYybqkK3BPtEEW1aoDFUekjRuaU2eTeHPkxb91NYFMIhmiVIUuAa4xOg0hNMI5auyQI1b19HLFPQ8/BujrqkbPNyC3oK1qRyrrSIYIE+hNrZ7giYBnZrcmkrpZYz01Qzci+EcLFJclFYT1Ci55jFXBvtC8rgJLVVXZJ0oHUtxNME0MtBF8NgTmDnx0n7Ht7CQnNhG94aBribh+NSYMtYviKtz8GIGrc8DhS+wpkh0UZkHryWonTchrIgM6aFHFDrRD021LwqQCxC4D/oJHQOwsLKUR5cusYY0f4/8qk9aCNwc0e+ZX5T3K+QytZH8BgV8jXKCw5enq+x9N3KbRne8dLNaItlkijMMi2BsRx19DTH0tMhsNtjMk4gtY3h3aUVzqe2A7TrpGLnoPllJvE823VppwFeB/X3ghwd7zsBaLLQei3EPXSJSsPkkg34+M1xqyvyjFUd7+ND/bee4vlgYDi+hu++fXsOGTKxrgSKuA1Rmzp7fdT2nAkcS9I5Adv96hwNfVAOLVIJd97etdSlpQv2yyVaxwFAVsP1PcxUX9XW81mLTxwz5l4ijzZLk0RVxIXdGIs4UO5Z1cNa957Oe53dntLGaV6q/v1KzdDrdNCI7f0kUdblEvF+sp7sDMcyOcTzs2O+5bxgrsVtsFL9aPOiBIPREB5oCSeNJydsnYKIylPqiOGkRu8X1mWnobQtjG0IrPXPtFSJ0uKqIMzCiRAHDfV8Zl1+FsqwH/Pa5Wj0p0Dk/pCyTpTMRTe7mfbyGaXxNxPQTkltkPZ5LRjmNmDTLPbqumb9m6YFDDIPg9FQJeqJnI8Qns7DfWo9VxjGsNbdyHqGblX2kK92w9z//W9BWyGmZ+7VJWoTWtOFSzZq8F7KJ6Scx+t4K9lClNq/V6vVDD3duXK9luXHhtwyyvEJnZZ5MCgy2RRedPtAS+EmsnR2KyDEvGyiXA7G33Wy2TFIU6r5i7bdZhpdj29Vombtn57KZrLH4ULuDFyovlLSrLI79EdYW6kSTd5gLrbRp3z+AklA2Ww=
+sidebar_class_name: 'post api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Post /profiles'}></Heading>
+
+<MethodEndpoint method={'post'} path={'/api/v1/profiles'} context={'endpoint'}></MethodEndpoint>
+
+Create a profile. Break templates join it through its `/:profileId/breaks`, marker rule templates through their own `profileIds` (`/templates/markerRules`).
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            id: { description: 'Unique profile identifier. Provided by the customer or auto-generated when omitted.', type: 'string', minLength: 1 },
+            name: { type: 'string', minLength: 1, description: 'Human-readable display name for the profile.' },
+          },
+          required: ['name'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '201': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Unique profile identifier.' },
+              name: { type: 'string', minLength: 1, description: 'Human-readable display name for the profile.' },
+              syncStatus: {
+                type: 'object',
+                properties: {
+                  state: {
+                    type: 'string',
+                    enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                    description:
+                      'Summary over the channels carrying the profile: `RUNNING` while any sync runs, else `QUEUED` while any waits, else `FAILED` if any failed, else `COMPLETED` once a channel was synced, else `NOT_SYNCED`.',
+                  },
+                  percent: {
+                    type: 'number',
+                    description:
+                      'Channels whose last sync finished (completed or failed), as a percentage of the channels carrying the profile; 0 without channels.',
+                  },
+                  channels: {
+                    type: 'object',
+                    properties: {
+                      total: { type: 'number', description: 'Channels carrying the profile.' },
+                      notSynced: { type: 'number', description: 'Channels never synced since the profile was attached.' },
+                      queued: { type: 'number', description: 'Channels whose sync waits for a worker.' },
+                      running: { type: 'number', description: 'Channels whose sync is in progress.' },
+                      completed: { type: 'number', description: 'Channels whose last sync completed.' },
+                      failed: { type: 'number', description: 'Channels whose last sync failed.' },
+                    },
+                    required: ['total', 'notSynced', 'queued', 'running', 'completed', 'failed'],
+                    additionalProperties: false,
+                    description: 'The channels carrying the profile, counted by the state of their last sync of it.',
+                  },
+                },
+                required: ['state', 'percent', 'channels'],
+                additionalProperties: false,
+                description: 'Where the channels carrying the profile stand with their sync of it.',
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the profile was created, as an ISO 8601 datetime string.' },
+              updatedAt: { type: 'string', description: 'Timestamp of the last change to the profile, as an ISO 8601 datetime string.' },
+            },
+            required: ['id', 'name', 'syncStatus', 'createdAt', 'updatedAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

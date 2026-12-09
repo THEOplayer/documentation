@@ -1,0 +1,59 @@
+---
+id: delete-templates-marker-rules
+title: 'Delete /templates/markerRules'
+description: 'Bulk delete marker rule templates by IDs. Rules created from them are kept; a profile applying one drops it on the next sync of its channels.'
+sidebar_label: 'Delete /templates/markerRules'
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVD1v2zAQ/SuHmxpAtuuikzo5TQajARKkaRfDw1k6S4wlkiFPSVRD/704yZadtN2rRRJ5H++9e+Qec45ZMF6Ms5jiZVPtIOeKhaGmsOMAoakYhGtfkXCETQvLqziF+6biCFlgEs5hG1wNUnINFBh27OULEPjgtqZiIO+r1tgCnGXIg/MRjICzmgGWXwViazNwWzASISvJWq7iFBMM/NRwlEuXt5ju+18TOMdUQsMJZs4KW9Et7WEyUh6zx6hk9hizkmvSL2k9Y4pu88iZYII+OM9BDEfdNXn/qo1dCtcR03lyzKAQqMUEzbAxVooSjC0w0aQbtoWUmM675J2cy5ytmK3hEJWd0v27quIOqk9hIVAxRenFMhGOnKfYdcmZAqse9rrrhuXonY0DnU8fP+vrLZQr3lJTCdwfIvtqKkIv2TLHFAcEkxHVZMDaTxoTFCqitn047uM6wZqldKdklZZUC5yRN7Pn+WysNntbLXLWBCMtpqs9biiabNFo4mqdoAuFAlqtu/Up8LsOcyB4Fj4OpBTxWraPwnSIwfcDWdwtYcctfGgiB0s1XwDZHCJngQU+eIrxxYX8YordCGNsQd58494MWqpkyjlggloGU3yduFBMTP5Hz9tQkDW/ep3BjI4Y5qlWvT+Z/PqVal/xaMrV0WjrTttuXQ/HiIbgrRfz0/ALLPIIi7slJvjMIQ5dn+dKwbsoNfWH4QDzajjc/5zLG+z70wn7766Gw1CEX2XmKzJW+TahUtSDB1c6MRVlruGjaxM8Z7xOsHRRNHq/31DkH6HqOl1+aji0gyGfKRjaqOgrHcRh9OrcHbeY4tdBpcmDYtLwqhkM8+5O6s5PzNX1zfXDNSa4Odxutcs1K9CL3nz0giminlHN733fr+2xIls0VGjsUFWf32TwAVw=
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /templates/markerRules'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/templates/markerRules'} context={'endpoint'}></MethodEndpoint>
+
+Bulk delete marker rule templates by IDs. Rules created from them are kept; a profile applying one drops it on the next sync of its channels.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            ids: {
+              minItems: 1,
+              type: 'array',
+              items: { type: 'string', minLength: 1 },
+              description: 'Identifiers of the marker rule templates to delete. At least one is required.',
+            },
+          },
+          required: ['ids'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

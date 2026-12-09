@@ -1,0 +1,107 @@
+---
+id: put-channels-channel-id-profiles
+title: 'Put /channels/{channelId}/profiles'
+description: 'Replace the set of profiles the channel carries: the ones it lacks are attached (`NOT_SYNCED` until a sync), the others detached (their copies go on the next sync). Each profile must exist; the channel must be a VOD channel on the `mediatime` timebase; the maximum is set per deployment. Queue a sync with `POST /channels/:channelId/sync` to apply the change.'
+sidebar_label: 'Put /channels/{channelId}/profiles'
+hide_title: true
+hide_table_of_contents: true
+api: eJztV91v2zYQ/1cOfFkCyHazh2Fwn7IkG4y1iZuPFoNrLBfxbLGRSJU8xVEN/+/DUbItJ25aFMOe5gdbIu+O9/G739FLpSmk3pRsnFVDdUlljikBZwSBGNwMSu9mJqcQ19IMraUcUvTeUBjGRWcpgGHIMb0PgJ4AmTHNSMPB7fnF9d9Xf52fnJ3eQmXZ5IAQapseJo0uZ+QDaForcEbGQ+pKQwHmDpyNcpYeudHrwxmm2dotKKrAQI8m8OsdD+P6HQHC+4vTzWpr7bYgbZBNQbcg33cYqFEv8NEUVQEmxPhL8qCpzF1dkOU+vKuoojYCWBjO4HZ8cXUNg/aAMBi2TyM9EKFbYAdYlnm98W5OfZUoT58rCvyb07UaLuOr8aTVkH1FiUqdZbIsW6JtUpQKDT4FKdNShTSjAuWJ65LUULm7T5SySlTpXUmeDQXZbbM00qEji95jrRJlmIruemBv7FwlqjD2Ddk5Z2p4lDxByEkV2BXke6ESv0iDp+AqnxIYTZbNzJDvw9s2/dbZHhUl14BWN0WxjkHCQ2MBIXW5s3DwUQ0/qsO+Wj097zqjFyGYgI+YNXbebFfek2Wp3hAKE4JsRIR2gZk8BV4f3mItDkdn+2q1Sjo1mXQTOV2tZLdEjwUx+aCGkz0VabO5SpSROErkTCXKYiGbG5Co5Fnpd+MfbZIqzdhJQF+tpqIcSmdDU+2fX72Sn10DpzTDKme4bCXVvwYujYzfAauvaBu9D3rfGXxv3f65sfcRNZsC/YjVVjkaair0NIvnWNAT6deAd0GgtsjIdjdggQKsnJg0BGPT2PDPYCH0cMXItM9jslUhuNvSp0rUu5uzm/hweXN+Pjr/QyXq5OLt+M3ZdVz9/Xj05uxUTfe1UJu3nwLkGBombcIxYSd62b2qbUr6mJ9n4cM60q2RmbEmxI7CAGhhdHUBv/7y6gg0Mgm3QhPT3hSQ987vO6Z+egqaXM6IqTYM2ui9Btf93Tj/Mgw+7CvbZnKx6+Ltm9HBeM1RDdkb2+TWeU2+GZMz4wNvD1gYGyQeT8ALB+6BfI7lc+YxWnXR3cXNTrzTRKHWRoLDfNxptRnmgX6AV42F0lNKmmxKTSDPvYsc8I2jG76U1cgz0qKqrLi3npm9DRuu2zpIbXEuzKrWiZVTCuLMteqSFeHUoRpgaQYPR9sZvNwYXA06FgOllTdcR76+w2DS40oMTKaJcn4ufk2mQqprwSshwoatOuIbXGXMpZiNUmrYyDyD2fF4BPdUw0EVyAu5HMZRGCj1xHBQYggL53Uz+1o3tpxamj8pkqqYygg1+e0Ueew5P+9FgOyeeeHnaM2XmO7uWI7lE5q/3N4+zh6xKHN6eluYrNtmGifYzEWvDIukuijZvDe0gGMd4Hg8Uol6IB+awx+OIh+7wAXGedJ6O64YvlmjnTiW20n1/830P7uZttBjeuRBmaOxUs7K5xEhseMmgkup+ZFcJlr7KlHD7rWm7PRt5gKL2nIp8dz4fLWS5c8V+brpvwf0Bu8EXJOl0ibIs24J5AVUHFy2XHQIL1yUvhLTusesNNgD5pW8qUTdU71zRVtJC7S9J+41+yeNE71rsbLVf3ahWiVrjeM0pZJflO1y3PjmWiXqrv2DUDgtKh4XcmXEReOqizmJDBXXlipHO69wLrKNSfn8A4i10nI=
+sidebar_class_name: 'put api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Put /channels/{channelId}/profiles'}></Heading>
+
+<MethodEndpoint method={'put'} path={'/api/v1/channels/{channelId}/profiles'} context={'endpoint'}></MethodEndpoint>
+
+Replace the set of profiles the channel carries: the ones it lacks are attached (`NOT_SYNCED` until a sync), the others detached (their copies go on the next sync). Each profile must exist; the channel must be a VOD channel on the `mediatime` timebase; the maximum is set per deployment. Queue a sync with `POST /channels/:channelId/sync` to apply the change.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' }]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            profileIds: {
+              type: 'array',
+              items: {
+                type: 'string',
+                minLength: 1,
+                description: 'Customer-supplied resource identifier. Must be non-empty and must not contain a colon (":").',
+              },
+              description: 'The profiles the channel carries, replacing the current set: missing ones are attached, others detached. May be empty.',
+            },
+          },
+          required: ['profileIds'],
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Identifier of the channel-profile link.' },
+                    profileId: { type: 'string', description: 'Identifier of the profile.' },
+                    name: { description: 'Name of the profile; absent when the profile was deleted since.', type: 'string' },
+                    syncState: {
+                      type: 'string',
+                      enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                      description: "The channel's last sync of this profile.",
+                    },
+                    lastSyncedAt: { description: 'When the last sync finished, as an ISO 8601 datetime string.', type: 'string' },
+                    error: { description: 'Why the last sync failed, when it did.', type: 'string' },
+                    attachedAt: {
+                      type: 'string',
+                      description:
+                        'When the profile was attached to the channel, as an ISO 8601 datetime string. Profiles apply in this order: the first attached wins where two overlap.',
+                    },
+                  },
+                  required: ['id', 'profileId', 'syncState', 'attachedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The profiles the channel carries, in precedence order.',
+              },
+            },
+            required: ['data'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

@@ -1,0 +1,208 @@
+---
+id: get-routes
+title: 'Get /routes'
+description: 'List all routes with pagination, filtering, and sorting.'
+sidebar_label: 'Get /routes'
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /routes'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/routes'} context={'endpoint'}></MethodEndpoint>
+
+List all routes with pagination, filtering, and sorting.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', minLength: 1, description: 'Unique route identifier.' },
+                    name: { description: 'Human-readable display name for the route.', type: 'string' },
+                    channelId: { type: 'string', description: 'Identifier of the default channel of the route.' },
+                    schedule: {
+                      description: 'Schedule of the route. Absent when no schedule was set.',
+                      type: 'object',
+                      properties: {
+                        timezone: {
+                          type: 'string',
+                          description:
+                            'IANA time zone name (for example `America/New_York`) in which the rule times of the schedule are interpreted. Stored in its canonical form.',
+                        },
+                        rules: {
+                          type: 'array',
+                          items: {
+                            type: 'object',
+                            properties: {
+                              id: { type: 'string', minLength: 1, description: 'Unique rule identifier within the route.' },
+                              channelId: {
+                                type: 'string',
+                                minLength: 1,
+                                description: 'Identifier of the channel to serve while this rule is active. Must exist in the organization.',
+                              },
+                              from: {
+                                type: 'object',
+                                properties: {
+                                  date: {
+                                    type: 'string',
+                                    pattern: '^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$',
+                                    description: 'Local calendar date (`YYYY-MM-DD`) in the timezone of the schedule.',
+                                  },
+                                  time: {
+                                    type: 'string',
+                                    pattern: '^([01]\\d|2[0-3]):[0-5]\\d$',
+                                    description: 'Local time (`HH:mm`, 24-hour) in the timezone of the schedule.',
+                                  },
+                                },
+                                required: ['date', 'time'],
+                                additionalProperties: false,
+                                description: 'Start of the window, inclusive.',
+                              },
+                              to: {
+                                type: 'object',
+                                properties: {
+                                  date: {
+                                    type: 'string',
+                                    pattern: '^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$',
+                                    description: 'Local calendar date (`YYYY-MM-DD`) in the timezone of the schedule.',
+                                  },
+                                  time: {
+                                    type: 'string',
+                                    pattern: '^([01]\\d|2[0-3]):[0-5]\\d$',
+                                    description: 'Local time (`HH:mm`, 24-hour) in the timezone of the schedule.',
+                                  },
+                                },
+                                required: ['date', 'time'],
+                                additionalProperties: false,
+                                description: 'End of the window, exclusive. Must be after `from`; may be on a later day.',
+                              },
+                              createdAt: { type: 'string', description: 'Timestamp when the rule was created, as an ISO 8601 datetime string.' },
+                              updatedAt: { type: 'string', description: 'Timestamp when the rule was last updated, as an ISO 8601 datetime string.' },
+                            },
+                            required: ['id', 'channelId', 'from', 'to', 'createdAt', 'updatedAt'],
+                            additionalProperties: false,
+                          },
+                          description: 'Rules that select which channel the route serves during their window.',
+                        },
+                      },
+                      required: ['timezone', 'rules'],
+                      additionalProperties: false,
+                    },
+                    active: {
+                      type: 'object',
+                      properties: {
+                        channelId: {
+                          type: 'string',
+                          description:
+                            'Identifier of the channel the route serves right now: the channel of the active rule, or the default channel.',
+                        },
+                        ruleId: {
+                          nullable: true,
+                          description: 'Identifier of the active schedule rule, or `null` when the default channel is served.',
+                          type: 'string',
+                        },
+                        nextSwitchAt: {
+                          nullable: true,
+                          description:
+                            'Next moment the served channel changes, as an ISO 8601 datetime string, or `null` when no future switch is scheduled.',
+                          type: 'string',
+                        },
+                      },
+                      required: ['channelId', 'ruleId', 'nextSwitchAt'],
+                      additionalProperties: false,
+                      description: 'Which channel the route resolves to at the time of the request.',
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the route was created, as an ISO 8601 datetime string.' },
+                    updatedAt: { type: 'string', description: 'Timestamp when the route was last updated, as an ISO 8601 datetime string.' },
+                  },
+                  required: ['id', 'channelId', 'active', 'createdAt', 'updatedAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

@@ -1,0 +1,119 @@
+---
+id: post-profiles-profile-id-sync
+title: 'Post /profiles/{profileId}/sync'
+description: "Queue a sync on every VOD channel carrying the profile. Each channel applies all of its profiles (break templates first, then marker rule templates; the channel's own breaks and rules take precedence, and a copy that would overlap is left out), then runs break detection when `breakDetection` is set. Follow the progress in `syncStatus`."
+sidebar_label: 'Post /profiles/{profileId}/sync'
+hide_title: true
+hide_table_of_contents: true
+api: eJztV0tv4zYQ/isDXpoASrLZQ1F4T26SbY1uk2weWxRBUI/FscWGIrUkZa8a+L8XQ1G27LhJ021v9ckih/P45sGPj0KSz52qgrJGDMTHmmoCBN+YHKwBmpNr4NPFKeQFGkMacnSuUWYGoSConJ0qTYdwhnmxEsGq0oo8oNZgp6CC7wQ97E0c4QMEKiuNgTxMlfMhY20GSnQP5MDVmtYS76KlpPsbD3ZhICrxgEZGYQ8BH9gbykmSySmLWwi5rRoIBQZY2FpLsHNyGitQHjRNA9g67Cfbrja+1QuSAuUMCCx4ZxxXT7vFMZ/2FA7hvdXaLjogZo68B2VgzOBdBwy1Hx+KTDj6XJMP31vZiMFj/FSOpBgEV1MmcmsCmcBbEbgc2crR754T8ih8XlCJ/C80FYmBsJPfKQ8iE5WzFbmgyPPuppO8ImmKtQ5iMEXtKdvK9FB7y0E/iXmV9ecyngFOA7nN3KKjlHt5CKetdQ/Bwjh6EMFIQUys1YRGLDOhTCA3R33Fidzwu8Vnh9tspInudIdTGdjp3/Pdx2+NPoAPVA34U7murEoupgU2MLWuf5DLSZFvi2uqtAZ0tjaSZcqtiNn3nQHHXyYqdFhSIOfF4G5Hln1wysxafMRAVBgKkQmDJW8mf0YyVVe/nDbhGkkyQU0VOcam37Jiec+HfWWNb3F/++ZtC39fQQoKrpKk+NcKVsmn4W67f2vU53qNv1pFc8jItGg81VEq84HMLBRicLyt8ce6RHPgCCVONIFUvtLYAKvaTne0se7llyPyAcNOh8jUpRjcifOLm9+ufz0/OTsVmfh4e3Yb/1zdnp+Pzn8QmTi5+Pnyw9lNXH0/HH04OxX32wFc12WJromjrD8Z/c5aH8A4qR/DomAM0TTtdOeBlwFpTzBufemLLFCF1XbryxjUNO5NUWmS3ebK6TFYk/Pl0TXfAn00tZZdAzCO6Fbk8lRKCTNTlxNyTwrhpAtyUVjfdS5HMVVG+YIk7OW2rDQFkmBdcnE/tjpCMoMz6rrgWdDewRtYqFDYOqwEo7vdx8ulEGxA/Yqwdt6qscZtuI4QvkKZ4RmYkAevOCn9KcZpwRAwL0hGG5/50n+NgTYJEf9YJ7FzEBaWr++o0tXGcO3/I50qXqPdldoi3yX3K0plpSNqbCvkayovKjgUPM3XQ/gupb6fuRXCa1z6Ea18uc8ESqnYMOrLXj3tvMBvXirjDHJbG26ISXtZxvmUOkC5XiiRpD2NpJ1n6y7tNcDrXP2lIEcv9x07aGRsveTihneZyB1hIDkML98cN6okH7CsWg63Xf9JUzsfDIyuL+C7b98cg8RAQZXsCquNVutKvt5qmjMRYw56RkwLtlnI86a30qFkxwA2rqU+LH1nn09RoiG8Gq/vkWReYX046OjcwYplHLA1pjI4Y7YiLpMEmygpFLY7y7XCRGUgjrBSR/Pjo07Z0eNK2/IoqfOU106FJhKgCXqVD2s+fHefCetm7NHdPbOUTvCamUViu2vxVU6KECpWG6WYcrHMkxQNL0fwQA3s1Z4co7kf6Zyn3FGAvQq9X1gn92PqkxsrE1ipn6gRiZQVhDJOjETLvhxYNzuIadq0eeFmaNQfEehNErPMBPOmq/UT4ewL8mDYRelTb20RZqZ9kSZObfRUBT4tLqqgPilawFB6GF6ORCbm5Hzr0Pw43r7WhxIjaUsRXFof4NmkbQT2uOaC/78c/4OXY6q6QF/CUaVRxfdS7SKxaBvtjkuSU3vcUpC2LzMx6D8RYuruM1Fwiw7uxOPjBD3dOr1c8vLnmlzTtt0cnWJeHFtSKs//5e6h3s/93lUaU/vwzIPjL+LpWstwX81R1/wlMvFAzcZTZ3m/zLqWY/fa/ZPWiYMb1rI+/+Rhssy6E8M8pyo8K9ufa5cX1zciE5P0ei+t5DMOF3yb46L11UZQ4mSKa49Co5nVOGPZVif//gTjBRqS
+sidebar_class_name: 'post api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Post /profiles/{profileId}/sync'}></Heading>
+
+<MethodEndpoint method={'post'} path={'/api/v1/profiles/{profileId}/sync'} context={'endpoint'}></MethodEndpoint>
+
+Queue a sync on every VOD channel carrying the profile. Each channel applies all of its profiles (break templates first, then marker rule templates; the channel's own breaks and rules take precedence, and a copy that would overlap is left out), then runs break detection when `breakDetection` is set. Follow the progress in `syncStatus`.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{ schema: { type: 'string' }, in: 'path', name: 'profileId', required: true, description: 'Identifier of the profile.' }]}
+></ParamsDetails>
+
+<RequestSchema
+  title={'Body'}
+  body={{
+    required: true,
+    content: {
+      'application/json': {
+        schema: {
+          type: 'object',
+          properties: {
+            breakDetection: {
+              default: false,
+              description: 'Also run break detection on every channel carrying the profile, after its profiles are applied. Defaults to `false`.',
+              type: 'boolean',
+            },
+            intervalRules: {
+              default: true,
+              description:
+                'Also apply the interval rules of every channel carrying the profile, as the last step: their breaks make way for the profile copies, and fill around them. Defaults to `true`.',
+              type: 'boolean',
+            },
+          },
+        },
+      },
+    },
+  }}
+></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '202': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              id: { type: 'string', description: 'Unique profile identifier.' },
+              name: { type: 'string', minLength: 1, description: 'Human-readable display name for the profile.' },
+              syncStatus: {
+                type: 'object',
+                properties: {
+                  state: {
+                    type: 'string',
+                    enum: ['NOT_SYNCED', 'QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+                    description:
+                      'Summary over the channels carrying the profile: `RUNNING` while any sync runs, else `QUEUED` while any waits, else `FAILED` if any failed, else `COMPLETED` once a channel was synced, else `NOT_SYNCED`.',
+                  },
+                  percent: {
+                    type: 'number',
+                    description:
+                      'Channels whose last sync finished (completed or failed), as a percentage of the channels carrying the profile; 0 without channels.',
+                  },
+                  channels: {
+                    type: 'object',
+                    properties: {
+                      total: { type: 'number', description: 'Channels carrying the profile.' },
+                      notSynced: { type: 'number', description: 'Channels never synced since the profile was attached.' },
+                      queued: { type: 'number', description: 'Channels whose sync waits for a worker.' },
+                      running: { type: 'number', description: 'Channels whose sync is in progress.' },
+                      completed: { type: 'number', description: 'Channels whose last sync completed.' },
+                      failed: { type: 'number', description: 'Channels whose last sync failed.' },
+                    },
+                    required: ['total', 'notSynced', 'queued', 'running', 'completed', 'failed'],
+                    additionalProperties: false,
+                    description: 'The channels carrying the profile, counted by the state of their last sync of it.',
+                  },
+                },
+                required: ['state', 'percent', 'channels'],
+                additionalProperties: false,
+                description: 'Where the channels carrying the profile stand with their sync of it.',
+              },
+              createdAt: { type: 'string', description: 'Timestamp when the profile was created, as an ISO 8601 datetime string.' },
+              updatedAt: { type: 'string', description: 'Timestamp of the last change to the profile, as an ISO 8601 datetime string.' },
+            },
+            required: ['id', 'name', 'syncStatus', 'createdAt', 'updatedAt'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>

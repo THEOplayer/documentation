@@ -1,0 +1,43 @@
+---
+id: delete-channels-channel-id-interval-rules-interval-rule-id
+title: 'Delete /channels/{channelId}/intervalRules/{intervalRuleId}'
+description: 'Delete an interval rule. On a VOD channel the next channel sync removes its breaks; on a live channel the breaks already placed stay.'
+sidebar_label: 'Delete /channels/{channelId}/intervalRules/{intervalRuleId}'
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVE1v2zAM/SsCTy2gJOuwk3cKkB6CDUjRbb0EOTAWEwtVZFei3XqG//tAx07jFBuwYoed/CGS7/E9ig0YimmwBdvcQwILcsSk0CvrmUKFToXS0VStvEL1sFqoNEPvySnOSHl64dOPWPtUBTrkFUVlOaptIHyMn1Uuqc5WNMo9nip0gdDUqnCYklGRsZ6ChgIDHogpREjWDcQ0owNC0gDXBUECkYP1e2g1WKFdIGegweNBDnuYpQENgZ5KG8hAwqEkfdHu0pBnu7MUVL7raPW5U2j138IOit2Xjt6FPZYc2o2UiEXuI0Uh8fHDJ3lcOrbD0rG67yOhbTXkBQWUgKWBBExn6qRvLU5O+kzOKcfJmwYY96I/LAdiXRxsNByIs/y1ducYZ5DADAs7q25mA9isOaG1sxHcrBnjtaAhUloGy3Vn+hajTeellF1vNORhL92sN6LLEPhNHDqqcxZ+8itjLqRsFwXJMQYunZjfLdUj1eqqjBTEzGuF3qhIaSBWVwXG+JwHcy1DMdA4QWBhv1AN/URkhIbC60y8TPKwn1jzBnMV9ujtz84kZU+jMO3ss36XdxCWnVRZFWwfLD2ruYlqfrcEDRWFeKxU3QitIo98QC9ZPXR/ld/pxIhtA2numTz/Rxuil5/phWeFQ+tFhTI4YXucxbV4I1LdgB52QgQNyfl+GAkhhxeXYKMhyyNLtabZYqQfwbWt/H4qKdTH0awwWNyKVesGjI3ybiDZoYuX1/5cyqv7fkFcqz8sot+0Ooyfl9mr0JXyBRoeqR6tQNlj/4jSxX56F7ELedtNe7ZMFrdfb7/fQtv+AivJSC4=
+sidebar_class_name: 'delete api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Delete /channels/{channelId}/intervalRules/{intervalRuleId}'}></Heading>
+
+<MethodEndpoint method={'delete'} path={'/api/v1/channels/{channelId}/intervalRules/{intervalRuleId}'} context={'endpoint'}></MethodEndpoint>
+
+Delete an interval rule. On a VOD channel the next channel sync removes its breaks; on a live channel the breaks already placed stay.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    { schema: { type: 'string' }, in: 'path', name: 'channelId', required: true, description: 'Identifier of the channel.' },
+    { schema: { type: 'string' }, in: 'path', name: 'intervalRuleId', required: true, description: 'Identifier of the interval rule.' },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes responses={{ '204': { description: 'Default Response' } }}></StatusCodes>

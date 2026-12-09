@@ -1,0 +1,203 @@
+---
+id: get-templates-events
+title: 'Get /templates/events'
+description: 'List the event templates of the organization with pagination, filtering, and sorting.'
+sidebar_label: 'Get /templates/events'
+hide_title: true
+hide_table_of_contents: true
+api: eJzNWG1vGzkO/iuEcB/Su7Fjt93uxkU/BNfebrDFtddk93DI5mB6RHu0mZGmosYvLfLfF5TG9sR26qaHA/aTPTMS+ZB8RJH8rDRx7k0djLNqpN4aDhAKApqTDRCoqksMxOCm8bXzM7TmE8pyWJhQQI0zY+NzBlNTBvLGzjJAq4GdD8bO+ipTNXqsKJBnNbr+rDgvqEI1+qw0TbEpgxoNMxVWNamRMjbQjLzKVGWsqZoqfqxwmf6fDQbfD8/Onn73/Pvng7Oz4V2mjED/2JBfqUxZrERKjTNSmfL0sTGetBpNsWTKdux9jzMC21QT8hAceAqNt324KgimxnMQ8wgMw7Cv7rKDwJ8Ovhb5cDD4AthL8+krAP8zYXVTMIEq3oKGmnxEm8GEwoLIwjBGYTgY7GJv4XKQWKkHMKVgHkf0Lv7BEj5c/uttSwGgZe2JWVhyMnXyjFVdEow5YGj41asPb85f/+elbnykzqtZePVsMH7ShzeYF+CJXeNzEjGOicEEBrewgGXpFr1SSOqmrS6clBIsKjVHe11NHoPz/E1WC2cfYXPuqgp7TMLvQBq20CKe4OIhgMnqJdSepmYJmL6lwzPujUHcI9LJamNn4Lwm34fXiV5RhKUFcWgJeZJ7ElXnobPrSV/d3Qhqrp1lYjH36WCQeNoF3oqFD+1Klanc2UA2yFqs69LkMSKnv7NsOOA/N/mdcvFR7cXVwSR1GkN3FXqP4tbI0uO7jd6P0K7Tf7HmY7POTEaTDWZqyEdPGhvTU16gtVRK5NuAHhP6U1Oh7XlCHXmkDdclrkA2x8hscmGUeW/vrm//4Yl6gZYpMO37deJsZWT7LNRUmrlw8ECw0hfgQDGtgm9KYtBNfNiIzcBTXWK+ftl6oV2NDAiLwpWU8trO17ouV7AoyIKrTAik+yl9XaTAbdPyIyNaOX3Q/WQlFV4rnqFRmWJGo252o3KuwVgWYc4C+rwwgfLQeIr2SYTIAxeuKTU0TCMYi7gxOA9jkTiO0QroZyQ30L5r30cRPTaaoMKQF5B7I3cXtlE3HB2UXNYqbCQVCQCxbR3YdCplrTiZCTZak+B2S954L7zVNDc5vQRst5hQuCZ0NmEeYsxkU3vHdGjz0OGLUq/imn0WyTcQAckussGvWo3ch39L7BEmnvAWau/mRhMD05w8ljBHb9AGzu55nkoSmLEisK0H1+ybG1qQbw3dZ/yWAbmz7EpKR/I2uFrWyikU+yo3MfFbmKubu0xJGTJ1vtq370Njg6kitrjikJFfQLGgicoUWu2d0UJvx1Fr/PHutpEUWXhXUY4cIhbH+yjexVtHfMArDvRYFFv9SVfUnqCYGnX8UxrbLMU1mG/AJbDmE9kt6Ln5ZJzKxLL4vDBWu4X8W07csrXgV/J8MItd2Lxs2MwJPNpZpPm7S5in5XzArJfQXpYMY8djcKGQYqpAC+MIJR1L0T2+d5xyV9XoaU31yNKtKrn4SIqBiWushhrjNZp+kaEttTgDN6eUpuVTEpa2cE253BA8AloGj2sdaR16AjOzzpOOZQMm0R0sayAl5rcMuWtsOpnjwRhOEMYVLsfinvGz8eaoj5/1n/aH4wzku7Hp+4v+d2PQjhisC226Gb/oP++fScVzvtaX0kfHA4ahsbdWCp/7u48nhMocCO1bF+uIro/3opmBWRPgEF9rDIG8CPvv9aB3dvO3k99+66d/T/76F0m6FS73Nf9kZsWjVMPfEzn0bnhN6Mb1gOu/BfVdplBrk2q69x1HxuLvKz5vy8XrdPHdfIXEy4A+vKYSD1/9uAJjgSl3Vsf+Kx4bDRVpgxBT3oSmzhOgXbXpu0IpFtCHLF5jnEpwTu8kOe2WDvdLgjmWDcWSwBDvFQWtV1O31O1xpKvZVKXHS64rUxEHrOqkYdttLpChlZPFssXCxeU7+OHFYAgaA0Wbk9B+qt8DzVIDcdU2qhf6QG6+2K7rdLS5q43wy0qiiWVWQtEigKl3bRZf7+nD+YQjUMEdV0siKsibcK/w6gDrZv2HKqh1LShuTBIOm7EpeTfteLuc7+OUxFEae0sagnuM/h0mx/soltHd+B6h9l6049FNF4knlp4mBm87NzheS8Zefrtqw8CHe/noH6nhokZgCg829dvm+6iG3eZbnEUsZFk336nudAHL49KuZFkHcJJ5r5aKzSlg7h2zNL9RB2+ViMn8eE1RCuAcTZm657bRier6apcH7SilM6RIFt4D8WVaHIhVG32oKKA0jxsUnZjtQYld5j3yHMu0kdVpJmCcvdBqpGYUeps80EvnONaeM5lOqXUuiTZVFArXbko3SaFG6hRrczofnm6knG6kMOWNN2EV51wTZJOfN7Ln+iZTzs8EwPWNNOvrhZfSYKcodpZvQlqEIIVxbMPlOa7Zi/D5+wu4pRWcNExejuyTNIGj3FOAkxqZF87rJ5E6LYxtr16bnykmBhFVEOrIoXYisuw5P+vFXLBT8nZngdt+PAXN2KmLKkwoqZ2Y/GpoAeea4fz9hdSp6xJUzYfxHDoOFcZ00Kr+kQIc8vFOG76ZYPzfxpeto6S5P61LNFbwNr5MySmGV7woRg1l+YZBmWpB32SqcBxk4efPE2T6xZd3d/I6DaCELdqwHMcHhk5dOx8ztnwA/S2ttlPSePGrkYoTs6+H8Y3DyKOI2izzjaj+xAPJL1q+Gbj+r3b/eYaSX7S3HbVurb2RB2/E3Jgks3UuksOR9pznOdXdXXsjy7tu0v7xzZW6u/sDIZ+tRw==
+sidebar_class_name: 'get api-method'
+info_path: ads/api/reference/optiview-ads-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from '@theme/ApiExplorer/MethodEndpoint';
+import ParamsDetails from '@theme/ParamsDetails';
+import RequestSchema from '@theme/RequestSchema';
+import StatusCodes from '@theme/StatusCodes';
+import OperationTabs from '@theme/OperationTabs';
+import TabItem from '@theme/TabItem';
+import Heading from '@theme/Heading';
+import Translate from '@docusaurus/Translate';
+
+<Heading as={'h1'} className={'openapi__heading'} children={'Get /templates/events'}></Heading>
+
+<MethodEndpoint method={'get'} path={'/api/v1/templates/events'} context={'endpoint'}></MethodEndpoint>
+
+List the event templates of the organization with pagination, filtering, and sorting.
+
+<Heading id={'request'} as={'h2'} className={'openapi-tabs__heading'}>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[
+    {
+      schema: { default: 1, type: 'integer', minimum: 1, maximum: 9007199254740991 },
+      in: 'query',
+      name: 'page',
+      required: false,
+      description: 'Page number to return. The first page is 1.',
+    },
+    {
+      schema: { default: 20, type: 'integer', minimum: 1, maximum: 100 },
+      in: 'query',
+      name: 'pageSize',
+      required: false,
+      description: 'Number of items to return per page, between 1 and 100.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'filter',
+      required: false,
+      description:
+        'Optional RSQL filter expression (for example `status==READY;duration=gt=30`). Each resource exposes its own allow-list of filterable fields and operators.',
+    },
+    {
+      schema: { type: 'string' },
+      in: 'query',
+      name: 'sort',
+      required: false,
+      description:
+        'Optional comma-separated list of fields to sort by; prefix a field with `-` for descending order. Defaults to newest first (createdAt descending).',
+    },
+  ]}
+></ParamsDetails>
+
+<RequestSchema title={'Body'}></RequestSchema>
+
+<StatusCodes
+  responses={{
+    '200': {
+      description: 'Default Response',
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            properties: {
+              data: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    id: { type: 'string', description: 'Unique event identifier within the channel.' },
+                    name: { type: 'string', description: 'Human-readable display name for the event.' },
+                    description: { description: 'Free-text description of the event.', type: 'string' },
+                    delivery: {
+                      description:
+                        'Delivery steering rules during the event, replacing the channel rules as a whole. The channel rules apply when omitted.',
+                      minItems: 1,
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          mode: {
+                            type: 'string',
+                            enum: ['sgai', 'ssai'],
+                            description: 'Ad insertion architecture the player should use: `sgai` or `ssai`.',
+                          },
+                          targeting: {
+                            description:
+                              'Player-side match criteria for this rule. The player uses the mode of the first rule whose targeting matches the current device; a rule without targeting acts as the default.',
+                            type: 'object',
+                            properties: {
+                              deviceType: {
+                                description:
+                                  'Device type this entry targets. When a break provides several variants, the player selects the one matching the viewer device.',
+                                type: 'string',
+                                enum: ['console', 'desktop', 'tablet', 'mobile', 'tv'],
+                              },
+                              platform: {
+                                description: 'Runtime platform this entry targets.',
+                                type: 'string',
+                                enum: ['web', 'android', 'ios', 'tvos', 'roku', 'chromecast'],
+                              },
+                              os: {
+                                description: 'Operating system this entry targets.',
+                                type: 'string',
+                                enum: [
+                                  'android',
+                                  'chromeos',
+                                  'ios',
+                                  'ipados',
+                                  'linux',
+                                  'macos',
+                                  'rokuos',
+                                  'tizen',
+                                  'tvos',
+                                  'vizio',
+                                  'webos',
+                                  'windows',
+                                  'xbox',
+                                ],
+                              },
+                              osVersion: {
+                                description:
+                                  'Inclusive range of OS versions this entry targets; requires `os` other than `vizio` or `xbox`. The player compares the device OS version to each bound part by part as integers, over the parts the bound specifies: extra device parts are ignored and a part the device version lacks counts as `0` (a `max` of `3` matches `3.2.1`, a `min` of `6.5` does not match `6.4.9`). A device whose OS version is unknown does not match.',
+                                type: 'object',
+                                properties: {
+                                  min: {
+                                    description: 'Lowest OS version this entry targets, inclusive.',
+                                    type: 'string',
+                                    pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                  },
+                                  max: {
+                                    description:
+                                      'Highest OS version this entry targets, inclusive. Compared over the parts it specifies: `3` matches `3.2.1`.',
+                                    type: 'string',
+                                    pattern: '^[0-9]+(\\.[0-9]+)*$',
+                                  },
+                                },
+                                additionalProperties: false,
+                              },
+                            },
+                            additionalProperties: false,
+                          },
+                        },
+                        required: ['mode'],
+                        additionalProperties: false,
+                      },
+                    },
+                    adStartDelay: {
+                      description:
+                        'Delay in seconds of played media time before any break may start, for sessions starting during the event. The channel value applies when omitted.',
+                      type: 'number',
+                      minimum: 0,
+                    },
+                    createdAt: { type: 'string', description: 'Timestamp when the event was created, as an ISO 8601 datetime string.' },
+                    integrationTemplateIds: {
+                      description:
+                        'Integration templates copied onto every event created from this template. Absent when events inherit the channel integrations.',
+                      type: 'array',
+                      items: { type: 'string' },
+                    },
+                    channelIds: { description: 'Identifiers of the channels this template is linked to.', type: 'array', items: { type: 'string' } },
+                  },
+                  required: ['id', 'name', 'createdAt'],
+                  additionalProperties: false,
+                },
+                description: 'The page of results.',
+              },
+              pagination: {
+                type: 'object',
+                properties: {
+                  page: { type: 'number', description: 'Page number of this result set. The first page is 1.' },
+                  pageSize: { type: 'number', description: 'Number of items requested per page.' },
+                  total: { type: 'number', description: 'Total number of items matching the query across all pages.' },
+                  totalPages: { type: 'number', description: 'Total number of pages available for the query.' },
+                },
+                required: ['page', 'pageSize', 'total', 'totalPages'],
+                additionalProperties: false,
+                description: 'Pagination metadata for the result set.',
+              },
+            },
+            required: ['data', 'pagination'],
+            additionalProperties: false,
+          },
+        },
+      },
+    },
+  }}
+></StatusCodes>
