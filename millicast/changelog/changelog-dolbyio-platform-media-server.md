@@ -8,9 +8,9 @@ Updates to Dolby OptiView's Real-time Streaming Platform and Media Server.
 
 {/* 3.11.3 */}
 
-#### Fixes
+#### Features
 
-- General scalability, stability and reliability improvements.
+- Stream statistics for RTMP and SRT ingest feeds now include the number of I-frames, P-frames and B-frames received on each video layer, to support frame-type monitoring of contribution encoders. WebRTC feeds and audio tracks report no value for these counts.
 
 ## 2026-12-02
 
