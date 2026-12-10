@@ -46,3 +46,7 @@ A channel can have **multiple distributions**, each connecting to one or more en
 - **Regional reselling** — create separate distributions with different geo-blocking rules, so each reseller or region only has access to the content they are licensed for.
 - **Testing and beta rollouts** — spin up a dedicated distribution for beta testers to try out new settings or features without affecting your production audience.
 - **Live engine management** — if a certain ingest or engine path is misbehaving, you can remove that engine from the distribution live in production. New viewers will no longer be routed to the problematic flow, while existing viewers on that engine will remain on it until they encounter issues themselves.
+
+## Restream
+
+Alongside CDN distributions for viewers, a channel can have **restreams** that deliver the stream of an ingest or an engine to external systems over RTMP, RTMPS, or SRT — either pushed to a target URL or exposed as a private pull URL. See [Restream](./distribution/restream.mdx) for details.

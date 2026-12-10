@@ -32,7 +32,7 @@ The status of a channel is derived from its engines, and the most active engine 
 
 ## Starting
 
-Starting an engine deploys it in its region and begins its transcoding time, even before a contribution is connected. Starting a channel starts all its engines that are `stopped`, as well as its RTSP pull ingests; engines in any other state are left as they are.
+Starting an engine deploys it in its region and begins its transcoding time, even before a contribution is connected. Starting a channel starts all its engines that are `stopped`, its RTSP pull ingests, and its `stopped` [restreams](../distribution/restream.mdx#channel-and-engine-lifecycle); engines in any other state are left as they are.
 
 ### Auto-stop timeout
 
@@ -74,7 +74,7 @@ A force stop works from any state except `stopped`, including while the engine i
 - **Stopping an engine that is already `stopping` force stops it.** Calling stop a second time on an engine or a channel therefore has the same effect as a force stop.
 - **An engine in `error` is always force stopped.** It has no stream left to end, so a stop tears it down right away.
 - **Stopping or force stopping a `stopped` engine fails** with `409 already_stopped`.
-- **Starting or stopping a channel covers the whole channel.** It does the same to all its engines and to its RTSP pull ingests.
+- **Starting or stopping a channel covers the whole channel.** Starting a channel starts all its engines, RTSP pull ingests, and stopped [restreams](../distribution/restream.mdx#channel-and-engine-lifecycle). Stopping a channel stops its engines (and their engine restreams) and its RTSP pull ingests; ingest restreams stay active until stopped explicitly.
 
 ## API
 
