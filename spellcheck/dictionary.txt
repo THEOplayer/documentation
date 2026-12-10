@@ -37,7 +37,9 @@ AGP
 AGWG
 AirPlay
 AJA
+allowlist
 allowlisted
+allowlisting
 ALSA
 ALU
 Ambisonic
@@ -496,6 +498,7 @@ LNA
 loadeddata
 localhost
 logcat
+loopback
 Lossy
 LUFS
 m3u8
@@ -701,6 +704,10 @@ reconnections
 reflog
 reframes
 regionalization
+remux
+remuxed
+remuxing
+Remuxing
 removead
 removeadbreak
 renderer
@@ -712,7 +719,12 @@ reprioritize
 Rescale
 Rescaling
 restream
+Restream
+restreamed
+restreaming
+Restreaming
 restreams
+Restreams
 resync
 Resync
 retargeted

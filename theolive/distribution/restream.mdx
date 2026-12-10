@@ -1,0 +1,157 @@
+---
+sidebar_position: 7
+sidebar_label: Restream
+sidebar_custom_props:
+  icon: 📡
+description: Push or expose an ingest or engine stream to external RTMP(S) or SRT destinations.
+---
+
+# Restream
+
+A restream delivers the stream of a channel's ingest or engine to external systems over **RTMP**, **RTMPS**, or **SRT**, alongside regular HESP and HLS delivery to your viewers. Use it to syndicate a live channel to a partner or social platform, feed a captioning or monitoring service, or hand the stream to a secondary CDN.
+
+A restream runs in one of two modes:
+
+- **Push (`push`, default)** — OptiView Live connects out to an external RTMP, RTMPS, or SRT `target` URL.
+- **Pull (`pull`)** — OptiView Live generates a private, credential-bearing RTMP or SRT `url` that external readers connect to. Multiple readers can pull concurrently while the restream is `active`.
+
+import CalloutPremiumFeature from '../callouts/_premium_feature.md';
+
+<CalloutPremiumFeature />
+
+While restreaming is not enabled on your account, every restream request fails with `403 feature_not_enabled`. Restreaming also requires a region that advertises support in [`GET /v2/regions`](../api/get-regions.api.mdx) (`restream: { ingest, engine, push, pull }`). Manage restreams from the **Restreams** card on a channel's details page in the [dashboard](https://dashboard.optiview.dolby.com/) or through the [API](#api).
+
+## How it works
+
+A restream belongs to a channel and targets an ingest or engine on that same channel. Both sources support **RTMP(S)** and **SRT** in **push** and **pull** modes, independently of the source's own protocol.
+
+| Field      | Type                 | Required    | Description                                                                                  |
+| ---------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `type`     | `ingest` \| `engine` | Yes         | What is delivered: the **incoming** stream of an ingest or the **transcoded** engine output. |
+| `src`      | `string`             | Yes         | ID of the ingest or engine to restream (must belong to the same channel).                    |
+| `mode`     | `push` \| `pull`     | No (`push`) | Delivery direction. Defaults to `push`.                                                      |
+| `target`   | `string`             | For `push`  | External `rtmp://`, `rtmps://`, or `srt://` push URL. Omit for `pull`.                       |
+| `protocol` | `rtmp` \| `srt`      | For `pull`  | Reader protocol for `pull` mode. Omit for `push`.                                            |
+
+New restreams start as `stopped`. Start them explicitly — or start the channel — to enable delivery.
+
+### Ingest restreams
+
+Forwards a channel ingest's contribution stream without transcoding:
+
+- **Supported ingests:** `rtmp-push`, `srt-push`, `rtmp-pull`, and `srt-pull`. Other ingest types (`rtsp-pull`, `sdi-pull`, `ndi-pull`) cannot be restreamed.
+- **Pass-through and remuxing:** same-protocol outputs forward the stream unchanged. Cross-protocol outputs (RTMP ↔ SRT) remux between FLV and MPEG-TS without re-encoding, supporting **H.264/H.265** video, **AAC/MP3** audio, and SEI closed captions; other tracks and container metadata (such as AC-3/E-AC-3, SCTE-35, subtitles on SRT → RTMP, or FLV data messages on RTMP → SRT) are dropped.
+- **Independent of engines:** runs even while the channel's engines are stopped. For a pull ingest, an active push restream or connected pull reader triggers the ingest to pull on demand.
+
+### Engine restreams
+
+Forwards the transcoded output of an engine:
+
+- **Requires a running engine:** starting while the engine is `stopped` fails with `409 engine_not_running`, and active engine restreams stop automatically when the engine stops.
+- **First restream on a running engine:** restreaming support is attached at engine start whenever the engine has at least one configured restream. If you add the first restream to an already-running engine, stop and start the engine before starting the restream (`409 engine_relay_not_enabled` otherwise; `409 restream_relay_not_ready` while still initializing — retry shortly).
+- **Output renditions:** carries the engine's encoded video and audio renditions (including vertical renditions when [Smart crop](../media-engine/smart-crop.mdx) is enabled). On RTMP, the highest-bitrate H.264 rendition and a single AAC track use the default FLV tracks, with additional tracks carried via Enhanced RTMP.
+
+## Status and relay state
+
+Each restream exposes a lifecycle `status` (`stopped` or `active`) and, while `active`, an optional live `relay` observation (`{ state, reason? }`) that never changes `status`:
+
+| `relay.state` | Meaning                                                                                                                |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `pending`     | Waiting for activation or capacity. If `reason` is `"Ingest restart required"`, restart the source ingest (see below). |
+| `waiting`     | Waiting for the source stream to deliver media.                                                                        |
+| `connecting`  | Connecting to the push destination (or waiting for the first keyframe on RTMP).                                        |
+| `live`        | Media is flowing to the push destination or to at least one connected pull reader.                                     |
+| `retrying`    | Push failed or dropped and is retrying with backoff (1 s–30 s), or cross-protocol remuxing is recovering.              |
+| `failed`      | Cross-protocol remuxing could not carry the source codecs for the current session; retried on the next source session. |
+| `invalid`     | The restream configuration or credential could not be applied.                                                         |
+
+If adding restreams to a running ingest requires more capacity, the restream stays `active` with `relay.state: "pending"` and `relay.reason: "Ingest restart required"`. Click **Restart ingest** in the dashboard or call [`POST /v2/ingests/{ingestId}/restart`](../api/restart-ingest.api.mdx) (`202 Accepted`) to apply the capacity. Restarting briefly interrupts the stream while encoders and engines reconnect; if no stream is arriving, the new capacity applies automatically on the next stream start.
+
+## API
+
+Sources and targets are validated on create, update, and every start.
+
+### Create a restream
+
+[`POST https://api.theo.live/v2/channels/{channelId}/restreams`](../api/create-channel-restream.api.mdx)
+
+```json title="Push restream (ingest → SRT)"
+{
+  "type": "ingest",
+  "src": "ing_abc123",
+  "target": "srt://partner.example.com:9000?streamid=my-stream&passphrase=my-secret-passphrase"
+}
+```
+
+```json title="Push restream (engine → RTMPS)"
+{
+  "type": "engine",
+  "src": "eng_def456",
+  "target": "rtmps://live.example.com/app/my-stream-key"
+}
+```
+
+```json title="Pull restream (ingest → SRT)"
+{
+  "type": "ingest",
+  "src": "ing_abc123",
+  "mode": "pull",
+  "protocol": "srt"
+}
+```
+
+Creating a pull restream returns its generated private `url` alongside `status: "stopped"` (for example, `srt://ingest.example.com:9000?streamid=#!::r=ing_abc123,m=request,u=rst_xyz789&passphrase=...`).
+
+### Endpoints
+
+| Action         | Endpoint                                                                            | Notes                                                                   |
+| -------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| List           | [`GET /v2/channels/{channelId}/restreams`](../api/get-channel-restreams.api.mdx)    | Ordered by creation date; supports [pagination](../api/pagination.mdx). |
+| Create         | [`POST /v2/channels/{channelId}/restreams`](../api/create-channel-restream.api.mdx) | Created in `stopped` state.                                             |
+| Get            | [`GET /v2/restreams/{restreamId}`](../api/get-restream.api.mdx)                     | Includes pull `url` and live `relay` observation when available.        |
+| Update         | [`PATCH /v2/restreams/{restreamId}`](../api/update-restream.api.mdx)                | Requires `stopped` (`409 not_stopped`).                                 |
+| Delete         | [`DELETE /v2/restreams/{restreamId}`](../api/delete-restream.api.mdx)               | Requires `stopped` (`409 not_stopped`).                                 |
+| Start          | [`POST /v2/restreams/{restreamId}/start`](../api/start-restream.api.mdx)            | Returns `204`; sets status to `active`.                                 |
+| Stop           | [`POST /v2/restreams/{restreamId}/stop`](../api/stop-restream.api.mdx)              | Returns `204`; sets status to `stopped` and disconnects pull readers.   |
+| Restart ingest | [`POST /v2/ingests/{ingestId}/restart`](../api/restart-ingest.api.mdx)              | Returns `202`; applies capacity needed by pending ingest restreams.     |
+
+## Channel and engine lifecycle
+
+- **Channel start (`POST /v2/channels/{channelId}/start`):** starts all `stopped` restreams in the background (or only the selected engines' restreams when `engineIds` is passed). A restream that cannot start is skipped without failing the channel start; check its status and start it manually if needed.
+- **Engine start (`POST /v2/engines/{engineId}/start`):** does **not** start restreams automatically.
+- **Engine stop:** stops all active restreams of that engine (graceful stop, force stop, auto-stop timeout, or error).
+- **Channel stop:** stops engine restreams, but leaves **ingest** restreams active — stop them explicitly when done.
+- **Deleting a source:** deleting an ingest stops its active restreams. Restreams are not deleted with their ingest or engine; update them to a new source or delete them.
+- **Deleting a channel:** stops and deletes all of its restreams.
+
+See [Starting and stopping](../platform/starting-and-stopping.mdx) for details on channel and engine states.
+
+## Constraints and security
+
+:::caution[Protect restream credentials]
+Push `target` URLs and generated pull `url` values contain stream keys or SRT passphrases. Treat both as secrets: do not log them, prefer `rtmps://` or SRT with a passphrase, and share pull URLs only with trusted readers.
+:::
+
+- **Target URL rules (push):** `rtmp://` and `rtmps://` URLs need an application path and stream key. `srt://` URLs need a port, `mode` omitted or `caller`, and at most one `passphrase` (10–79 bytes); embedded URL credentials (`user:pass@host`) and other credential query parameters (`password`, `token`, `streamkey`, `secret`, `key`) are rejected.
+- **Public destinations only:** loopback, private, link-local, multicast, and reserved IPs, single-label hostnames, and internal DNS suffixes (`.localhost`, `.local`, `.internal`, `.svc`, `.cluster.local`) are rejected with `400 restream_target_not_supported`.
+- **Firewall allowlisting:** if your destination or reader sits behind a firewall, allowlist the published [IP addresses](../contribution/ip-addresses.mdx) — inbound from `OPTIVIEW_LIVE_EGRESS` for push restreams, and outbound to `OPTIVIEW_LIVE_INGRESS` for pull restreams.
+- **One destination per push restream:** create multiple restreams to push to multiple targets.
+- **No edits or deletes while active:** stop a restream before updating or deleting it.
+
+## Errors
+
+| Code                                 | Status | Meaning                                                                                                                     |
+| ------------------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `feature_not_enabled`                | 403    | Restreaming is not enabled on your account — contact your account manager.                                                  |
+| `restream_source_not_found`          | 400    | `src` is not an ingest or engine of this channel, or it has been deleted.                                                   |
+| `restream_source_not_supported`      | 400    | The ingest type cannot be restreamed, or the region does not support restreaming for this source type, mode, or protocol.   |
+| `restream_target_not_supported`      | 400    | `target` is invalid, uses a disallowed/private host, violates credential rules, or `mode`/`protocol`/`target` do not match. |
+| `engine_not_running`                 | 409    | The source engine of an engine restream is `stopped` — start it first.                                                      |
+| `engine_relay_not_enabled`           | 409    | The engine started before it had any restreams — stop and start the engine, then start the restream.                        |
+| `restream_relay_not_ready`           | 409    | Engine restreaming is still initializing — retry shortly.                                                                   |
+| `already_active` / `already_stopped` | 409    | The restream is already in the requested state.                                                                             |
+| `not_stopped`                        | 409    | The restream must be `stopped` before it can be updated or deleted.                                                         |
+| `insufficient_capacity`              | 409    | Ingest restart cannot run safely right now — retry later.                                                                   |
+| `not_supported`                      | 400    | The ingest type does not support restart.                                                                                   |
+| `service_unavailable`                | 503    | Region or backend information is temporarily unavailable — retry the request.                                               |
+| `unknown_error`                      | 400    | The restream could not be started or stopped; its status is unchanged — retry, or contact support if the problem persists.  |
