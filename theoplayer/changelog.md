@@ -9,6 +9,14 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
 - [Version 5.x and 6.x](https://optiview.dolby.com/docs/theoplayer/v6/changelog/)
 - [Version 2.x, 3.x and 4.x](https://optiview.dolby.com/docs/theoplayer/v4/changelog/)
 
+## 🚀 11.17.2 (2026/12/11)
+
+### Roku
+
+#### 🐛 Issues
+
+- Fixed an issue where ad events could be dispatched incorrectly.
+
 ## 🚀 11.17.1 (2026/12/07)
 
 ### Web
