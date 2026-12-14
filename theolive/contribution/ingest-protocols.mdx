@@ -28,10 +28,10 @@ RTMP is a widely adopted protocol originally developed by Adobe for transmitting
 
 ### Connecting an encoder in push mode {/* #connecting-an-encoder-in-rtmp-push-mode */}
 
-For an RTMP push ingest, the dashboard shows the full **URL** alongside its two parts, **Server** and **Stream Key**, each of which you can copy individually. Both forms are the same address: the **URL** is split at its last slash (`/`), with **Server** before it and **Stream Key** after it (`<server>/<stream-key>`). An RTMPS URL splits the same way.
+For an RTMP push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL**, **Server**, and **Stream Key**, each with its own copy button. Both forms are the same address: **Full URL** is split at its last slash (`/`), with **Server** before it and **Stream Key** after it (`<server>/<stream-key>`). An RTMPS URL splits the same way.
 
 - **Encoders with two fields** — Copy **Server** and **Stream Key** into the encoder's matching fields.
-- **Tools that take one URL** (such as FFmpeg) — Copy the full **URL**.
+- **Tools that take one URL** (such as FFmpeg) — Copy **Full URL**.
 
 ## SRT — Secure Reliable Transport
 
@@ -50,11 +50,11 @@ SRT is an open-source protocol designed for low latency, secure, and reliable vi
 
 In **pull mode**, you can secure the connection by including the passphrase directly in the SRT URL that you configure on your channel (e.g. `srt://encoder-host:port?passphrase=my-secret`).
 
-In **push mode**, the Dolby team configures the passphrase for you; the dashboard shows it in the **Passphrase** field as well as in the combined **URL** (see [Connecting an encoder in push mode](#connecting-an-encoder-in-push-mode)).
+In **push mode**, the Dolby team configures the passphrase for you; click **URL** on the ingest card in the dashboard to open **Connection details**, where it appears in **Passphrase** as well as in **Full URL** (see [Connecting an encoder in push mode](#connecting-an-encoder-in-push-mode)).
 
 ### Connecting an encoder in push mode
 
-For an SRT push ingest, the dashboard shows **Host**, **Port**, **Stream ID**, and **Passphrase** as separate fields that you can copy individually, alongside the combined **URL**. The dashboard shows each field only when the ingest's URL includes that part — for example, ingests with a speech enhancement use different [connection details](./enhancements/speech.mdx#connection-details).
+For an SRT push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL** alongside **Host**, **Port**, **Stream ID**, and **Passphrase**, each with its own copy button. Each field appears only when the ingest's URL includes that part — for example, ingests with a speech enhancement use different [connection details](./enhancements/speech.mdx#connection-details).
 
 For hardware encoders and other tools that ask for separate settings, configure the encoder in SRT caller mode and copy each value into its matching field:
 
@@ -65,13 +65,13 @@ For hardware encoders and other tools that ask for separate settings, configure 
   - Do not leave anything after `m=publish` (such as `&passphrase=...` or a trailing comma).
 - **Passphrase** — Enter this in the encoder's passphrase field only, not in the Stream ID.
 
-For tools that take a single SRT URL — such as FFmpeg and `srt-live-transmit` — use the combined **URL**:
+For tools that take a single SRT URL — such as FFmpeg and `srt-live-transmit` — copy **Full URL**:
 
 ```text
 srt://<host>:<port>?streamid=#!::r=<ingest-id>,m=publish&passphrase=<passphrase>
 ```
 
-When passing the combined URL in a POSIX shell, wrap it in single quotes so the shell does not interpret `!` or `&` (use double quotes in Windows Command Prompt).
+When passing the full URL in a POSIX shell, wrap it in single quotes so the shell does not interpret `!` or `&` (use double quotes in Windows Command Prompt).
 
 ### Rejected connections
 
