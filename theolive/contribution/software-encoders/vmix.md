@@ -30,7 +30,7 @@ If you want to burn in a clock you can follow the steps documented by vMix. You 
 
 **Note:** Make sure you set up your settings first before clicking the _Stream_ button.
 
-- In the _Streaming Settings_ select _Custom RTMP Server_ as your destination and enter **Server** and **Stream Key** as follows:
+- In the _Streaming Settings_ select _Custom RTMP Server_ as your destination and enter **Server** as _URL_ and **Stream Key** as _Stream Name or Key_, as follows:
 
 ![vMix streaming settings](../../assets/img/38e11d9-vmix-streaming-setting.PNG)
 

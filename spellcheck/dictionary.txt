@@ -632,6 +632,7 @@ podfile
 polyfill
 polyfills
 polymorphism
+POSIX
 postfix
 postprocessing
 Postprocessing

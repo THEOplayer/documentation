@@ -54,34 +54,35 @@ In **push mode**, the Dolby team configures the passphrase for you; the dashboar
 
 ### Connecting an encoder in push mode
 
-For an SRT push ingest, the dashboard shows **Host**, **Port**, **Stream ID**, and **Passphrase** as separate fields that you can copy individually, alongside the combined **URL**.
+For an SRT push ingest, the dashboard shows **Host**, **Port**, **Stream ID**, and **Passphrase** as separate fields that you can copy individually, alongside the combined **URL**. The dashboard shows each field only when the ingest's URL includes that part — for example, ingests with a speech enhancement use different [connection details](./enhancements/speech.mdx#connection-details).
 
 For hardware encoders and other tools that ask for separate settings, configure the encoder in SRT caller mode and copy each value into its matching field:
 
 - **Host** and **Port** — The ingest host and UDP port.
-- **Stream ID** — `#!::r=<ingest-id>,m=publish`. Enter it exactly as shown in the dashboard:
+- **Stream ID** — Enter it exactly as shown in the dashboard, normally `#!::r=<ingest-id>,m=publish`:
   - Do not type `streamid=` in front of it.
   - Do not percent-encode it (`%23!::...` is wrong).
   - Do not leave anything after `m=publish` (such as `&passphrase=...` or a trailing comma).
 - **Passphrase** — Enter this in the encoder's passphrase field only, not in the Stream ID.
 
-For tools that take a single SRT URL — such as OBS, FFmpeg, and `srt-live-transmit` — use the combined **URL**:
+For tools that take a single SRT URL — such as FFmpeg and `srt-live-transmit` — use the combined **URL**:
 
 ```text
 srt://<host>:<port>?streamid=#!::r=<ingest-id>,m=publish&passphrase=<passphrase>
 ```
 
-When passing the combined URL on a command line, wrap it in single quotes so the shell does not interpret `!` or `&`.
+When passing the combined URL in a POSIX shell, wrap it in single quotes so the shell does not interpret `!` or `&` (use double quotes in Windows Command Prompt).
 
 ### Rejected connections
 
-If an SRT push connection is rejected, check the encoder's connection log for a rejection code or reason. How an encoder words a rejection differs by vendor — do not expect exact message wording beyond the standard SRT rejection codes, which `libsrt`-based tools typically print as `PREDEFINED:<code - 1000>`.
+If an SRT push connection is rejected, check the encoder's connection log for a rejection code or reason. How an encoder words a rejection differs by vendor — do not expect exact message wording beyond the standard SRT rejection codes, which `libsrt`-based tools typically print as `PREDEFINED:` followed by the code minus 1000, for example `PREDEFINED:400` for `1400`.
 
-| What the encoder reports                                          | Cause                                                                                                                                                              | What to do                                            |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| `1400`, bad request (`libsrt`-based tools print `PREDEFINED:400`) | The Stream ID is not in the form `#!::r=<ingest-id>,m=publish`: `streamid=` typed in front of it, a percent-encoded value, only the ingest ID, or a trailing comma | Enter the Stream ID exactly as the dashboard shows it |
-| `1401`, unauthorized (`PREDEFINED:401`)                           | `,m=publish` is missing, misspelled (a space after the comma, `M=`, or `mode=`), or set to `m=request`, so the connection counts as a request to read the stream   | Add `,m=publish` exactly                              |
-| `1404`, not found (`PREDEFINED:404`)                              | The ingest ID after `r=` does not exist                                                                                                                            | Copy the Stream ID again from the right ingest        |
-| `1405`, bad mode (`PREDEFINED:405`)                               | `m` has an unsupported value (neither `publish` nor `request`), for example because `&passphrase=...` was left behind it                                           | Remove everything after `m=publish`                   |
-| Bad secret                                                        | The passphrase is wrong                                                                                                                                            | Copy the passphrase again into the passphrase field   |
-| Unsecure, or encryption mismatch                                  | Encryption is on at one side only — typically because the encoder sends no passphrase                                                                              | Set the passphrase on the encoder                     |
+| What the encoder reports                                          | Cause                                                                                                                                                              | What to do                                                                |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `1400`, bad request (`libsrt`-based tools print `PREDEFINED:400`) | The Stream ID is not in the form `#!::r=<ingest-id>,m=publish`: `streamid=` typed in front of it, a percent-encoded value, only the ingest ID, or a trailing comma | Enter the Stream ID exactly as the dashboard shows it                     |
+| `1401`, unauthorized (`PREDEFINED:401`)                           | `,m=publish` is missing, misspelled (a space after the comma, `M=`, or `mode=`), or set to `m=request`, so the connection counts as a request to read the stream   | End the Stream ID with `,m=publish`, written exactly so                   |
+| `1404`, not found (`PREDEFINED:404`)                              | The ingest ID after `r=` does not exist                                                                                                                            | Copy the Stream ID again from the right ingest                            |
+| `1405`, bad mode (`PREDEFINED:405`)                               | `m` has an unsupported value (neither `publish` nor `request`), for example because `&passphrase=...` was left behind it                                           | Remove everything after `m=publish`                                       |
+| `1503`, unavailable (`PREDEFINED:503`)                            | The ingest could not be reached in time; this can also happen when `,m=publish` is missing or misspelled and nothing is publishing to the ingest yet               | Check that the Stream ID ends in `,m=publish`, then try again             |
+| bad secret                                                        | The passphrase is wrong                                                                                                                                            | Copy the passphrase again into the passphrase field                       |
+| unsecure, or encryption mismatch                                  | Encryption is on at one side only — typically because the encoder sends no passphrase                                                                              | Enable encryption on the encoder and enter the dashboard's **Passphrase** |
