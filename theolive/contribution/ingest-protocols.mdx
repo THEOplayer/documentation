@@ -26,6 +26,13 @@ RTMP is a widely adopted protocol originally developed by Adobe for transmitting
   - **Container limitation** — RTMP uses the FLV container, which only supports H.264 video and AAC audio. Newer codecs such as H.265/HEVC are not supported.
   - **Single audio track** — RTMP is limited to a single audio track per stream, making it unsuitable for multi-audio use cases.
 
+### Connecting an encoder in push mode {/* #connecting-an-encoder-in-rtmp-push-mode */}
+
+For an RTMP push ingest, the dashboard shows the full **URL** alongside its two parts, **Server** and **Stream Key**, each of which you can copy individually. Both forms are the same address: the **URL** is split at its last slash (`/`), with **Server** before it and **Stream Key** after it (`<server>/<stream-key>`). An RTMPS URL splits the same way.
+
+- **Encoders with two fields** — Copy **Server** and **Stream Key** into the encoder's matching fields.
+- **Tools that take one URL** (such as FFmpeg) — Copy the full **URL**.
+
 ## SRT — Secure Reliable Transport
 
 SRT is an open-source protocol designed for low latency, secure, and reliable video transport across unpredictable networks. It is increasingly adopted as a modern alternative to RTMP.
