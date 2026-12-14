@@ -28,7 +28,7 @@ RTMP is a widely adopted protocol originally developed by Adobe for transmitting
 
 ### Connecting an encoder in push mode {/* #connecting-an-encoder-in-rtmp-push-mode */}
 
-For an RTMP push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL**, **Server**, and **Stream Key**, each with its own copy button. Both forms are the same address: **Full URL** is split at its last slash (`/`), with **Server** before it and **Stream Key** after it (`<server>/<stream-key>`). An RTMPS URL splits the same way.
+For an RTMP push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL**, **Server**, and **Stream Key**, each with its own copy button. **Full URL** and the pair **Server** and **Stream Key** are the same address: **Full URL** is split at its last slash (`/`), with **Server** before it and **Stream Key** after it (`<server>/<stream-key>`). An RTMPS URL splits the same way.
 
 - **Encoders with two fields** — Copy **Server** and **Stream Key** into the encoder's matching fields.
 - **Tools that take one URL** (such as FFmpeg) — Copy **Full URL**.
@@ -54,7 +54,7 @@ In **push mode**, the Dolby team configures the passphrase for you; click **URL*
 
 ### Connecting an encoder in push mode
 
-For an SRT push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL** alongside **Host**, **Port**, **Stream ID**, and **Passphrase**, each with its own copy button. Each field appears only when the ingest's URL includes that part — for example, ingests with a speech enhancement use different [connection details](./enhancements/speech.mdx#connection-details).
+For an SRT push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL** alongside **Host**, **Port**, **Stream ID**, and **Passphrase**, each with its own copy button. Each field appears only when the ingest's URL includes that part — for example, ingests with a speech enhancement connect differently (see [Connection details](./enhancements/speech.mdx#connection-details) on the speech page).
 
 For hardware encoders and other tools that ask for separate settings, configure the encoder in SRT caller mode and copy each value into its matching field:
 

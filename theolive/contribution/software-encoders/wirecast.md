@@ -19,7 +19,7 @@ This guide explains to you how to set up Wirecast correctly so it can be used to
 
 ![Selecting RTMP server as Destination](../../assets/img/94e8600-Wirecast_-_Output_Destination.JPG)
 
-- Go to the management dashboard, and copy **Server** and **Stream Key** for your channel.
+- Go to the management dashboard, click **URL** on your channel's ingest card to open **Connection details**, and copy **Server** and **Stream Key**.
 - Paste **Server** into "Address".
 
 :::warning[Not all versions/editions of Wirecast support RTMPS]

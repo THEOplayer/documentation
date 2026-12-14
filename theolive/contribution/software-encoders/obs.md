@@ -25,8 +25,8 @@ In the _Source_ section at the bottom of the OBS application, hit the + sign to 
 Select _Settings_ in the _Controls_ section at the bottom right of the OBS application. Click on the _Stream_ tab on the left menu bar and configure the following:
 
 - Select "Custom..." as the _Service_
-- Copy **Server** from the channel details page in the dashboard as _Server_
-- Copy **Stream Key** from the channel details page in the dashboard as _Stream Key_
+- On the channel details page in the dashboard, click **URL** on the ingest card to open **Connection details** and copy **Server** as _Server_
+- Copy **Stream Key** from **Connection details** as _Stream Key_
 
 ![Defining stream settings](../../assets/img/obsoutputsettings.png)
 

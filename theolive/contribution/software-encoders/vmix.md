@@ -34,7 +34,7 @@ If you want to burn in a clock you can follow the steps documented by vMix. You 
 
 ![vMix streaming settings](../../assets/img/38e11d9-vmix-streaming-setting.PNG)
 
-**Note:** You can find **Server** and **Stream Key** in the management dashboard.
+**Note:** You can find **Server** and **Stream Key** in the management dashboard: click **URL** on the ingest card to open **Connection details**.
 
 - Next, choose a set of stream values such as aspect ratio and bitrate from the _Quality_ list and click the cogwheel for advanced _Streaming Quality_ settings.
 
