@@ -50,7 +50,7 @@ with your license and library location respectively. [See below for more informa
 
 :::
 
-## Prerequisites
+## Setup
 
 Before we can start using THEOplayer, you'll need a few things:
 
@@ -128,7 +128,7 @@ After you complete the third step, "Review and Publish", you will get your uniqu
 :::info
 
 We recommend [downloading the THEOplayer SDK through npm](#installing-theoplayer-web-sdk) for most use cases.
-If you need an SDK with custom features, you can follow the next steps. Otherwise, skip to [Basic setup](#basic-setup).
+If you need an SDK with custom features, you can follow the next steps. Otherwise, skip to [Using a `<script>` tag](#using-a-script-tag).
 
 :::
 
@@ -173,17 +173,17 @@ Once you see the <span className={styles.borderRed}>Ready!</span> button, as the
 The following sections of this guide reference `SDK-LIBRARY-LOCATION` which should be replaced with the SDK <span className={styles.borderBlue}>library location URL</span>.
 Similarly, `YOUR-LICENSE-STRING` should be replaced with the <span className={styles.borderGreen}>LICENSE</span>
 
-## Basic setup
+## Using a `<script>` tag
 
 Now, we're ready to set up THEOplayer on your website. This guide explains how you implement THEOplayer in four steps:
 
-1. We'll [start from a basic HTML file](#step-1-set-up-an-html-file), with no mention of THEOplayer.
+1. We'll [start from a basic HTML file](#step-1-create-an-html-file), with no mention of THEOplayer.
 2. In the [second step](#step-2-including-the-theoplayer-library), we'll explain what the THEOplayer library is and how you can include it.
    We'll do the same for the default THEOplayer UI.
 3. In the [third step](#step-3-the-video), we'll describe how you play a video stream through THEOplayer.
 4. In the [fourth step](#step-4-the-result), we'll give a final overview.
 
-### Step 1: Set up an HTML file
+### Step 1: Create an HTML file
 
 When THEOplayer is used as a web video player, we will need a web page (i.e. HTML file) to embed THEOplayer and the code.
 
@@ -432,7 +432,7 @@ Use the snippet below on your web server.
 </html>
 ```
 
-## Bundler setup
+## Using a bundler
 
 When using a [bundler](https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Overview)
 such as [Webpack](https://webpack.js.org/), [Rollup](https://rollupjs.org/), [Vite](https://vitejs.dev/) or [Parcel](https://parceljs.org/)

@@ -59,7 +59,7 @@ The outcome of this article is the template below.
 
 ## Prerequisites
 
-See [the prerequisites in our getting started guide](./00-getting-started.mdx#prerequisites).
+See [the setup section in our getting started guide](./00-getting-started.mdx#setup).
 
 ## Basic setup
 
