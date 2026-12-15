@@ -10,7 +10,14 @@ import RebrandingNotice from '../../../callouts/_rebranding_notice.md';
 
 <RebrandingNotice />
 
-## Add THEOplayer and Kotlin libraries to your application
+## Setup
+
+### Requirements
+
+- Android 6.0 (API level 23) or later (`minSdk` 23).
+- Android SDK 36 or later (`compileSdk` 36).
+
+### Installation
 
 We have to modify the `build.gradle` files to be able to fetch the Android SDK and the Kotlin plugin.
 
@@ -68,7 +75,7 @@ We have to modify the `build.gradle` files to be able to fetch the Android SDK a
 
 `implementation 'com.theoplayer.theoplayer-sdk-android:core:8.0.0'`
 
-## Setting up the license
+### License {/* #setting-up-the-license */}
 
 You need to configure your THEOplayer license, if you don't enter this license string, you might encounter licensing issues (e.g.: when trying to play non-whitelisted video streams).
 
