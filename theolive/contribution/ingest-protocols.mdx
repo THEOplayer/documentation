@@ -26,6 +26,13 @@ RTMP is a widely adopted protocol originally developed by Adobe for transmitting
   - **Container limitation** — RTMP uses the FLV container, which only supports H.264 video and AAC audio. Newer codecs such as H.265/HEVC are not supported.
   - **Single audio track** — RTMP is limited to a single audio track per stream, making it unsuitable for multi-audio use cases.
 
+### Connecting an encoder in push mode {/* #connecting-an-encoder-in-rtmp-push-mode */}
+
+For an RTMP push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL**, **Server**, and **Stream Key**, each with its own copy button. **Full URL** and the pair **Server** and **Stream Key** are the same address: **Full URL** is split at its last slash (`/`), with **Server** before it and **Stream Key** after it (`<server>/<stream-key>`). An RTMPS URL splits the same way.
+
+- **Encoders with two fields** — Copy **Server** and **Stream Key** into the encoder's matching fields.
+- **Tools that take one URL** (such as FFmpeg) — Copy **Full URL**.
+
 ## SRT — Secure Reliable Transport
 
 SRT is an open-source protocol designed for low latency, secure, and reliable video transport across unpredictable networks. It is increasingly adopted as a modern alternative to RTMP.
@@ -43,4 +50,39 @@ SRT is an open-source protocol designed for low latency, secure, and reliable vi
 
 In **pull mode**, you can secure the connection by including the passphrase directly in the SRT URL that you configure on your channel (e.g. `srt://encoder-host:port?passphrase=my-secret`).
 
-In **push mode**, the Dolby team configures the passphrase for you and provides an SRT URL with the passphrase included.
+In **push mode**, the Dolby team configures the passphrase for you; click **URL** on the ingest card in the dashboard to open **Connection details**, where it appears in **Passphrase** as well as in **Full URL** (see [Connecting an encoder in push mode](#connecting-an-encoder-in-push-mode)).
+
+### Connecting an encoder in push mode
+
+For an SRT push ingest, click **URL** on the ingest card in the dashboard to open **Connection details**, which lists **Full URL** alongside **Host**, **Port**, **Stream ID**, and **Passphrase**, each with its own copy button. Each field appears only when the ingest's URL includes that part — for example, ingests with a speech enhancement connect differently (see [Connection details](./enhancements/speech.mdx#connection-details) on the speech page).
+
+For hardware encoders and other tools that ask for separate settings, configure the encoder in SRT caller mode and copy each value into its matching field:
+
+- **Host** and **Port** — The ingest host and UDP port.
+- **Stream ID** — Enter it exactly as shown in the dashboard, normally `#!::r=<ingest-id>,m=publish`:
+  - Do not type `streamid=` in front of it.
+  - Do not percent-encode it (`%23!::...` is wrong).
+  - Do not leave anything after `m=publish` (such as `&passphrase=...` or a trailing comma).
+- **Passphrase** — Enter this in the encoder's passphrase field only, not in the Stream ID.
+
+For tools that take a single SRT URL — such as FFmpeg and `srt-live-transmit` — copy **Full URL**:
+
+```text
+srt://<host>:<port>?streamid=#!::r=<ingest-id>,m=publish&passphrase=<passphrase>
+```
+
+When passing the full URL in a POSIX shell, wrap it in single quotes so the shell does not interpret `!` or `&` (use double quotes in Windows Command Prompt).
+
+### Rejected connections
+
+If an SRT push connection is rejected, check the encoder's connection log for a rejection code or reason. How an encoder words a rejection differs by vendor — do not expect exact message wording beyond the standard SRT rejection codes, which `libsrt`-based tools typically print as `PREDEFINED:` followed by the code minus 1000, for example `PREDEFINED:400` for `1400`.
+
+| What the encoder reports                                          | Cause                                                                                                                                                              | What to do                                                                |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `1400`, bad request (`libsrt`-based tools print `PREDEFINED:400`) | The Stream ID is not in the form `#!::r=<ingest-id>,m=publish`: `streamid=` typed in front of it, a percent-encoded value, only the ingest ID, or a trailing comma | Enter the Stream ID exactly as the dashboard shows it                     |
+| `1401`, unauthorized (`PREDEFINED:401`)                           | `,m=publish` is missing, misspelled (a space after the comma, `M=`, or `mode=`), or set to `m=request`, so the connection counts as a request to read the stream   | End the Stream ID with `,m=publish`, written exactly so                   |
+| `1404`, not found (`PREDEFINED:404`)                              | The ingest ID after `r=` does not exist                                                                                                                            | Copy the Stream ID again from the right ingest                            |
+| `1405`, bad mode (`PREDEFINED:405`)                               | `m` has an unsupported value (neither `publish` nor `request`), for example because `&passphrase=...` was left behind it                                           | Remove everything after `m=publish`                                       |
+| `1503`, unavailable (`PREDEFINED:503`)                            | The ingest could not be reached in time; this can also happen when `,m=publish` is missing or misspelled and nothing is publishing to the ingest yet               | Check that the Stream ID ends in `,m=publish`, then try again             |
+| bad secret                                                        | The passphrase is wrong                                                                                                                                            | Copy the passphrase again into the passphrase field                       |
+| unsecure, or encryption mismatch                                  | Encryption is on at one side only — typically because the encoder sends no passphrase                                                                              | Enable encryption on the encoder and enter the dashboard's **Passphrase** |

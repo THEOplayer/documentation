@@ -19,14 +19,14 @@ This guide explains to you how to set up Wirecast correctly so it can be used to
 
 ![Selecting RTMP server as Destination](../../assets/img/94e8600-Wirecast_-_Output_Destination.JPG)
 
-- Go to the management dashboard, and copy the RTMP Push URL and Stream key of your channel.
-- Paste the RTMP Push URL into "Address".
+- Go to the management dashboard, click **URL** on your channel's ingest card to open **Connection details**, and copy **Server** and **Stream Key**.
+- Paste **Server** into "Address".
 
 :::warning[Not all versions/editions of Wirecast support RTMPS]
-Definitely check whether your Wirecast version/edition supports RTMPS. Older versions typically do not support RTMPS, whereas for example the most recent version Professional version does support RTMPS. In case your version/edition does not accept RTMPS, then definitely change "RTMPS" to "RTMP" in your RTMP push URL. As an example rtmps://rtmp.europe-west.hesp.live/live will have to be changed to rtmp://rtmp.europe-west.hesp.live/live for RTMP-based streaming.
+Definitely check whether your Wirecast version/edition supports RTMPS. Older versions typically do not support RTMPS, whereas for example the most recent version Professional version does support RTMPS. In case your version/edition does not accept RTMPS, then definitely change "RTMPS" to "RTMP" in **Server**. As an example rtmps://rtmp.europe-west.hesp.live/live will have to be changed to rtmp://rtmp.europe-west.hesp.live/live for RTMP-based streaming.
 :::
 
-- Paste the Streamkey into "Stream:"
+- Paste **Stream Key** into "Stream:"
 
 ![Setting the Address and Stream](../../assets/img/b212f75-Wirecast_-_RTMPurl__Streamkey.jpg)
 
