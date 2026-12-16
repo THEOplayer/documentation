@@ -9,6 +9,89 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
 - [Version 5.x and 6.x](https://optiview.dolby.com/docs/theoplayer/v6/changelog/)
 - [Version 2.x, 3.x and 4.x](https://optiview.dolby.com/docs/theoplayer/v4/changelog/)
 
+## 🚀 11.18.0 (2026/12/15)
+
+### Web
+
+#### ✨ Features
+
+- Added experimental `PlayerConfiguration.retainKeySystemOnSourceChange`. When enabled, DRM key sessions are kept for a short time after a source change, so a next source with a compatible DRM configuration and the same DRM initialization data can play without a new license request. For each key session that is used again, the player fires the new `contentprotectionreuse` event instead of `contentprotectionsuccess`.
+- Added per-source HbbTV playback options via `TypedSource.hbbtv`.
+
+#### ⚡ Improvements
+
+- Improved the handling of OptiView Real-time Streaming (Millicast) streams whose source stops broadcasting: the player now dispatches a `waiting` event and lowers its `readyState`, and resumes playback by itself when the source starts broadcasting again.
+
+#### 🐛 Issues
+
+- Fixed an issue where changing the source during an AirPlay session ended the session and left the player black instead of loading the new source. The new source now plays on the AirPlay receiver, or locally when it cannot be played over AirPlay.
+- Fixed an issue where DASH playback could fail on HbbTV 1.0 and 1.5 devices because the player used a video element instead of the A/V Control object. DASH playback through the HbbTV player is now also supported on YouView devices.
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where the `playing` event was dispatched twice when playing an OptiView Real-time Streaming (Millicast) stream.
+- Fixed an issue where playback could stall on DASH streams with adaptation-set switching when the DRM key of a quality became output-restricted, for example after HDCP was lost. Such qualities are now skipped until the key is usable again.
+- Fixed an issue where FairPlay-protected HLS videos played locally in Safari but stalled when streamed to a TV using AirPlay.
+- Fixed an issue where the player stayed on its initial quality on DRM-protected HLS streams whose HE-AAC audio is declared as `mp4a.40.5` in the multivariant playlist.
+- Fixed an issue where a KeyOS DRM configuration would ignore its `integrationParameters`, `queryParameters` and `clearkey` properties.
+- Fixed an issue where some CMCD reports were not sent on smart TVs running Chromium 80 or older, such as Samsung Tizen 5.5 and 6.0 and LG webOS 5 and 6.
+- Fixed an issue where PlayReady playback failed on Edge on Windows with "Error while applying license response" when the license server issued persistent licenses, for example with EZDRM. This also affected OptiView Live Streaming channels with PlayReady as the preferred key system.
+- Fixed an issue where some Chromium-specific playback workarounds were not applied on Samsung Tizen 3.0 and higher.
+- Fixed an issue where the player stored a user identifier in the browser's local storage even when neither OptiView Live Streaming nor CMCD reporting was used.
+
+### Android
+
+#### ✨ Features
+
+- Added experimental `THEOplayerConfig.Builder.retainKeySystemOnSourceChange`. When enabled, DRM key sessions are kept for a short time after a source change, so a next source with a compatible DRM configuration and the same DRM initialization data can play without a new license request. For each key session that is used again, the player fires the new `contentprotectionreuse` event instead of `contentprotectionsuccess`.
+
+#### ⚡ Improvements
+
+- Replacing or clearing a callback with `player.cast.chromecast.setConnectionCallback()` now cancels any in-flight Chromecast connection callback and treats its result as `null`.
+
+#### 🐛 Issues
+
+- Fixed an issue where offline OptiView Live Streaming channels could trigger repeated discovery requests in quick succession. The player now spaces out retries and keeps checking for the channel to come back online.
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where all network requests could stall for up to 30 seconds after the player cancelled many requests in a short time, which could freeze playback of low-latency HLS streams.
+- Fixed an issue where canceled HTTP requests could continue running after they were no longer needed.
+- Fixed an issue where the player could incorrectly report that it was playing while paused on content without Google Dynamic Ad Insertion (DAI).
+
+### iOS
+
+#### ✨ Features
+
+- Added experimental `THEOplayerConfigurationBuilder.retainKeySystemOnSourceChange`. When enabled, the same player can reuse a FairPlay key across online source changes without requesting another license.
+
+#### 🐛 Issues
+
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where OptiView Ads resumed content too early after a break containing multiple ads.
+- Fixed an issue where the player dispatched a `waiting` event but no `playing` event when a Google IMA ad continued playing after buffering.
+- Fixed an issue where renewing the license of a cached stream with `CachingTaskLicense.renew` left the `CachingTask` in the `.loading` status (and `.idle` after an app restart) instead of `.done`, and did not report a failed renewal.
+
+### tvOS
+
+#### 🐛 Issues
+
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where the player dispatched a `waiting` event but no `playing` event when a Google IMA ad continued playing after buffering.
+- Fixed an issue where a Google IMA ad would stay paused after the viewer closed the dialog opened from an ad icon.
+
+### Roku
+
+#### ✨ Features
+
+- Added support for MediaKind VOD assets to the MediaKind connector. For a session with `live` set to `false`, the connector adds the MediaKind DRM configuration to MediaKind sources, merged with the source's `contentProtection`, and starts the MediaKind SSAI integration for sources with a `mediakind` ad description or SSAI configuration.
+- Added `addInterceptor` and `removeInterceptor` to the OptiView Live Streaming API (`player.theolive`), so that several interceptors can rewrite the discovery response one after another, in the order they were added.
+
+#### 🐛 Issues
+
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where MediaKind session beacons did not identify live playback. Beacons now send `type` (`live` or `vod`) and `live` instead of `isLive`.
+
+#### 👎 Deprecations
+
+- Deprecated `discoveryResponseInterceptor` on the OptiView Live Streaming API. Use `addInterceptor` instead. Setting `discoveryResponseInterceptor` replaces all interceptors, including the ones added with `addInterceptor`.
+
 ## 🚀 11.17.2 (2026/12/11)
 
 ### Roku
@@ -128,7 +211,7 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
     `theoplayer/ads`).
   - Importing `theoplayer` still enables all features of the package
     variant; `theoplayer/chromeless` enables all non-UI features.
-  - See [our guide on feature modules](/theoplayer/getting-started/sdks/web/how-to-use-feature-modules/) for more information.
+  - See [our guide on feature modules](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/web/how-to-use-feature-modules/) for more information.
 
 - Added `reportAdImpression()` and `reportAdClick()` to the controller of custom server-side and client-side ad integrations, to fire `adimpression` and `adclicked` events for their ads.
 - Added `VendorCastErrorEvent` and an `error` event on `VendorCast`. `ChromecastErrorEvent` now extends `VendorCastErrorEvent`, and `ChromecastError` now extends `Error`.
@@ -294,7 +377,7 @@ custom client-side ad integration.
 #### 💥 Breaking Changes
 
 - 11.15.0 is the last version of the OptiView Player iOS SDK and its integrations that is published to the CocoaPods public spec repo (trunk). Newer versions will only be published to our self-hosted spec repo at https://github.com/THEOplayer/cocoapods-specs.
-    - If you install the SDK with CocoaPods, add `source 'https://github.com/THEOplayer/cocoapods-specs'` to your `Podfile` to keep receiving updates. See [Using the OptiView Player CocoaPods spec repo](/theoplayer/getting-started/sdks/ios/cocoapods-spec-repo/) for the required `Podfile` changes.
+    - If you install the SDK with CocoaPods, add `source 'https://github.com/THEOplayer/cocoapods-specs'` to your `Podfile` to keep receiving updates. See [Using the OptiView Player CocoaPods spec repo](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/ios/cocoapods-spec-repo/) for the required `Podfile` changes.
     - As announced in 11.0.0, this change follows [the planned read-only change to the CocoaPods public spec repo](https://blog.cocoapods.org/CocoaPods-Specs-Repo/).
     - Swift Package Manager users are not affected.
 
@@ -468,8 +551,8 @@ custom client-side ad integration.
 - The player now always wraps its media elements in container elements inside the player element, instead of only for OptiView Ads sources.
   - The `theo-ads-sgai-container`, `theo-ads-sgai-content-player` and `theo-ads-sgai-ad-player` classes are still applied while an OptiView Ads source is active.
   - When using `ChromelessPlayer`, CSS or scripts that expect the `<video>` element to be a direct child of the player element (for example `.my-player > video`) should use a descendant selector instead.
-- Added the `theoLive.discoveryUrl` and `theoLive.discoveryUrls` player configuration options to the public API, to override the discovery URLs that are tried before the built-in OptiView Live Streaming discovery URLs. See [our guide on discovery URLs](/theoplayer/how-to-guides/web/theolive/discovery-urls/) for more information.
-- OptiView Live Streaming (THEOlive) channels are now discovered through the V2 discovery API first, with automatic fallback to the legacy API for channels not yet available on V2 (one extra request before playback starts). Set `theoLive.discoveryUrl` to pin the discovery API and skip the fallback. See [our guide on discovery URLs](/theoplayer/how-to-guides/web/theolive/discovery-urls/) for more information.
+- Added the `theoLive.discoveryUrl` and `theoLive.discoveryUrls` player configuration options to the public API, to override the discovery URLs that are tried before the built-in OptiView Live Streaming discovery URLs. See [our guide on discovery URLs](https://optiview.dolby.com/docs/theoplayer/how-to-guides/web/theolive/discovery-urls/) for more information.
+- OptiView Live Streaming (THEOlive) channels are now discovered through the V2 discovery API first, with automatic fallback to the legacy API for channels not yet available on V2 (one extra request before playback starts). Set `theoLive.discoveryUrl` to pin the discovery API and skip the fallback. See [our guide on discovery URLs](https://optiview.dolby.com/docs/theoplayer/how-to-guides/web/theolive/discovery-urls/) for more information.
 - `THEOplayer.features` now lists the features that are actually loaded, in a fixed order.
 
 #### 🐛 Issues
@@ -493,7 +576,7 @@ custom client-side ad integration.
 
 #### ⚡ Improvements
 
-- OptiView Live Streaming (THEOlive) channels are now discovered through the V2 discovery API first, with automatic fallback to the legacy API for channels not yet available on V2 (one extra request before playback starts). Set `THEOLiveConfig.discoveryUrl` to pin the discovery API and skip the fallback. See [our guide on discovery URLs](/theoplayer/how-to-guides/android/theolive/discovery-urls/) for more information.
+- OptiView Live Streaming (THEOlive) channels are now discovered through the V2 discovery API first, with automatic fallback to the legacy API for channels not yet available on V2 (one extra request before playback starts). Set `THEOLiveConfig.discoveryUrl` to pin the discovery API and skip the fallback. See [our guide on discovery URLs](https://optiview.dolby.com/docs/theoplayer/how-to-guides/android/theolive/discovery-urls/) for more information.
 - The CMCD video codec now reports the codec that is actually decoded when a Dolby Vision stream falls back to its base layer.
 - The Widevine service certificate provided by OptiView Live channel discovery will now be used when starting playback, saving the certificate request. An empty certificate from discovery no longer overrides one configured on the source.
 - When provided, `KeySystemConfiguration.certificate` will now be applied as the Widevine service certificate for DRM playback.
@@ -511,7 +594,7 @@ custom client-side ad integration.
 
 #### ⚡ Improvements
 
-- OptiView Live Streaming (THEOlive) channels are now discovered through the V2 discovery API first, with automatic fallback to the legacy API for channels not yet available on V2 (one extra request before playback starts). Set `THEOliveConfiguration.discoveryUrl` to pin the discovery API and skip the fallback. See [our guide on discovery URLs](/theoplayer/how-to-guides/ios/theolive/discovery-urls/) for more information.
+- OptiView Live Streaming (THEOlive) channels are now discovered through the V2 discovery API first, with automatic fallback to the legacy API for channels not yet available on V2 (one extra request before playback starts). Set `THEOliveConfiguration.discoveryUrl` to pin the discovery API and skip the fallback. See [our guide on discovery URLs](https://optiview.dolby.com/docs/theoplayer/how-to-guides/ios/theolive/discovery-urls/) for more information.
 - OptiView Live Streaming (THEOlive) sources now use the FairPlay certificate returned by the discovery response instead of downloading it from the certificate URL. Added `certificate` to `KeySystemConfiguration` and `FairPlayDRMConfiguration` to provide the FairPlay certificate directly; when it is missing or empty, the certificate URL is still used. A non-empty certificate is used as-is, also with a custom `ContentProtectionIntegration`: its `onCertificateRequest` and `onCertificateResponse` handlers are then not called. A certificate from the discovery response takes precedence over one configured on the source.
 
 #### 🐛 Issues
@@ -1287,7 +1370,7 @@ custom client-side ad integration.
 
 #### ✨ Features
 
-- Added support for OptiView Live streams with JWT token security on iOS Safari. Note that this requires a long-lived token that remains valid for the entire playback session. For short-lived tokens, we recommend [using a service worker](/theoplayer/how-to-guides/web/theolive/token-based-security/#short-lived-tokens-using-service-worker).
+- Added support for OptiView Live streams with JWT token security on iOS Safari. Note that this requires a long-lived token that remains valid for the entire playback session. For short-lived tokens, we recommend [using a service worker](https://optiview.dolby.com/docs/theoplayer/how-to-guides/web/theolive/token-based-security/#short-lived-tokens-using-service-worker).
 - Added support for DRM-protected OptiView Live streams with JWT token security on macOS Safari. Note that this requires a long-lived token that remains valid for the entire playback session.
 
 #### 🐛 Issues
@@ -1454,7 +1537,7 @@ THEOplayer 11.0 includes **some breaking changes per SDK**. Please review them c
 - On Android, the Google IMA integration has been updated to support version 3.39.0 of the Google IMA SDK.
   This requires core library desugaring to be enabled in your app.
 
-For more info on navigating our breaking changes, take a look at our migration guides for [Web](/theoplayer/getting-started/sdks/web/migrating-to-theoplayer-11/), [Android](/theoplayer/getting-started/sdks/android/migrating-to-theoplayer-11/), [iOS](/theoplayer/getting-started/sdks/ios/migrating-to-theoplayer-11/) and [React Native](/theoplayer/getting-started/frameworks/react-native/migrating-to-react-native-theoplayer-11/).
+For more info on navigating our breaking changes, take a look at our migration guides for [Web](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/web/migrating-to-theoplayer-11/), [Android](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/android/migrating-to-theoplayer-11/), [iOS](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/ios/migrating-to-theoplayer-11/) and [React Native](https://optiview.dolby.com/docs/theoplayer/getting-started/frameworks/react-native/migrating-to-react-native-theoplayer-11/).
 
 ### Web
 
@@ -1467,7 +1550,7 @@ For more info on navigating our breaking changes, take a look at our migration g
 #### 💥 Breaking Changes
 
 - All methods on `Player` and `THEOplayerView` must only be called from the main thread and are annotated with `@MainThread`. Calling these methods from a different thread will throw an `IllegalStateException`.
-- The Google IMA SDK integration now requires [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring) to be enabled. See [our updated guide for Google IMA](/theoplayer/how-to-guides/android/ads/google-ima/#updating-the-google-ima-sdk) for instructions.
+- The Google IMA SDK integration now requires [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring) to be enabled. See [our updated guide for Google IMA](https://optiview.dolby.com/docs/theoplayer/how-to-guides/android/ads/google-ima/#updating-the-google-ima-sdk) for instructions.
 - Removed `TheoLive.preloadChannels`.
 - Changed `MediaTailorAdAvail.id` to return a `String` instead of an `Int`, to align with `AdBreak.id`.
 - Removed `TheoAdsErrorEvent`, use `AdErrorEvent` instead.

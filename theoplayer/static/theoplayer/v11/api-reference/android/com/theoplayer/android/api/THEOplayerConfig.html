@@ -380,6 +380,14 @@ public interface <span class="typeNameLabel"><a href=THEOplayerConfig.html>THEOp
                                             <td class="colLast"></td>
                                         </tr>
                                         
+                                        <tr id="i16" class="altColor">
+                                            <td class="colFirst"><code>abstract <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html>Boolean</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=THEOplayerConfig.html#getRetainKeySystemOnSourceChange()>getRetainKeySystemOnSourceChange</a>() </code>
+                                            </th>
+                                            <td class="colLast">Whether the player keeps the DRM key system (its sessions and keys) when the source changes.</td>
+                                        </tr>
+                                        
                                         </tbody>
                                     </table>
                                 </div>
@@ -797,7 +805,7 @@ public interface <span class="typeNameLabel"><a href=THEOplayerConfig.html>THEOp
                                     <!--   -->
                                 </a>
                                 <ul class=
-                                              "blockListLast"
+                                              "blockList"
                                           >
                                     <li class="blockList">
                                         <h4>isHlsDateRange</h4>
@@ -808,6 +816,32 @@ public interface <span class="typeNameLabel"><a href=THEOplayerConfig.html>THEOp
 
                                         
 
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="getRetainKeySystemOnSourceChange()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockListLast"
+                                          >
+                                    <li class="blockList">
+                                        <h4>getRetainKeySystemOnSourceChange</h4>
+                                        <pre class="methodSignature">@ApiStatus.Experimental() abstract <a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html>Boolean</a> <a href=THEOplayerConfig.html#getRetainKeySystemOnSourceChange()>getRetainKeySystemOnSourceChange</a>()</pre>
+                                        <div class="block"><p>Whether the player keeps the DRM key system (its sessions and keys) when the source changes.</p><ul><li><p>A following source that uses the same key system, encryption scheme and initialization data does not request a new license; the DRM server is not contacted for such a source.</p></li><li><p>For each DRM session that is used again, the player dispatches a <a href=event/player/PlayerEventTypes.html#CONTENTPROTECTIONREUSE>com.theoplayer.android.api.event.player.PlayerEventTypes.CONTENTPROTECTIONREUSE</a> event instead of <a href=event/player/PlayerEventTypes.html#CONTENTPROTECTIONSUCCESS>com.theoplayer.android.api.event.player.PlayerEventTypes.CONTENTPROTECTIONSUCCESS</a>.</p></li><li><p>Default: <code>false</code></p></li><li><p>Note: This API is in an experimental stage and may be subject to breaking changes.</p></li></ul></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+                                            <dt><span class="returnLabel">Returns:</span></dt>
+                                            <dd><p>Whether the DRM key system is kept when the source changes.</p></dd>
                                         
 
                                         

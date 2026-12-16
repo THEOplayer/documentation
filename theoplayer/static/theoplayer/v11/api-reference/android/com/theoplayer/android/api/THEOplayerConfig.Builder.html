@@ -372,6 +372,14 @@ public final class <span class="typeNameLabel"><a href=THEOplayerConfig.Builder.
                                         </tr>
                                         
                                         <tr id="i15" class="rowColor">
+                                            <td class="colFirst"><code>final <a href=THEOplayerConfig.Builder.html>THEOplayerConfig.Builder</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=THEOplayerConfig.Builder.html#retainKeySystemOnSourceChange(java.lang.Boolean)>retainKeySystemOnSourceChange</a>(<a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html>Boolean</a> retainKeySystemOnSourceChange) </code>
+                                            </th>
+                                            <td class="colLast">Sets whether the player keeps the DRM key system (its sessions and keys) when the source changes.</td>
+                                        </tr>
+                                        
+                                        <tr id="i16" class="altColor">
                                             <td class="colFirst"><code>final <a href=THEOplayerConfig.html>THEOplayerConfig</a></code>
                                             </td>
                                             <th class="colSecond" scope="row"><code><a href=THEOplayerConfig.Builder.html#build()>build</a>() </code>
@@ -860,6 +868,36 @@ public final class <span class="typeNameLabel"><a href=THEOplayerConfig.Builder.
                                             
                                             
                                             <dd><code>hlsDateRange</code> - Whether to parse date ranges from HLS manifests.</dd>
+                                            
+                                            
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="retainKeySystemOnSourceChange(java.lang.Boolean)">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>retainKeySystemOnSourceChange</h4>
+                                        <pre class="methodSignature">@ApiStatus.Experimental() final <a href=THEOplayerConfig.Builder.html>THEOplayerConfig.Builder</a> <a href=THEOplayerConfig.Builder.html#retainKeySystemOnSourceChange(java.lang.Boolean)>retainKeySystemOnSourceChange</a>(<a href=https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html>Boolean</a> retainKeySystemOnSourceChange)</pre>
+                                        <div class="block"><p>Sets whether the player keeps the DRM key system (its sessions and keys) when the source changes.</p><ul><li><p>A following source that uses the same key system, encryption scheme and initialization data does not request a new license; the DRM server is not contacted for such a source.</p></li><li><p>For each DRM session that is used again, the player dispatches a <a href=event/player/PlayerEventTypes.html#CONTENTPROTECTIONREUSE>com.theoplayer.android.api.event.player.PlayerEventTypes.CONTENTPROTECTIONREUSE</a> event instead of <a href=event/player/PlayerEventTypes.html#CONTENTPROTECTIONSUCCESS>com.theoplayer.android.api.event.player.PlayerEventTypes.CONTENTPROTECTIONSUCCESS</a>.</p></li><li><p>Default: <code>false</code></p></li><li><p>Note: This API is in an experimental stage and may be subject to breaking changes.</p></li></ul></div>
+
+                                        <dl>
+
+                                        
+                                            <dt><span class="paramLabel">Parameters:</span></dt>
+                                            
+                                            
+                                            <dd><code>retainKeySystemOnSourceChange</code> - Whether to keep the DRM key system when the source changes.</dd>
                                             
                                             
                                         

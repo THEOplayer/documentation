@@ -1283,6 +1283,52 @@ Default value is TRUE.</p>
                 <li class="item">
                   <div>
                     <code>
+                    <a name="/s:13THEOplayerSDK0A20ConfigurationBuilderC29retainKeySystemOnSourceChangeSbvp"></a>
+                    <a name="//apple_ref/swift/Property/retainKeySystemOnSourceChange" class="dashAnchor"></a>
+                    <a class="token" href="#/s:13THEOplayerSDK0A20ConfigurationBuilderC29retainKeySystemOnSourceChangeSbvp">retainKeySystemOnSourceChange</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Whether to retain the FairPlay content key session across source changes so that a subsequent source using the same key can reuse it without requesting a new license.</p>
+
+<p>Default value is <code>false</code>.</p>
+<div class="aside aside-remark">
+    <p class="aside-title">Remark</p>
+    This API is experimental and may change in a future version.
+
+</div><div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    This option does not check whether the next source uses the same FairPlay certificate or license provider. Enable it only for sources whose DRM configurations allow key reuse.
+
+</div><div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    When FairPlay silently reuses a cached key, no license request is sent, the DRM server does not perform a new per-load entitlement check, and the player does not emit a <code><a href="../Classes/ContentProtectionSuccessEvent.html">ContentProtectionSuccessEvent</a></code> for that reuse.
+
+</div><div class="aside aside-since">
+    <p class="aside-title">Since</p>
+    v11.18.0
+
+</div>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">retainKeySystemOnSourceChange</span><span class="p">:</span> <span class="kt">Bool</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
                     <a name="/s:13THEOplayerSDK0A20ConfigurationBuilderC5buildAA0aC0CyF"></a>
                     <a name="//apple_ref/swift/Method/build()" class="dashAnchor"></a>
                     <a class="token" href="#/s:13THEOplayerSDK0A20ConfigurationBuilderC5buildAA0aC0CyF">build()</a>
