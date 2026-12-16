@@ -9,6 +9,89 @@ These are the release notes for THEOplayer 11.0.0 and higher. For older versions
 - [Version 5.x and 6.x](https://optiview.dolby.com/docs/theoplayer/v6/changelog/)
 - [Version 2.x, 3.x and 4.x](https://optiview.dolby.com/docs/theoplayer/v4/changelog/)
 
+## 🚀 11.18.0 (2026/12/15)
+
+### Web
+
+#### ✨ Features
+
+- Added experimental `PlayerConfiguration.retainKeySystemOnSourceChange`. When enabled, DRM key sessions are kept for a short time after a source change, so a next source with a compatible DRM configuration and the same DRM initialization data can play without a new license request. For each key session that is used again, the player fires the new `contentprotectionreuse` event instead of `contentprotectionsuccess`.
+- Added per-source HbbTV playback options via `TypedSource.hbbtv`.
+
+#### ⚡ Improvements
+
+- Improved the handling of OptiView Real-time Streaming (Millicast) streams whose source stops broadcasting: the player now dispatches a `waiting` event and lowers its `readyState`, and resumes playback by itself when the source starts broadcasting again.
+
+#### 🐛 Issues
+
+- Fixed an issue where changing the source during an AirPlay session ended the session and left the player black instead of loading the new source. The new source now plays on the AirPlay receiver, or locally when it cannot be played over AirPlay.
+- Fixed an issue where DASH playback could fail on HbbTV 1.0 and 1.5 devices because the player used a video element instead of the A/V Control object. DASH playback through the HbbTV player is now also supported on YouView devices.
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where the `playing` event was dispatched twice when playing an OptiView Real-time Streaming (Millicast) stream.
+- Fixed an issue where playback could stall on DASH streams with adaptation-set switching when the DRM key of a quality became output-restricted, for example after HDCP was lost. Such qualities are now skipped until the key is usable again.
+- Fixed an issue where FairPlay-protected HLS videos played locally in Safari but stalled when streamed to a TV using AirPlay.
+- Fixed an issue where the player stayed on its initial quality on DRM-protected HLS streams whose HE-AAC audio is declared as `mp4a.40.5` in the multivariant playlist.
+- Fixed an issue where a KeyOS DRM configuration would ignore its `integrationParameters`, `queryParameters` and `clearkey` properties.
+- Fixed an issue where some CMCD reports were not sent on smart TVs running Chromium 80 or older, such as Samsung Tizen 5.5 and 6.0 and LG webOS 5 and 6.
+- Fixed an issue where PlayReady playback failed on Edge on Windows with "Error while applying license response" when the license server issued persistent licenses, for example with EZDRM. This also affected OptiView Live Streaming channels with PlayReady as the preferred key system.
+- Fixed an issue where some Chromium-specific playback workarounds were not applied on Samsung Tizen 3.0 and higher.
+- Fixed an issue where the player stored a user identifier in the browser's local storage even when neither OptiView Live Streaming nor CMCD reporting was used.
+
+### Android
+
+#### ✨ Features
+
+- Added experimental `THEOplayerConfig.Builder.retainKeySystemOnSourceChange`. When enabled, DRM key sessions are kept for a short time after a source change, so a next source with a compatible DRM configuration and the same DRM initialization data can play without a new license request. For each key session that is used again, the player fires the new `contentprotectionreuse` event instead of `contentprotectionsuccess`.
+
+#### ⚡ Improvements
+
+- Replacing or clearing a callback with `player.cast.chromecast.setConnectionCallback()` now cancels any in-flight Chromecast connection callback and treats its result as `null`.
+
+#### 🐛 Issues
+
+- Fixed an issue where offline OptiView Live Streaming channels could trigger repeated discovery requests in quick succession. The player now spaces out retries and keeps checking for the channel to come back online.
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where all network requests could stall for up to 30 seconds after the player cancelled many requests in a short time, which could freeze playback of low-latency HLS streams.
+- Fixed an issue where canceled HTTP requests could continue running after they were no longer needed.
+- Fixed an issue where the player could incorrectly report that it was playing while paused on content without Google Dynamic Ad Insertion (DAI).
+
+### iOS
+
+#### ✨ Features
+
+- Added experimental `THEOplayerConfigurationBuilder.retainKeySystemOnSourceChange`. When enabled, the same player can reuse a FairPlay key across online source changes without requesting another license.
+
+#### 🐛 Issues
+
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where OptiView Ads resumed content too early after a break containing multiple ads.
+- Fixed an issue where the player dispatched a `waiting` event but no `playing` event when a Google IMA ad continued playing after buffering.
+- Fixed an issue where renewing the license of a cached stream with `CachingTaskLicense.renew` left the `CachingTask` in the `.loading` status (and `.idle` after an app restart) instead of `.done`, and did not report a failed renewal.
+
+### tvOS
+
+#### 🐛 Issues
+
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where the player dispatched a `waiting` event but no `playing` event when a Google IMA ad continued playing after buffering.
+- Fixed an issue where a Google IMA ad would stay paused after the viewer closed the dialog opened from an ad icon.
+
+### Roku
+
+#### ✨ Features
+
+- Added support for MediaKind VOD assets to the MediaKind connector. For a session with `live` set to `false`, the connector adds the MediaKind DRM configuration to MediaKind sources, merged with the source's `contentProtection`, and starts the MediaKind SSAI integration for sources with a `mediakind` ad description or SSAI configuration.
+- Added `addInterceptor` and `removeInterceptor` to the OptiView Live Streaming API (`player.theolive`), so that several interceptors can rewrite the discovery response one after another, in the order they were added.
+
+#### 🐛 Issues
+
+- Fixed an issue where the player sent a CMCD `bye` request at the end of a session to OptiView Live Streaming endpoints from other providers, whose CDNs do not support it.
+- Fixed an issue where MediaKind session beacons did not identify live playback. Beacons now send `type` (`live` or `vod`) and `live` instead of `isLive`.
+
+#### 👎 Deprecations
+
+- Deprecated `discoveryResponseInterceptor` on the OptiView Live Streaming API. Use `addInterceptor` instead. Setting `discoveryResponseInterceptor` replaces all interceptors, including the ones added with `addInterceptor`.
+
 ## 🚀 11.17.2 (2026/12/11)
 
 ### Roku

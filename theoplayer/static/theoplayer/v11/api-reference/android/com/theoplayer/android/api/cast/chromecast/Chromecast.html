@@ -574,7 +574,7 @@ public interface <span class="typeNameLabel"><a href=Chromecast.html>Chromecast<
                                     <li class="blockList">
                                         <h4>setConnectionCallback</h4>
                                         <pre class="methodSignature">@<a href=https://developer.android.com/reference/kotlin/androidx/annotation/MainThread.html>MainThread</a>() abstract void <a href=Chromecast.html#setConnectionCallback(com.theoplayer.android.api.cast.chromecast.ChromecastConnectionCallback)>setConnectionCallback</a>(@<a href=https://developer.android.com/reference/kotlin/androidx/annotation/Nullable.html>Nullable</a>() <a href=ChromecastConnectionCallback.html>ChromecastConnectionCallback</a> chromecastConnectionCallback)</pre>
-                                        <div class="block"><p>Sets a listener for the Chromecast connection changes.</p></div>
+                                        <div class="block"><p>Sets a listener for the Chromecast connection changes. Replacing or clearing the listener cancels pending asynchronous callback invocations. Each canceled invocation is treated as returning <code>null</code>.</p></div>
 
                                         <dl>
 

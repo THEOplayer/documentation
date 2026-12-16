@@ -1074,6 +1074,10 @@
     <p class="aside-title">Remark</p>
     Uses the DRM configuration provided at task creation time for license renewal.
 
+</div><div class="aside aside-remark">
+    <p class="aside-title">Remark</p>
+    A successful renewal leaves a <code>.done</code> caching task in <code>.done</code>. Unless the caching task is <code>.evicted</code>, a failed renewal changes the status to <code>.error</code> and dispatches a <code><a href="../Classes/CachingTaskErrorStateChangeEvent.html">CachingTaskErrorStateChangeEvent</a></code>, but keeps the cached content. Every further failed renewal dispatches another <code><a href="../Classes/CachingTaskErrorStateChangeEvent.html">CachingTaskErrorStateChangeEvent</a></code>. A later successful renewal changes the status of a fully cached task from <code>.error</code> back to <code>.done</code>.
+
 </div>
 
                       </div>
@@ -1102,6 +1106,11 @@
                       <div class="pointer"></div>
                       <div class="abstract">
                         <p>Renews all the licenses associated with this caching task.</p>
+<div class="aside aside-remark">
+    <p class="aside-title">Remark</p>
+    <p>A successful renewal leaves a <code>.done</code> caching task in <code>.done</code>. Unless the caching task is <code>.evicted</code>, a failed renewal changes the status to <code>.error</code> and dispatches a <code><a href="../Classes/CachingTaskErrorStateChangeEvent.html">CachingTaskErrorStateChangeEvent</a></code>, but keeps the cached content. Every further failed renewal dispatches another <code><a href="../Classes/CachingTaskErrorStateChangeEvent.html">CachingTaskErrorStateChangeEvent</a></code>. A later successful renewal changes the status of a fully cached task from <code>.error</code> back to <code>.done</code>.</p>
+
+</div>
 
                       </div>
                       <div class="declaration">

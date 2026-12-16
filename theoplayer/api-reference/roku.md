@@ -458,21 +458,35 @@ The CMCD configuration enables Common Media Client Data reporting. It can be set
 
 The THEOlive API exposes the following properties.
 
-| Property                     | Type     | Description                                                                                                                                                         |
-| ---------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| authToken                    | string   | Optional. The JWT to be included on THEOlive media requests in the Authorization header as a bearer token.                                                          |
-| discoveryResponseInterceptor | roSGNode | Optional. A node that can rewrite the THEOlive discovery response before the player uses it. See [Discovery Response Interceptor](#discovery-response-interceptor). |
+| Property                     | Type     | Description                                                                                                                                                                                                                        |
+| ---------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| authToken                    | string   | Optional. The JWT to be included on THEOlive media requests in the Authorization header as a bearer token.                                                                                                                         |
+| discoveryResponseInterceptor | roSGNode | _Deprecated_ Optional. Use `addInterceptor` instead. Setting a node replaces all interceptors with that node under the id `"default"`. Setting `invalid` removes all interceptors, including the ones added with `addInterceptor`. |
+
+The THEOlive API exposes the following methods.
+
+| Method                                                | Description                                                                                                                                                    |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| addInterceptor(id as string, interceptor as roSGNode) | Adds a node that can rewrite the THEOlive discovery response before the player uses it. See [Discovery Response Interceptor](#discovery-response-interceptor). |
+| removeInterceptor(id as string)                       | Removes the interceptor added under the given id.                                                                                                              |
 
 ### Discovery Response Interceptor
 
-The node set on `discoveryResponseInterceptor` must expose a function `onDiscoveryResponse(response as string)`. The player calls it with the discovery response JSON string each time it loads the distribution, including on fallback rediscoveries.
+An interceptor added with `addInterceptor(id, interceptor)` must expose a function `onDiscoveryResponse(response as string)`. The player calls it with the discovery response JSON string each time it loads the distribution, including on fallback rediscoveries.
+
+- Interceptors are called one after another in the order they were added. Each interceptor receives the response returned by the previous one, and the player continues with the response of the last one.
+- Adding an id that was already added replaces that interceptor in its position. `removeInterceptor` removes an interceptor wherever it is in the order.
+- `addInterceptor` and `removeInterceptor` are available since v11.18.0.
+
+Each interceptor can answer in one of two ways:
 
 - **Synchronous:** return the rewritten response JSON string. The player continues with it immediately.
-- **Asynchronous:** declare a `playerSupportsAsync` field on the interceptor node (`<field id="playerSupportsAsync" type="boolean" value="false" />`). A player that supports asynchronous interceptors sets it to `true` before each `onDiscoveryResponse` call. When it is `true`, the interceptor may return `invalid`, then write the rewritten response JSON string to a `discoveryResponse` field on the interceptor node (`<field id="discoveryResponse" type="string" alwaysNotify="true" />`). The player waits until that field is written before it continues discovery.
+- **Asynchronous:** declare a `playerSupportsAsync` field on the interceptor node (`<field id="playerSupportsAsync" type="boolean" value="false" />`). A player that supports asynchronous interceptors sets it to `true` before each `onDiscoveryResponse` call. When it is `true`, the interceptor may return `invalid`, then write the rewritten response JSON string to a `discoveryResponse` field on the interceptor node (`<field id="discoveryResponse" type="string" alwaysNotify="true" />`). The player waits until that field is written before it calls the next interceptor.
   - When `playerSupportsAsync` is still `false`, the player is an older version that cannot wait: the interceptor must answer synchronously, for example by returning the response unchanged.
-  - If the interceptor has no `playerSupportsAsync` field and returns `invalid`, the player continues with the original response.
-  - If the field is not written within 10 seconds, the player continues with the original response and ignores any later write.
-  - To give up, write a JSON object with an `error` property (for example `{"error": "ads session failed"}`). The player logs a warning and continues with the original response.
+  - If the interceptor has no `playerSupportsAsync` field and returns `invalid`, the player continues with the response the interceptor received.
+  - If the field is not written within 10 seconds, the player continues with the response the interceptor received and ignores any later write.
+  - To give up, write a JSON object with an `error` property (for example `{"error": "ads session failed"}`). The player logs a warning and continues with the response the interceptor received.
+  - If the interceptor is removed or replaced while the player waits for it, the player continues with the response the interceptor received and ignores any later write.
   - Always answer the latest `onDiscoveryResponse` call. A write is taken as the answer to the call the player is currently waiting on.
 
 ## Network API
@@ -589,7 +603,7 @@ The `endpoint` property contains the selected Endpoint object with the following
 
 The THEO SDK now also exposes a couple of helper methods for getting the capabilities of the Roku device. These methods are available on the `Capabilities` object, which can be accessed via `THEOsdk:Capabilities`, separate from the THEOplayer.
 
-The Capabilities object has the following methods
+The Capabilities object has the following methods:
 
 | Method             | Description                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------ |
