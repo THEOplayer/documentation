@@ -6,6 +6,9 @@ sidebar_custom_props:
 description: Protect your live streams with Digital Rights Management.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # DRM
 
 Digital Rights Management (DRM) protects live video content by encrypting the stream so that only authorized viewers can watch it. Without DRM, streams can be intercepted, redistributed, or recorded without permission.
@@ -20,6 +23,25 @@ DRM is currently not compatible with the [DVR window](../channel/dvr.mdx). If bo
 
 DRM is essential for content that requires legal or contractual protection, such as premium sports broadcasts, pay-per-view events, or licensed entertainment. It ensures that content owners retain control over who can access their streams and under what conditions.
 
+## Supported DRM providers
+
+OptiView Live supports the following DRM providers:
+
+- **EZDRM** (`ezdrm`): the default DRM provider when enabled for your organization.
+- **CastLabs DRMtoday** (`drmtoday`): supports multi-DRM license delivery with configurable per-viewer authorization and Customer Rights Tokens (CRT).
+
+DRM providers are enabled at the organization level and selected per engine. Contact your account representative to enable DRM or configure a provider for your organization.
+
+### CastLabs DRMtoday organization setup
+
+To enable CastLabs DRMtoday for your organization, provide the following configuration properties to your account representative:
+
+| Property                       | Field                  | Description                                                                                                                                                         |
+| ------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Merchant / Organization ID** | `merchant`             | Your DRMtoday organization identifier (UUID or API name).                                                                                                           |
+| **CPIX Configuration ID**      | `cpixConfigId`         | The ingest configuration ID in DRMtoday used for CPIX key exchange.                                                                                                 |
+| **API account credentials**    | `username`, `password` | Credentials for an API account created in your CastLabs DRMtoday sub-organization. Used by OptiView Live to request keys via CAS/CPIX and stored securely in Vault. |
+
 ## Enabling DRM
 
 DRM is configured per engine, allowing fine-grained control over which streams are protected. To enable DRM, simply enable the DRM option on an engine.
@@ -28,7 +50,7 @@ DRM is configured per engine, allowing fine-grained control over which streams a
 
 ## API example
 
-You can also enable DRM via the API by setting `drm` to `true` when [creating](../api/create-channel-engine.api.mdx) or [updating](../api/update-engine.api.mdx) an engine.
+You can also enable DRM via the API by setting `drm` to `true` and optionally specifying `drmProvider` when [creating](../api/create-channel-engine.api.mdx) or [updating](../api/update-engine.api.mdx) an engine.
 
 `POST https://api.theo.live/v2/channels/{channelId}/engines`
 
@@ -39,6 +61,317 @@ You can also enable DRM via the API by setting `drm` to `true` when [creating](.
   "quality": {
     "abrLadderId": "your-abr-ladder-id"
   },
-  "drm": true
+  "drm": true,
+  "drmProvider": "drmtoday"
 }
 ```
+
+`drmProvider` accepts `"ezdrm"` or `"drmtoday"`. When `drmProvider` is omitted, it defaults to `"drmtoday"` if CastLabs DRMtoday is the only DRM provider enabled for your organization, and `"ezdrm"` otherwise.
+
+## CastLabs DRMtoday authorization
+
+CastLabs DRMtoday supports four license delivery authorization modes (configured in your DRMtoday dashboard; see the [CastLabs DRMtoday documentation](https://docs.castlabs.com/drmtoday/) for details):
+
+- **Allow all requests**: No per-viewer authorization is required. Streams work out of the box with OptiView Player (THEOplayer 11.14.0+ on Web, Android, iOS/tvOS, and Chromecast CAF; 11.13.0+ on Roku) with no player-side DRM configuration needed. Discovery automatically supplies `integration: "drmtoday"`, `merchant`, and the Widevine, PlayReady, and FairPlay license and certificate URLs.
+- **Token Authorization (recommended for per-viewer authorization)**: Your backend issues a short-lived signed JWT per viewer. The player sends this token to DRMtoday in the `x-dt-auth-token` HTTP header on license requests.
+- **Callback Authorization**: DRMtoday sends a JSON `POST` callback to your backend to authorize each license request, using the `userId` and `sessionId` sent by the player in the `x-dt-custom-data` header (base64-encoded JSON `{ "merchant", "userId", "sessionId" }`).
+- **Fallback Authorization**: DRMtoday evaluates Token Authorization first and falls back to Callback Authorization if no token is present, which is useful when migrating between modes.
+
+## Per-viewer DRMtoday JWT specification (Token Authorization)
+
+When using Token Authorization, your backend generates a signed JSON Web Token (JWT) for each viewer session.
+
+### JWT header parameters
+
+| Parameter | Required | Description                                                                                                                                                                            |
+| --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alg`     | Yes      | HMAC signing algorithm. `HS256` is recommended; `HS384` and `HS512` are also supported. Asymmetric `RS*` algorithms are not supported by DRMtoday.                                     |
+| `kid`     | Yes      | UUID of the shared secret configured under Token Authorization in the DRMtoday dashboard. Secrets must be 32, 48, or 64 bytes in hex or base64 (32 bytes / 64 hex characters minimum). |
+| `typ`     | Yes      | Always `"JWT"`.                                                                                                                                                                        |
+
+### JWT payload claims
+
+| Claim     | Type   | Required | Description                                                                                                                          |
+| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `jti`     | string | Yes      | Unique UUID per token, used for replay protection.                                                                                   |
+| `iat`     | number | Yes      | Issued-at Unix timestamp in seconds. DRMtoday allows up to 5 seconds of future clock skew.                                           |
+| `exp`     | number | No       | Expiration Unix timestamp in seconds. Capped by DRMtoday at `iat + 10 minutes` (defaults to `iat + 10 minutes` when omitted).        |
+| `optData` | string | Yes      | JSON-encoded string containing `merchant` (your DRMtoday organization ID), `userId` (viewer identifier), and optionally `sessionId`. |
+| `crt`     | string | Yes      | JSON-encoded string containing the Customer Rights Token (CRT) object.                                                               |
+
+:::info[Matching `crt.assetId` to the OptiView Live engine ID]
+In OptiView Live, `crt.assetId` must match the **engine ID** (`engineId`), because OptiView Live uses the engine ID as the CPIX `contentId` when ingesting encryption keys into DRMtoday.
+:::
+
+## Customer Rights Token (`crt`) properties
+
+The `crt` claim carries a JSON-encoded Customer Rights Token defining playback rights, output protection, and concurrent stream limits for the license request.
+
+| Property           | Type       | Required                                     | Description                                                                                                                                                                                                                                                                   |
+| ------------------ | ---------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assetId`          | string     | Yes (Token Auth and per-user-and-asset CSL)  | Must be set to the OptiView Live **engine ID** (`engineId`).                                                                                                                                                                                                                  |
+| `ref`              | `string[]` | No                                           | References CRT templates configured in DRMtoday by UUID or prefixed name (`:template-name` for your organization, `parent:template-name` for the parent organization, `global:template-name` for global templates).                                                           |
+| `storeLicense`     | boolean    | Conditional (depends on profile or template) | Controls persistent (offline) license storage. Exact behavior varies by DRM scheme and device.                                                                                                                                                                                |
+| `profile`          | object     | Yes (unless supplied by a `ref` template)    | License rights profile. Omitting `profile` (with no template providing one) denies the license. Supports **purchase** and **rental** profiles (see below).                                                                                                                    |
+| `outputProtection` | object     | No                                           | Standard output protection with `digital` (boolean, default `true`), `analogue` (boolean, default `true`), and `enforce` (boolean, default `false` for best-effort, `true` for hard HDCP/OPL enforcement). FairPlay HDCP is configured via Enhanced Output Protection (`op`). |
+| `op`               | object     | No                                           | Enhanced Output Protection (EOP) configuration (`{ "config": { ... } }`) for fine-grained DRM-specific output protection, such as HDCP levels or FairPlay HDCP Type 0/1.                                                                                                      |
+| `csl`              | object     | No (requires CSL add-on on DRMtoday account) | Concurrent Stream Limiting configuration with `cslTrackingId` (string), `sessionDuration` (number, in milliseconds), and `rules` (array).                                                                                                                                     |
+| `selectors`        | object     | No                                           | Named device or client selectors (for example, matching Widevine system IDs via `wvSysIds`) used together with `overrides`.                                                                                                                                                   |
+| `overrides`        | array      | No                                           | Conditional CRT overrides that apply a template `ref` when the specified `selectors` match.                                                                                                                                                                                   |
+| `message`          | string     | No (callback error responses)                | Printable ASCII error message (maximum 256 characters) returned in the `x-dt-error-message` response header when denying a license by omitting `profile`.                                                                                                                     |
+
+### License profiles
+
+- **Purchase profile**: Grants access with no time restrictions:
+  ```json
+  { "type": "purchase" }
+  ```
+- **Rental profile**: Grants time-limited access. `playDuration` (ISO 8601 duration) is mandatory, and you must specify either `relativeExpiration` (ISO 8601 duration supporting days `D`, hours `H`, minutes `M`, seconds `S`) or `absoluteExpiration` (ISO 8601 UTC timestamp). `relativeExpiration` and `absoluteExpiration` are mutually exclusive:
+  ```json
+  {
+    "type": "rental",
+    "relativeExpiration": "P7D",
+    "playDuration": "PT3H"
+  }
+  ```
+  or with an absolute expiration:
+  ```json
+  {
+    "type": "rental",
+    "absoluteExpiration": "2026-12-31T23:59:59Z",
+    "playDuration": "PT3H"
+  }
+  ```
+
+### Complete CRT JSON example
+
+```json
+{
+  "assetId": "<your-engine-id>",
+  "ref": [":my-live-template"],
+  "storeLicense": false,
+  "profile": {
+    "type": "rental",
+    "relativeExpiration": "P1D",
+    "playDuration": "PT3H"
+  },
+  "outputProtection": {
+    "digital": true,
+    "analogue": true,
+    "enforce": false
+  },
+  "op": {
+    "config": {
+      "HDCP": "HDCP_V1"
+    }
+  },
+  "csl": {
+    "cslTrackingId": "viewer-12345",
+    "sessionDuration": 600000,
+    "rules": [
+      {
+        "type": "maxConcurrentStreams",
+        "maxStreams": 2
+      }
+    ]
+  },
+  "selectors": {
+    "l3Devices": {
+      "wvSysIds": [4464]
+    }
+  },
+  "overrides": [
+    {
+      "selectors": ["l3Devices"],
+      "ref": [":sd-only-template"]
+    }
+  ]
+}
+```
+
+### Example: signing a per-viewer DRMtoday JWT in Node.js
+
+The following standalone Node.js example uses the built-in `node:crypto` module to sign a DRMtoday Token Authorization JWT with `HS256`:
+
+```js
+import crypto from 'node:crypto';
+
+function base64Url(input) {
+  return Buffer.from(input).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+export function createDrmTodayToken({ merchant, engineId, userId, sessionId, keyId, secretHex, ttlSeconds = 300 }) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = {
+    alg: 'HS256',
+    kid: keyId,
+    typ: 'JWT',
+  };
+
+  const optData = {
+    merchant,
+    userId,
+    ...(sessionId ? { sessionId } : {}),
+  };
+
+  const crt = {
+    assetId: engineId,
+    storeLicense: false,
+    profile: { type: 'purchase' },
+  };
+
+  const payload = {
+    jti: crypto.randomUUID(),
+    iat: now,
+    exp: now + Math.min(ttlSeconds, 600),
+    optData: JSON.stringify(optData),
+    crt: JSON.stringify(crt),
+  };
+
+  const signingInput = `${base64Url(JSON.stringify(header))}.${base64Url(JSON.stringify(payload))}`;
+  const key = Buffer.from(secretHex, 'hex');
+  const signature = crypto.createHmac('sha256', key).update(signingInput).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+  return `${signingInput}.${signature}`;
+}
+```
+
+## Playing with OptiView Player (THEOplayer)
+
+CastLabs DRMtoday playback with OptiView Live requires the following minimum OptiView Player (THEOplayer) versions:
+
+- **11.14.0+** for Web, Android, iOS/tvOS, and Chromecast CAF
+- **11.13.0+** for Roku
+
+When playing an OptiView Live distribution, discovery automatically supplies `integration: "drmtoday"`, `merchant`, and the license and certificate URLs for each DRM scheme. Discovery's `merchant` and license URLs take precedence over any values supplied by the application.
+
+- If your DRMtoday configuration uses **Allow all requests**, no player-side DRM configuration is required.
+- If your DRMtoday configuration uses **Token Authorization** or **Callback Authorization**, pass the per-viewer `token` or `userId` and `sessionId` on the source configuration:
+
+<Tabs>
+  <TabItem value="web" label="Web" default>
+
+On Web, passing `contentProtection: { token }` is sufficient because discovery supplies `integration`, `merchant`, and the license and certificate URLs. You can also include `integration: 'drmtoday'`, `userId`, `sessionId`, `headers`, or `queryParameters`.
+
+```javascript
+// Token Authorization
+player.source = {
+  sources: {
+    type: 'theolive',
+    src: '<your-distribution-id>',
+    contentProtection: {
+      token: '<your-drmtoday-jwt>',
+    },
+  },
+};
+
+// Callback Authorization
+player.source = {
+  sources: {
+    type: 'theolive',
+    src: '<your-distribution-id>',
+    contentProtection: {
+      userId: '<viewer-user-id>',
+      sessionId: '<viewer-session-id>',
+    },
+  },
+};
+```
+
+  </TabItem>
+  <TabItem value="android" label="Android">
+
+On Android (Widevine), pass a `DRMTodayConfiguration` to `TheoLiveSource`:
+
+```kotlin
+import com.theoplayer.android.api.source.SourceDescription
+import com.theoplayer.android.api.source.drm.preintegration.DRMTodayConfiguration
+import com.theoplayer.android.api.theolive.TheoLiveSource
+
+// Token Authorization
+val drmConfig = DRMTodayConfiguration(
+    token = "<your-drmtoday-jwt>"
+)
+
+// Or Callback Authorization:
+// val drmConfig = DRMTodayConfiguration(
+//     userId = "<viewer-user-id>",
+//     sessionId = "<viewer-session-id>"
+// )
+
+theoPlayer.source = SourceDescription.Builder(
+    TheoLiveSource(
+        src = "<your-distribution-id>",
+        drm = drmConfig
+    )
+).build()
+```
+
+  </TabItem>
+  <TabItem value="ios" label="iOS / tvOS">
+
+On iOS and tvOS (FairPlay), pass a `FairPlayDRMConfiguration` with `integrationParameters` to `TheoLiveSource`:
+
+```swift
+// Token Authorization
+let drmConfig = FairPlayDRMConfiguration(
+    integrationParameters: [
+        "token": "<your-drmtoday-jwt>"
+    ]
+)
+
+// Or Callback Authorization:
+// let drmConfig = FairPlayDRMConfiguration(
+//     integrationParameters: [
+//         "userId": "<viewer-user-id>",
+//         "sessionId": "<viewer-session-id>"
+//     ]
+// )
+
+theoplayer.source = SourceDescription(
+    source: TheoLiveSource(
+        src: "<your-distribution-id>",
+        drm: drmConfig
+    )
+)
+```
+
+  </TabItem>
+  <TabItem value="roku" label="Roku">
+
+On Roku (Widevine), pass `contentProtection` on the source object:
+
+```brightscript
+' Token Authorization
+m.THEOsdk.source = {
+    "live": true,
+    "sources": {
+        "src": "<your-distribution-id>",
+        "type": "theolive",
+        "contentProtection": {
+            "token": "<your-drmtoday-jwt>"
+        }
+    }
+}
+
+' Callback Authorization
+m.THEOsdk.source = {
+    "live": true,
+    "sources": {
+        "src": "<your-distribution-id>",
+        "type": "theolive",
+        "contentProtection": {
+            "userId": "<viewer-user-id>",
+            "sessionId": "<viewer-session-id>"
+        }
+    }
+}
+```
+
+  </TabItem>
+  <TabItem value="chromecast" label="Chromecast CAF">
+
+Chromecast CAF playback with CastLabs DRMtoday (Widevine) works automatically when casting an OptiView Live source from Web, Android (11.14.0+), or iOS (11.14.0+), forwarding the configured DRM parameters to the receiver.
+
+  </TabItem>
+</Tabs>
