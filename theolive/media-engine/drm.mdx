@@ -36,11 +36,11 @@ DRM providers are enabled at the organization level and selected per engine. Con
 
 To enable CastLabs DRMtoday for your organization, provide the following configuration properties to your account representative:
 
-| Property                       | Field                  | Description                                                                                                                                                         |
-| ------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Merchant / Organization ID** | `merchant`             | Your DRMtoday organization identifier (UUID or API name).                                                                                                           |
-| **CPIX Configuration ID**      | `cpixConfigId`         | The ingest configuration ID in DRMtoday used for CPIX key exchange.                                                                                                 |
-| **API account credentials**    | `username`, `password` | Credentials for an API account created in your CastLabs DRMtoday sub-organization. Used by OptiView Live to request keys via CAS/CPIX and stored securely in Vault. |
+| Property                       | Description                                                                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Merchant / Organization ID** | Your DRMtoday organization identifier (UUID or API name).                                                                                      |
+| **CPIX Configuration ID**      | The ingest configuration ID configured in your DRMtoday dashboard.                                                                             |
+| **API account credentials**    | Credentials for an API account created in your CastLabs DRMtoday sub-organization, used by OptiView Live to securely retrieve encryption keys. |
 
 ## Enabling DRM
 
@@ -100,7 +100,7 @@ When using Token Authorization, your backend generates a signed JSON Web Token (
 | `crt`     | string | Yes      | JSON-encoded string containing the Customer Rights Token (CRT) object.                                                               |
 
 :::info[Matching `crt.assetId` to the OptiView Live engine ID]
-In OptiView Live, `crt.assetId` must match the **engine ID** (`engineId`), because OptiView Live uses the engine ID as the CPIX `contentId` when ingesting encryption keys into DRMtoday.
+In OptiView Live, `crt.assetId` must match the **engine ID** (`engineId`), which is used as the content ID in DRMtoday.
 :::
 
 ## Customer Rights Token (`crt`) properties
@@ -183,7 +183,7 @@ The `crt` claim carries a JSON-encoded Customer Rights Token defining playback r
   "overrides": [
     {
       "selectors": ["l3Devices"],
-      "ref": [":sd-only-template"]
+      "ref": ":sd-only-template"
     }
   ]
 }
