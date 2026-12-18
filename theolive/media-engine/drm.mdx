@@ -62,118 +62,20 @@ CastLabs DRMtoday supports the following authorization modes with OptiView Live 
 - **Allow all requests**: No per-viewer authorization is required. Streams work out of the box with OptiView Player (11.14.0+ on Web, Android, iOS/tvOS, and Chromecast; 11.13.0+ on Roku) with no player-side DRM configuration needed.
 - **Token Authorization (recommended for per-viewer authorization)**: Your backend issues a short-lived signed JWT per viewer. The player sends this token to DRMtoday in the `x-dt-auth-token` HTTP header on license requests.
 
-## Per-viewer DRMtoday JWT specification (Token Authorization)
+### Token Authorization
 
-When using Token Authorization, your backend generates a signed JSON Web Token (JWT) for each viewer session. See the [CastLabs Token Authorization documentation](https://docs.castlabs.com/drmtoday/docs/authentication/token_auth.html) for the full specification.
+When using Token Authorization, your backend generates a short-lived signed JWT per viewer using a shared secret configured in your DRMtoday dashboard. The token payload includes `optData` (your DRMtoday `merchant` and viewer `userId`) and a Customer Rights Token (`crt`) defining playback rights such as purchase or rental profiles, output protection, concurrent stream limits, and templates.
 
-### JWT header parameters
+Refer to CastLabs' official documentation for the full schema and supported options:
 
-| Parameter | Required | Description                                                                                                                                                                            |
-| --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `alg`     | Yes      | HMAC signing algorithm. `HS256` is recommended; `HS384` and `HS512` are also supported. Asymmetric `RS*` algorithms are not supported by DRMtoday.                                     |
-| `kid`     | Yes      | UUID of the shared secret configured under Token Authorization in the DRMtoday dashboard. Secrets must be 32, 48, or 64 bytes in hex or base64 (32 bytes / 64 hex characters minimum). |
-| `typ`     | Yes      | Always `"JWT"`.                                                                                                                                                                        |
-
-### JWT payload claims
-
-| Claim     | Type   | Required | Description                                                                                                                          |
-| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `jti`     | string | Yes      | Unique UUID per token, used for replay protection.                                                                                   |
-| `iat`     | number | Yes      | Issued-at Unix timestamp in seconds. DRMtoday allows up to 5 seconds of future clock skew.                                           |
-| `exp`     | number | No       | Expiration Unix timestamp in seconds. Capped by DRMtoday at `iat + 10 minutes` (defaults to `iat + 10 minutes` when omitted).        |
-| `optData` | string | Yes      | JSON-encoded string containing `merchant` (your DRMtoday organization ID), `userId` (viewer identifier), and optionally `sessionId`. |
-| `crt`     | string | Yes      | JSON-encoded string containing the Customer Rights Token (CRT) object.                                                               |
+- [CastLabs Token Authorization documentation](https://docs.castlabs.com/drmtoday/docs/authentication/token_auth.html)
+- [CastLabs Customer Rights Token (CRT) documentation](https://docs.castlabs.com/drmtoday/docs/authentication/customer_rights_token.html)
 
 :::info[Matching `crt.assetId` to the OptiView Live engine ID]
 Set `crt.assetId` to your OptiView Live **engine ID**, which is used as the content ID in DRMtoday.
 :::
 
-## Customer Rights Token (`crt`) properties
-
-The `crt` claim carries a JSON-encoded Customer Rights Token defining playback rights, output protection, and concurrent stream limits for the license request. See the [CastLabs Customer Rights Token documentation](https://docs.castlabs.com/drmtoday/docs/authentication/customer_rights_token.html) for full details.
-
-| Property           | Type       | Required                                     | Description                                                                                                                                                                                                                                                                   |
-| ------------------ | ---------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `assetId`          | string     | Yes (Token Auth and per-user-and-asset CSL)  | Your OptiView Live **engine ID**.                                                                                                                                                                                                                                             |
-| `ref`              | `string[]` | No                                           | References CRT templates configured in DRMtoday by UUID or prefixed name (`:template-name` for your organization, `parent:template-name` for the parent organization, `global:template-name` for global templates).                                                           |
-| `storeLicense`     | boolean    | Conditional (depends on profile or template) | Controls persistent (offline) license storage. Exact behavior varies by DRM scheme and device.                                                                                                                                                                                |
-| `profile`          | object     | Yes (unless supplied by a `ref` template)    | License rights profile. Omitting `profile` (with no template providing one) denies the license. Supports **purchase** and **rental** profiles (see below).                                                                                                                    |
-| `outputProtection` | object     | No                                           | Standard output protection with `digital` (boolean, default `true`), `analogue` (boolean, default `true`), and `enforce` (boolean, default `false` for best-effort, `true` for hard HDCP/OPL enforcement). FairPlay HDCP is configured via Enhanced Output Protection (`op`). |
-| `op`               | object     | No                                           | Enhanced Output Protection (EOP) configuration (`{ "config": { ... } }`) for fine-grained DRM-specific output protection, such as HDCP levels or FairPlay HDCP Type 0/1.                                                                                                      |
-| `csl`              | object     | No (requires CSL add-on on DRMtoday account) | Concurrent Stream Limiting configuration with `cslTrackingId` (string), `sessionDuration` (number, in milliseconds), and `rules` (array).                                                                                                                                     |
-| `selectors`        | object     | No                                           | Named device or client selectors (for example, matching Widevine system IDs via `wvSysIds`) used together with `overrides`.                                                                                                                                                   |
-| `overrides`        | array      | No                                           | Conditional CRT overrides that apply a template `ref` when the specified `selectors` match.                                                                                                                                                                                   |
-
-### License profiles
-
-- **Purchase profile**: Grants access with no time restrictions:
-  ```json
-  { "type": "purchase" }
-  ```
-- **Rental profile**: Grants time-limited access. `playDuration` (ISO 8601 duration) is mandatory, and you must specify either `relativeExpiration` (ISO 8601 duration supporting days `D`, hours `H`, minutes `M`, seconds `S`) or `absoluteExpiration` (ISO 8601 UTC timestamp). `relativeExpiration` and `absoluteExpiration` are mutually exclusive:
-  ```json
-  {
-    "type": "rental",
-    "relativeExpiration": "P7D",
-    "playDuration": "PT3H"
-  }
-  ```
-  or with an absolute expiration:
-  ```json
-  {
-    "type": "rental",
-    "absoluteExpiration": "2026-12-31T23:59:59Z",
-    "playDuration": "PT3H"
-  }
-  ```
-
-### Complete CRT JSON example
-
-```json
-{
-  "assetId": "<your-engine-id>",
-  "ref": [":my-live-template"],
-  "storeLicense": false,
-  "profile": {
-    "type": "rental",
-    "relativeExpiration": "P1D",
-    "playDuration": "PT3H"
-  },
-  "outputProtection": {
-    "digital": true,
-    "analogue": true,
-    "enforce": false
-  },
-  "op": {
-    "config": {
-      "HDCP": "HDCP_V1"
-    }
-  },
-  "csl": {
-    "cslTrackingId": "viewer-12345",
-    "sessionDuration": 600000,
-    "rules": [
-      {
-        "type": "maxConcurrentStreams",
-        "maxStreams": 2
-      }
-    ]
-  },
-  "selectors": {
-    "l3Devices": {
-      "wvSysIds": [4464]
-    }
-  },
-  "overrides": [
-    {
-      "selectors": ["l3Devices"],
-      "ref": ":sd-only-template"
-    }
-  ]
-}
-```
-
-### Example: signing a per-viewer DRMtoday JWT in Node.js
+#### Example: signing a per-viewer DRMtoday JWT in Node.js
 
 The following standalone Node.js example uses the built-in `node:crypto` module to sign a DRMtoday Token Authorization JWT with `HS256`:
 
