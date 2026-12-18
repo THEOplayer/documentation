@@ -68,12 +68,10 @@ You can also enable DRM via the API by setting `drm` to `true` and optionally sp
 
 ## CastLabs DRMtoday authorization
 
-CastLabs DRMtoday supports four license delivery authorization modes (configured in your DRMtoday dashboard; see the [CastLabs DRMtoday documentation](https://docs.castlabs.com/drmtoday/) for details):
+CastLabs DRMtoday supports the following authorization modes with OptiView Live (configured in your DRMtoday dashboard; see the [CastLabs DRMtoday documentation](https://docs.castlabs.com/drmtoday/) for details):
 
 - **Allow all requests**: No per-viewer authorization is required. Streams work out of the box with OptiView Player (11.14.0+ on Web, Android, iOS/tvOS, and Chromecast; 11.13.0+ on Roku) with no player-side DRM configuration needed.
 - **Token Authorization (recommended for per-viewer authorization)**: Your backend issues a short-lived signed JWT per viewer. The player sends this token to DRMtoday in the `x-dt-auth-token` HTTP header on license requests.
-- **Callback Authorization**: DRMtoday sends a JSON `POST` callback to your backend to authorize each license request, using the `userId` and `sessionId` sent by the player in the `x-dt-custom-data` header (base64-encoded JSON `{ "merchant", "userId", "sessionId" }`).
-- **Fallback Authorization**: DRMtoday evaluates Token Authorization first and falls back to Callback Authorization if no token is present, which is useful when migrating between modes.
 
 ## Per-viewer DRMtoday JWT specification (Token Authorization)
 
@@ -116,7 +114,6 @@ The `crt` claim carries a JSON-encoded Customer Rights Token defining playback r
 | `csl`              | object     | No (requires CSL add-on on DRMtoday account) | Concurrent Stream Limiting configuration with `cslTrackingId` (string), `sessionDuration` (number, in milliseconds), and `rules` (array).                                                                                                                                     |
 | `selectors`        | object     | No                                           | Named device or client selectors (for example, matching Widevine system IDs via `wvSysIds`) used together with `overrides`.                                                                                                                                                   |
 | `overrides`        | array      | No                                           | Conditional CRT overrides that apply a template `ref` when the specified `selectors` match.                                                                                                                                                                                   |
-| `message`          | string     | No (callback error responses)                | Printable ASCII error message (maximum 256 characters) returned in the `x-dt-error-message` response header when denying a license by omitting `profile`.                                                                                                                     |
 
 ### License profiles
 
@@ -244,7 +241,7 @@ CastLabs DRMtoday playback with OptiView Live requires the following minimum Opt
 When playing an OptiView Live distribution, OptiView Player automatically configures the DRMtoday integration, merchant, and Widevine, PlayReady, and FairPlay license and certificate URLs for you.
 
 - If your DRMtoday configuration uses **Allow all requests**, no player-side DRM configuration is required.
-- If your DRMtoday configuration uses **Token Authorization** or **Callback Authorization**, pass the per-viewer `token` or `userId` and `sessionId` on the source configuration:
+- If your DRMtoday configuration uses **Token Authorization**, pass the per-viewer `token` on the source configuration:
 
 <Tabs>
   <TabItem value="web" label="Web" default>
@@ -252,25 +249,12 @@ When playing an OptiView Live distribution, OptiView Player automatically config
 On Web, passing `contentProtection: { token }` is sufficient, as OptiView Player automatically configures the DRMtoday integration, merchant, and license URLs. You can also pass optional `headers` or `queryParameters` if required by your integration.
 
 ```javascript
-// Token Authorization
 player.source = {
   sources: {
     type: 'theolive',
     src: '<your-distribution-id>',
     contentProtection: {
       token: '<your-drmtoday-jwt>',
-    },
-  },
-};
-
-// Callback Authorization
-player.source = {
-  sources: {
-    type: 'theolive',
-    src: '<your-distribution-id>',
-    contentProtection: {
-      userId: '<viewer-user-id>',
-      sessionId: '<viewer-session-id>',
     },
   },
 };
@@ -286,16 +270,9 @@ import com.theoplayer.android.api.source.SourceDescription
 import com.theoplayer.android.api.source.drm.preintegration.DRMTodayConfiguration
 import com.theoplayer.android.api.theolive.TheoLiveSource
 
-// Token Authorization
 val drmConfig = DRMTodayConfiguration(
     token = "<your-drmtoday-jwt>"
 )
-
-// Or Callback Authorization:
-// val drmConfig = DRMTodayConfiguration(
-//     userId = "<viewer-user-id>",
-//     sessionId = "<viewer-session-id>"
-// )
 
 theoPlayer.source = SourceDescription.Builder(
     TheoLiveSource(
@@ -311,20 +288,11 @@ theoPlayer.source = SourceDescription.Builder(
 On iOS and tvOS (FairPlay), pass a `FairPlayDRMConfiguration` with `integrationParameters` to `TheoLiveSource`:
 
 ```swift
-// Token Authorization
 let drmConfig = FairPlayDRMConfiguration(
     integrationParameters: [
         "token": "<your-drmtoday-jwt>"
     ]
 )
-
-// Or Callback Authorization:
-// let drmConfig = FairPlayDRMConfiguration(
-//     integrationParameters: [
-//         "userId": "<viewer-user-id>",
-//         "sessionId": "<viewer-session-id>"
-//     ]
-// )
 
 theoplayer.source = SourceDescription(
     source: TheoLiveSource(
@@ -340,7 +308,6 @@ theoplayer.source = SourceDescription(
 On Roku (Widevine), pass `contentProtection` on the source object:
 
 ```brightscript
-' Token Authorization
 m.THEOsdk.source = {
     "live": true,
     "sources": {
@@ -348,19 +315,6 @@ m.THEOsdk.source = {
         "type": "theolive",
         "contentProtection": {
             "token": "<your-drmtoday-jwt>"
-        }
-    }
-}
-
-' Callback Authorization
-m.THEOsdk.source = {
-    "live": true,
-    "sources": {
-        "src": "<your-distribution-id>",
-        "type": "theolive",
-        "contentProtection": {
-            "userId": "<viewer-user-id>",
-            "sessionId": "<viewer-session-id>"
         }
     }
 }
