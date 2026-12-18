@@ -1,0 +1,39 @@
+---
+title: DRM
+sidebar_position: 7
+---
+
+# DRM
+
+OptiView Live supports DRM-protected live streams using **EZDRM** or **CastLabs DRMtoday**. Refer to the [OptiView Live DRM guide](/theolive/media-engine/drm/) for details on enabling DRM on your engines and generating per-viewer authorization tokens.
+
+This guide explains how to play DRM-protected OptiView Live streams with the OptiView Player Web SDK.
+
+## Prerequisites
+
+- Follow the [getting started guide](./getting-started.mdx) to set up the OptiView Player Web SDK for OptiView Live playback.
+- CastLabs DRMtoday playback requires OptiView Player Web SDK **11.14.0+**.
+
+## Out-of-the-box playback
+
+Streams protected with **EZDRM**, as well as **CastLabs DRMtoday** configured with **Allow all requests**, work out of the box with no player-side DRM configuration needed. OptiView Player automatically configures the DRM integration, merchant, and license and certificate URLs for you.
+
+## CastLabs DRMtoday Token Authorization
+
+If your CastLabs DRMtoday configuration uses **Token Authorization**, pass the per-viewer JWT in `contentProtection.token` on your OptiView Live source. Passing `contentProtection: { token }` is sufficient, as OptiView Player automatically configures the DRMtoday integration, merchant, and license URLs. You can also pass optional `headers` or `queryParameters` if required by your integration.
+
+```javascript
+player.source = {
+  sources: {
+    type: 'theolive',
+    src: '<your-distribution-id>',
+    contentProtection: {
+      token: '<your-drmtoday-jwt>',
+    },
+  },
+};
+```
+
+## Chromecast
+
+Casting an OptiView Live CastLabs DRMtoday source (Widevine) from Web to a Chromecast (CAF) receiver works automatically from OptiView Player **11.14.0+**, forwarding the configured DRM parameters to the receiver.

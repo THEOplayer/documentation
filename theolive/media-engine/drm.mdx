@@ -6,9 +6,6 @@ sidebar_custom_props:
 description: Protect your live streams with Digital Rights Management.
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # DRM
 
 Digital Rights Management (DRM) protects live video content by encrypting the stream so that only authorized viewers can watch it. Without DRM, streams can be intercepted, redistributed, or recorded without permission.
@@ -75,7 +72,7 @@ CastLabs DRMtoday supports the following authorization modes with OptiView Live 
 
 ## Per-viewer DRMtoday JWT specification (Token Authorization)
 
-When using Token Authorization, your backend generates a signed JSON Web Token (JWT) for each viewer session.
+When using Token Authorization, your backend generates a signed JSON Web Token (JWT) for each viewer session. See the [CastLabs Token Authorization documentation](https://docs.castlabs.com/drmtoday/docs/authentication/token_auth.html) for the full specification.
 
 ### JWT header parameters
 
@@ -101,7 +98,7 @@ Set `crt.assetId` to your OptiView Live **engine ID**, which is used as the cont
 
 ## Customer Rights Token (`crt`) properties
 
-The `crt` claim carries a JSON-encoded Customer Rights Token defining playback rights, output protection, and concurrent stream limits for the license request.
+The `crt` claim carries a JSON-encoded Customer Rights Token defining playback rights, output protection, and concurrent stream limits for the license request. See the [CastLabs Customer Rights Token documentation](https://docs.castlabs.com/drmtoday/docs/authentication/customer_rights_token.html) for full details.
 
 | Property           | Type       | Required                                     | Description                                                                                                                                                                                                                                                                   |
 | ------------------ | ---------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -231,99 +228,16 @@ export function createDrmTodayToken({ merchant, engineId, userId, sessionId, key
 }
 ```
 
-## Playing with OptiView Player
+## Player configuration
 
 CastLabs DRMtoday playback with OptiView Live requires the following minimum OptiView Player versions:
 
 - **11.14.0+** for Web, Android, iOS/tvOS, and Chromecast
 - **11.13.0+** for Roku
 
-When playing an OptiView Live distribution, OptiView Player automatically configures the DRMtoday integration, merchant, and Widevine, PlayReady, and FairPlay license and certificate URLs for you.
+Streams using **EZDRM** or CastLabs DRMtoday with **Allow all requests** work out of the box with no player-side DRM configuration needed. When using **Token Authorization**, pass the per-viewer `token` on the OptiView Live source. Refer to the platform-specific guides:
 
-- If your DRMtoday configuration uses **Allow all requests**, no player-side DRM configuration is required.
-- If your DRMtoday configuration uses **Token Authorization**, pass the per-viewer `token` on the source configuration:
-
-<Tabs>
-  <TabItem value="web" label="Web" default>
-
-On Web, passing `contentProtection: { token }` is sufficient, as OptiView Player automatically configures the DRMtoday integration, merchant, and license URLs. You can also pass optional `headers` or `queryParameters` if required by your integration.
-
-```javascript
-player.source = {
-  sources: {
-    type: 'theolive',
-    src: '<your-distribution-id>',
-    contentProtection: {
-      token: '<your-drmtoday-jwt>',
-    },
-  },
-};
-```
-
-  </TabItem>
-  <TabItem value="android" label="Android">
-
-On Android (Widevine), pass a `DRMTodayConfiguration` to `TheoLiveSource`:
-
-```kotlin
-import com.theoplayer.android.api.source.SourceDescription
-import com.theoplayer.android.api.source.drm.preintegration.DRMTodayConfiguration
-import com.theoplayer.android.api.theolive.TheoLiveSource
-
-val drmConfig = DRMTodayConfiguration(
-    token = "<your-drmtoday-jwt>"
-)
-
-theoPlayer.source = SourceDescription.Builder(
-    TheoLiveSource(
-        src = "<your-distribution-id>",
-        drm = drmConfig
-    )
-).build()
-```
-
-  </TabItem>
-  <TabItem value="ios" label="iOS / tvOS">
-
-On iOS and tvOS (FairPlay), pass a `FairPlayDRMConfiguration` with `integrationParameters` to `TheoLiveSource`:
-
-```swift
-let drmConfig = FairPlayDRMConfiguration(
-    integrationParameters: [
-        "token": "<your-drmtoday-jwt>"
-    ]
-)
-
-theoplayer.source = SourceDescription(
-    source: TheoLiveSource(
-        src: "<your-distribution-id>",
-        drm: drmConfig
-    )
-)
-```
-
-  </TabItem>
-  <TabItem value="roku" label="Roku">
-
-On Roku (Widevine), pass `contentProtection` on the source object:
-
-```brightscript
-m.THEOsdk.source = {
-    "live": true,
-    "sources": {
-        "src": "<your-distribution-id>",
-        "type": "theolive",
-        "contentProtection": {
-            "token": "<your-drmtoday-jwt>"
-        }
-    }
-}
-```
-
-  </TabItem>
-  <TabItem value="chromecast" label="Chromecast">
-
-Chromecast (CAF) playback with CastLabs DRMtoday (Widevine) works automatically when casting an OptiView Live source from Web, Android (11.14.0+), or iOS (11.14.0+), forwarding the configured DRM parameters to the receiver.
-
-  </TabItem>
-</Tabs>
+- [Web](/theoplayer/how-to-guides/web/theolive/drm/)
+- [Android](/theoplayer/how-to-guides/android/theolive/drm/)
+- [iOS / tvOS](/theoplayer/how-to-guides/ios/theolive/drm/)
+- [Roku](/theoplayer/how-to-guides/roku/theolive/drm/)

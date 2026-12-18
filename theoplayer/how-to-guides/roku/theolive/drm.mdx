@@ -1,0 +1,37 @@
+---
+title: DRM
+sidebar_position: 4
+sidebar_label: DRM
+---
+
+# DRM
+
+OptiView Live supports DRM-protected live streams using **EZDRM** or **CastLabs DRMtoday**. Refer to the [OptiView Live DRM guide](/theolive/media-engine/drm/) for details on enabling DRM on your engines and generating per-viewer authorization tokens.
+
+This guide explains how to play DRM-protected OptiView Live streams with the OptiView Player Roku SDK.
+
+## Prerequisites
+
+- Follow the [getting started guide](./00-getting-started.mdx) to set up the OptiView Player Roku SDK for OptiView Live playback.
+- CastLabs DRMtoday playback requires OptiView Player Roku SDK **11.13.0+**.
+
+## Out-of-the-box playback
+
+Streams protected with **EZDRM**, as well as **CastLabs DRMtoday** configured with **Allow all requests**, work out of the box with no player-side DRM configuration needed. OptiView Player automatically configures the DRM integration, merchant, and Widevine license URL for you.
+
+## CastLabs DRMtoday Token Authorization
+
+If your CastLabs DRMtoday configuration uses **Token Authorization**, pass the per-viewer `token` in `contentProtection` on your OptiView Live source. OptiView Player automatically configures the DRMtoday integration, merchant, and Widevine license URL.
+
+```brightscript
+m.THEOsdk.source = {
+    "live": true,
+    "sources": {
+        "src": "<your-distribution-id>",
+        "type": "theolive",
+        "contentProtection": {
+            "token": "<your-drmtoday-jwt>"
+        }
+    }
+}
+```
