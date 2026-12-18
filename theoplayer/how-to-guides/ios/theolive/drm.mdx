@@ -1,0 +1,42 @@
+---
+title: DRM
+sidebar_position: 5
+---
+
+# DRM
+
+OptiView Live supports DRM-protected live streams using **EZDRM** or **CastLabs DRMtoday**. Refer to the [OptiView Live DRM guide](/theolive/media-engine/drm/) for details on enabling DRM on your engines and generating per-viewer authorization tokens.
+
+This guide explains how to play DRM-protected OptiView Live streams with the OptiView Player iOS and tvOS SDK.
+
+## Prerequisites
+
+- Follow the [getting started guide](./00-getting-started.mdx) to set up the OptiView Player iOS and tvOS SDK for OptiView Live playback.
+- CastLabs DRMtoday playback requires OptiView Player iOS and tvOS SDK **11.14.0+**.
+
+## Out-of-the-box playback
+
+Streams protected with **EZDRM**, as well as **CastLabs DRMtoday** configured with **Allow all requests**, work out of the box with no player-side DRM configuration needed. OptiView Player automatically configures the DRM integration, merchant, and FairPlay license and certificate URLs for you.
+
+## CastLabs DRMtoday Token Authorization
+
+If your CastLabs DRMtoday configuration uses **Token Authorization**, pass a `FairPlayDRMConfiguration` with the per-viewer `token` in `integrationParameters` to `TheoLiveSource`. OptiView Player automatically configures the DRMtoday integration, merchant, and FairPlay license and certificate URLs.
+
+```swift
+let drmConfig = FairPlayDRMConfiguration(
+    integrationParameters: [
+        "token": "<your-drmtoday-jwt>"
+    ]
+)
+
+theoplayer.source = SourceDescription(
+    source: TheoLiveSource(
+        src: "<your-distribution-id>",
+        drm: drmConfig
+    )
+)
+```
+
+## Chromecast
+
+Casting an OptiView Live CastLabs DRMtoday source (Widevine) from iOS to a Chromecast (CAF) receiver works automatically from OptiView Player **11.14.0+**, forwarding the configured DRM parameters to the receiver.

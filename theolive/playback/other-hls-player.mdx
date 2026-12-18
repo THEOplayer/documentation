@@ -64,7 +64,7 @@ See the [token-based security](../distribution/security/token-based-security.mdx
 If [DRM](../media-engine/drm.mdx) is enabled on the engine, the HLS manifest served at the URLs above is encrypted. When using OptiView Player, DRM is handled for you automatically. When you play through a third-party player, you are responsible for the DRM integration yourself — both requesting the manifest with the right encryption scheme and configuring license acquisition.
 
 :::info
-The platform uses **EZDRM** as its DRM service provider, so your player must be integrated with EZDRM.
+The platform supports **EZDRM** (`ezdrm`) and **CastLabs DRMtoday** (`drmtoday`), depending on the engine's configured DRM provider, so your player must be integrated with the provider configured on your engine.
 :::
 
 ### Encryption schemes
@@ -112,3 +112,5 @@ The response contains an array with all available content protection configurati
   ]
 }
 ```
+
+For engines configured with CastLabs DRMtoday, each entry includes `"integration": "drmtoday"` and `"merchant": "<merchant-id>"` alongside the Widevine, PlayReady, and FairPlay license and certificate URLs. See the [DRM guide](../media-engine/drm.mdx#castlabs-drmtoday-authorization) for details on passing per-viewer authorization tokens to DRMtoday.

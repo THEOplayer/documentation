@@ -20,6 +20,15 @@ DRM is currently not compatible with the [DVR window](../channel/dvr.mdx). If bo
 
 DRM is essential for content that requires legal or contractual protection, such as premium sports broadcasts, pay-per-view events, or licensed entertainment. It ensures that content owners retain control over who can access their streams and under what conditions.
 
+## Supported DRM providers
+
+OptiView Live supports the following DRM providers:
+
+- **EZDRM** (`ezdrm`): the default DRM provider when enabled for your organization.
+- **CastLabs DRMtoday** (`drmtoday`): supports multi-DRM license delivery with configurable per-viewer authorization and Customer Rights Tokens (CRT).
+
+DRM providers are enabled at the organization level and selected per engine. Contact your account representative to enable DRM or configure a provider for your organization.
+
 ## Enabling DRM
 
 DRM is configured per engine, allowing fine-grained control over which streams are protected. To enable DRM, simply enable the DRM option on an engine.
@@ -28,7 +37,7 @@ DRM is configured per engine, allowing fine-grained control over which streams a
 
 ## API example
 
-You can also enable DRM via the API by setting `drm` to `true` when [creating](../api/create-channel-engine.api.mdx) or [updating](../api/update-engine.api.mdx) an engine.
+You can also enable DRM via the API by setting `drm` to `true` and optionally specifying `drmProvider` when [creating](../api/create-channel-engine.api.mdx) or [updating](../api/update-engine.api.mdx) an engine.
 
 `POST https://api.theo.live/v2/channels/{channelId}/engines`
 
@@ -39,6 +48,90 @@ You can also enable DRM via the API by setting `drm` to `true` when [creating](.
   "quality": {
     "abrLadderId": "your-abr-ladder-id"
   },
-  "drm": true
+  "drm": true,
+  "drmProvider": "drmtoday"
 }
 ```
+
+`drmProvider` accepts `"ezdrm"` or `"drmtoday"`. When `drmProvider` is omitted, it defaults to `"drmtoday"` if CastLabs DRMtoday is the only DRM provider enabled for your organization, and `"ezdrm"` otherwise.
+
+## CastLabs DRMtoday authorization
+
+CastLabs DRMtoday supports the following authorization modes with OptiView Live (configured in your DRMtoday dashboard; see the [CastLabs DRMtoday documentation](https://docs.castlabs.com/drmtoday/) for details):
+
+- **Allow all requests**: No per-viewer authorization is required. Streams work out of the box with OptiView Player (11.14.0+ on Web, Android, iOS/tvOS, and Chromecast; 11.13.0+ on Roku) with no player-side DRM configuration needed.
+- **Token Authorization (recommended for per-viewer authorization)**: Your backend issues a short-lived signed JWT per viewer. The player sends this token to DRMtoday in the `x-dt-auth-token` HTTP header on license requests.
+
+### Token Authorization
+
+When using Token Authorization, your backend generates a short-lived signed JWT per viewer using a shared secret configured in your DRMtoday dashboard. The token payload includes `optData` (your DRMtoday `merchant` and viewer `userId`) and a Customer Rights Token (`crt`) defining playback rights such as purchase or rental profiles, output protection, concurrent stream limits, and templates.
+
+Refer to CastLabs' official documentation for the full schema and supported options:
+
+- [CastLabs Token Authorization documentation](https://docs.castlabs.com/drmtoday/docs/authentication/token_auth.html)
+- [CastLabs Customer Rights Token (CRT) documentation](https://docs.castlabs.com/drmtoday/docs/authentication/customer_rights_token.html)
+
+:::info[Matching `crt.assetId` to the OptiView Live engine ID]
+Set `crt.assetId` to your OptiView Live **engine ID**, which is used as the content ID in DRMtoday.
+:::
+
+#### Example: signing a per-viewer DRMtoday JWT in Node.js
+
+The following standalone Node.js example uses the built-in `node:crypto` module to sign a DRMtoday Token Authorization JWT with `HS256`:
+
+```js
+import crypto from 'node:crypto';
+
+function base64Url(input) {
+  return Buffer.from(input).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+export function createDrmTodayToken({ merchant, engineId, userId, sessionId, keyId, secretHex, ttlSeconds = 300 }) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = {
+    alg: 'HS256',
+    kid: keyId,
+    typ: 'JWT',
+  };
+
+  const optData = {
+    merchant,
+    userId,
+    ...(sessionId ? { sessionId } : {}),
+  };
+
+  const crt = {
+    assetId: engineId,
+    storeLicense: false,
+    profile: { type: 'purchase' },
+  };
+
+  const payload = {
+    jti: crypto.randomUUID(),
+    iat: now,
+    exp: now + Math.min(ttlSeconds, 600),
+    optData: JSON.stringify(optData),
+    crt: JSON.stringify(crt),
+  };
+
+  const signingInput = `${base64Url(JSON.stringify(header))}.${base64Url(JSON.stringify(payload))}`;
+  const key = Buffer.from(secretHex, 'hex');
+  const signature = crypto.createHmac('sha256', key).update(signingInput).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+  return `${signingInput}.${signature}`;
+}
+```
+
+## Player configuration
+
+CastLabs DRMtoday playback with OptiView Live requires the following minimum OptiView Player versions:
+
+- **11.14.0+** for Web, Android, iOS/tvOS, and Chromecast
+- **11.13.0+** for Roku
+
+Streams using **EZDRM** or CastLabs DRMtoday with **Allow all requests** work out of the box with no player-side DRM configuration needed. When using **Token Authorization**, pass the per-viewer `token` on the OptiView Live source. Refer to the platform-specific guides:
+
+- [Web](/theoplayer/how-to-guides/web/theolive/drm/)
+- [Android](/theoplayer/how-to-guides/android/theolive/drm/)
+- [iOS / tvOS](/theoplayer/how-to-guides/ios/theolive/drm/)
+- [Roku](/theoplayer/how-to-guides/roku/theolive/drm/)
