@@ -10,15 +10,17 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="" aria-current="page">AdPreloadMode</a></li></ul>
 <h1>Type Alias AdPreloadMode</h1></div>
-<div class="tsd-signature"><span class="tsd-kind-type-alias">AdPreloadMode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;parallel&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;single-decoder&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;none&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;auto&quot;</span></div>
+<div class="tsd-signature"><span class="tsd-kind-type-alias">AdPreloadMode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;parallel&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;detached&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;none&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;auto&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;single-decoder&quot;</span></div>
 <div class="tsd-comment tsd-typography"><p>Ad preload strategy.</p>
 <ul>
 <li><code>parallel</code>: buffer the next ad into the attached ad player while content plays. Needs two
 simultaneous MediaSources — safe on desktop and modern Smart TVs.</li>
-<li><code>single-decoder</code>: cache warming + detached prefetch only; attach/decode at break start.
+<li><code>detached</code>: cache warming + detached prefetch only; attach/decode at break start.
 Safe on single-decoder TVs (Tizen, webOS, VIZIO SmartCast).</li>
 <li><code>none</code>: disable preloading; load the ad when the break starts.</li>
-<li><code>auto</code> (default): User-Agent based — single-decoder TVs → <code>single-decoder</code>, else <code>parallel</code>.</li>
+<li><code>auto</code> (default): User-Agent based — single-decoder TVs → <code>detached</code>, else <code>parallel</code>.</li>
+<li><code>single-decoder</code>: deprecated name of <code>detached</code>; it prepares the ad exactly as <code>detached</code>
+and resolves to <code>detached</code>.</li>
 </ul>
 <p>On single-decoder TVs, preloading avoids attaching a second MediaSource so the
 content player can continue using the device's decoder until the break starts.</p>

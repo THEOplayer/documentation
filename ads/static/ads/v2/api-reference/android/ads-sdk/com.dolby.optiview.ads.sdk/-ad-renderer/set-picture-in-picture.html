@@ -38,7 +38,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">1.6.0
+        <div class="library-version" id="library-version">1.7.0
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -94,7 +94,7 @@
   <div class="cover ">
     <h1 class="cover"><span>set</span><wbr><span>Picture</span><wbr><span>In</span><wbr><span><span>Picture</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-picture-in-picture.html"><span class="token function">setPictureInPicture</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">active<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Tell the renderer whether the content player is currently in picture-in-picture.</p><p class="paragraph">Forwarded from <a href="../-opti-view-ads/set-picture-in-picture.html">OptiViewAds.setPictureInPicture</a>. While active, every break plays as <a href="../../../ads-sdk-core/com.dolby.optiview.ads.core/-break-format/-s-i-n-g-l-e/index.html">com.dolby.optiview.ads.core.BreakFormat.SINGLE</a> — see <code class="lang-kotlin">com.dolby.optiview.ads.core.effectiveBreakFormat</code>. Default no-op: a renderer that never shares a surface with PiP (or a fake) need not care.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-picture-in-picture.html"><span class="token function">setPictureInPicture</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">active<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Tell the renderer whether the content player is currently in picture-in-picture.</p><p class="paragraph">Forwarded from <a href="../-opti-view-ads/set-picture-in-picture.html">OptiViewAds.setPictureInPicture</a>. Default no-op for renderers without system PiP.</p></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">

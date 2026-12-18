@@ -13,7 +13,7 @@
 <section class="tsd-panel tsd-comment">
 <div class="tsd-comment tsd-typography"><p>Per-session configuration passed to startSession(); changes per piece of content.</p>
 </div></section>
-<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SessionConfig</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#adinsertiontype">adInsertionType</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">AdInsertionType</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#assetparametermacros">assetParameterMacros</a><span class="tsd-signature-symbol">?:</span> <a href="../types/AssetParameterMacros.html" class="tsd-signature-type tsd-kind-type-alias">AssetParameterMacros</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#assetparameters">assetParameters</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#manifesturl">manifestUrl</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
+<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SessionConfig</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#adinsertiontype">adInsertionType</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">AdInsertionType</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#assetparametermacros">assetParameterMacros</a><span class="tsd-signature-symbol">?:</span> <a href="../types/AssetParameterMacros.html" class="tsd-signature-type tsd-kind-type-alias">AssetParameterMacros</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#assetparameters">assetParameters</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#manifesturl">manifestUrl</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#playadsaftertime">playAdsAfterTime</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#snapbackpolicy">snapbackPolicy</a><span class="tsd-signature-symbol">?:</span> <a href="../types/SnapbackPolicy.html" class="tsd-signature-type tsd-kind-type-alias">SnapbackPolicy</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -25,6 +25,8 @@
 <a href="#assetparametermacros" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>asset<wbr/>Parameter<wbr/>Macros?</span></a>
 <a href="#assetparameters" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>asset<wbr/>Parameters?</span></a>
 <a href="#manifesturl" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>manifest<wbr/>Url?</span></a>
+<a href="#playadsaftertime" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>play<wbr/>Ads<wbr/>After<wbr/>Time?</span></a>
+<a href="#snapbackpolicy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>snapback<wbr/>Policy?</span></a>
 </div></section></div></details></section></section>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
@@ -33,9 +35,10 @@
 <h3 class="tsd-anchor-link" id="adinsertiontype"><code class="tsd-tag">Optional</code><span>ad<wbr/>Insertion<wbr/>Type</span><a href="#adinsertiontype" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">adInsertionType</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">AdInsertionType</span></div>
 <div class="tsd-comment tsd-typography"><p>Ad insertion type for this content — how breaks relate to the content
-timeline (DAR vs DAI). <code>replacement</code> replaces a content window; <code>insertion</code>
-inserts the break and resumes at the exact pre-break position. When omitted,
-the manifest's <code>resumeOffset</code> drives the resume point.
+timeline (DAR vs DAI) when the break manifest omits <code>resumeOffset</code>.
+<code>replacement</code> replaces a content window; <code>insertion</code> inserts the break and
+resumes at the exact pre-break position. A manifest <code>resumeOffset</code> takes
+precedence over <code>adInsertionType</code> on every timebase.
 SGAI only — ignored in SSAI mode (the stitcher controls insertion, surfaced
 via a <code>DA-INSERTION-TYPE-IGNORED-SSAI</code> diagnostic).</p>
 </div>
@@ -85,8 +88,24 @@ SessionConfig, <code>updateAssetParameters()</code>, manifest session parameters
 <div class="tsd-comment tsd-typography"><p>Full break-manifest URL. The SDK fetches exactly this URL and never rewrites it (proxied,
 signed or opaque endpoints all work). Optional only when <code>OptiViewAdsConfig.manifestUrlDiscovery</code>
 is <code>true</code>: the SDK then uses the ads manifest URL the content player discovered (see
-<code>PlayerAdapter.discoveredAdsManifestUrl</code>); the session then also auto-restarts when the player reports a different discovered URL, and ends when the
-player reports there is none.</p>
+<code>PlayerAdapter.discoveredAdsManifestUrl</code>); the session then also auto-restarts when the
+player reports a different discovered URL, and ends when the player reports there is none.</p>
+</div></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="playadsaftertime"><code class="tsd-tag">Optional</code><span>play<wbr/>Ads<wbr/>After<wbr/>Time</span><a href="#playadsaftertime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">playAdsAfterTime</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>VOD bookmark position in seconds on the content's media timeline. Ads play strictly after it:
+every break scheduled at or before it counts as watched in an earlier session and never plays
+in this one, whatever its replay policy. The pre-roll still plays first. Only this value sets
+a bookmark: the start position alone does not. Ignored for live.</p>
+</div></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="snapbackpolicy"><code class="tsd-tag">Optional</code><span>snapback<wbr/>Policy</span><a href="#snapbackpolicy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">snapbackPolicy</span><span class="tsd-signature-symbol">?:</span> <a href="../types/SnapbackPolicy.html" class="tsd-signature-type tsd-kind-type-alias">SnapbackPolicy</a></div>
+<div class="tsd-comment tsd-typography"><p>Selects eligible VOD breaks passed by a forward seek. The manifest policy takes precedence;
+otherwise this policy applies, or the last eligible break is selected by default.
+Selected breaks play in timeline order. Each excluded eligible break emits a non-terminal
+<code>adbreakskipped</code> event with reason <code>not-selected</code>.</p>
 </div></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -102,7 +121,7 @@ player reports there is none.</p>
 <h3>On This Page</h3></summary>
 <div class="tsd-accordion-details">
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#adinsertiontype"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ad<wbr/>Insertion<wbr/>Type</span></a><a href="#assetparametermacros"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>asset<wbr/>Parameter<wbr/>Macros</span></a><a href="#assetparameters"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>asset<wbr/>Parameters</span></a><a href="#manifesturl"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>manifest<wbr/>Url</span></a></div></details></div></details></div>
+<div><a href="#adinsertiontype"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ad<wbr/>Insertion<wbr/>Type</span></a><a href="#assetparametermacros"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>asset<wbr/>Parameter<wbr/>Macros</span></a><a href="#assetparameters"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>asset<wbr/>Parameters</span></a><a href="#manifesturl"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>manifest<wbr/>Url</span></a><a href="#playadsaftertime"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>play<wbr/>Ads<wbr/>After<wbr/>Time</span></a><a href="#snapbackpolicy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>snapback<wbr/>Policy</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../index.html">OptiView Ads SDK for React Native</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
