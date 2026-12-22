@@ -101,7 +101,7 @@ jobs:
         run: echo "time=$(date -u '+%Y-%m-%d %H:%M %Z')" >> "$GITHUB_OUTPUT"
 
       - name: Add comment to Pull Request with link to preview 🕸️
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         if: ${{ inputs.pr_number > 0 }}
         with:
           header: pr-preview
