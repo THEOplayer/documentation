@@ -38,7 +38,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">1.6.0
+        <div class="library-version" id="library-version">1.7.0
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -155,22 +155,22 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk-runtime/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-ad-progress.html"><span class="token function">onAdProgress</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">currentTimeSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span></span><span class="parameter ">durationSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Real ad playback progress during the VAST ad, in seconds (PLAYG-281). Fired on the same 250 ms cadence the IMA <code class="lang-kotlin">AdVideoPlayer</code> already polls the ad ExoPlayer at. <a href="../-overlay-ad-renderer/index.html">OverlayAdRenderer</a> forwards it to the SDK's <code class="lang-kotlin">onAdTimeUpdate</code> so the break countdown ticks from actual playback. Mirrors the web <code class="lang-kotlin">VastAdManager</code> <code class="lang-kotlin">onAdProgress</code> (IMA <code class="lang-kotlin">AD_PROGRESS</code>).</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk-runtime/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-ad-progress.html"><span class="token function">onAdProgress</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">currentTimeSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span></span><span class="parameter ">durationSec<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Real ad playback progress during the VAST ad, in seconds (PLAYG-281). Fired on the same 250 ms cadence the SDK's IMA <code class="lang-kotlin">VideoAdPlayer</code> already polls the ad ExoPlayer at. <a href="../-overlay-ad-renderer/index.html">OverlayAdRenderer</a> forwards it to the SDK's <code class="lang-kotlin">onAdTimeUpdate</code> so the break countdown ticks from actual playback. Mirrors the web <code class="lang-kotlin">VastAdManager</code> <code class="lang-kotlin">onAdProgress</code> (IMA <code class="lang-kotlin">AD_PROGRESS</code>).</p></div></div></div>
                 </div>
               </div>
             </div>
           </div>
-<a data-name="-294376224%2FFunctions%2F-1659482093" anchor-label="onAdStarted" id="-294376224%2FFunctions%2F-1659482093" data-filterable-set=":ads-sdk-runtime/main"></a>
+<a data-name="1817523201%2FFunctions%2F-1659482093" anchor-label="onAdStarted" id="1817523201%2FFunctions%2F-1659482093" data-filterable-set=":ads-sdk-runtime/main"></a>
           <div class="table-row table-row_content" data-filterable-current=":ads-sdk-runtime/main" data-filterable-set=":ads-sdk-runtime/main">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="on-ad-started.html"><span>on</span><wbr><span>Ad</span><wbr><span><span>Started</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-294376224%2FFunctions%2F-1659482093"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1817523201%2FFunctions%2F-1659482093"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk-runtime/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-ad-started.html"><span class="token function">onAdStarted</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">podPosition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph"><a href="on-ad-started.html">podPosition</a> is the 1-based position IMA reports for the ad within its pod (<code class="lang-kotlin">adPodInfo.adPosition</code>, which carries the VAST <code class="lang-kotlin">sequence</code> for pods); null when IMA reports none.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk-runtime/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="on-ad-started.html"><span class="token function">onAdStarted</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">info<span class="token operator">: </span><a href="../../../ads-sdk-core/com.dolby.optiview.ads.core/-gam-pod-ad-info/index.html">GamPodAdInfo</a><span class="token operator"> = </span>GamPodAdInfo()</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">One ad of the response started; a response can hold several (REQ-SOURCE-015). <a href="on-ad-started.html">info</a> carries what IMA reports for it; a value IMA does not report is null.</p></div></div></div>
                 </div>
               </div>
             </div>

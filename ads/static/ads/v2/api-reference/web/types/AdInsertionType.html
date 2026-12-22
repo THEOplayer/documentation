@@ -11,16 +11,17 @@
 <li><a href="" aria-current="page">AdInsertionType</a></li></ul>
 <h1>Type Alias AdInsertionType</h1></div>
 <div class="tsd-signature"><span class="tsd-kind-type-alias">AdInsertionType</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;replacement&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;insertion&quot;</span></div>
-<div class="tsd-comment tsd-typography"><p>Ad insertion <em>type</em> — how an ad break relates to the content timeline. This is
-orthogonal to <a href="AdInsertionMode.html" class="tsd-kind-type-alias">AdInsertionMode</a> (which controls compositing) and is set
-per-session on <a href="../interfaces/SessionConfig.html#adinsertiontype" class="tsd-kind-property">SessionConfig.adInsertionType</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Ad insertion <em>type</em> — how a content-pausing ad break relates to the content timeline when the
+break manifest omits <code>resumeOffset</code>. This is orthogonal to <a href="AdInsertionMode.html" class="tsd-kind-type-alias">AdInsertionMode</a> (which
+controls compositing) and is set per-session on <a href="../interfaces/SessionConfig.html#adinsertiontype" class="tsd-kind-property">SessionConfig.adInsertionType</a>. A
+manifest <code>resumeOffset</code> takes precedence over <code>adInsertionType</code> on every timebase.</p>
 <ul>
-<li><code>replacement</code> (DAR): the break replaces a window of content; after
-the break, content resumes at <code>breakStart + (resumeOffset ?? duration)</code> — the
-replaced window is skipped.</li>
-<li><code>insertion</code> (DAI): the break is inserted and content resumes at the exact
-pre-break position (<code>breakStart + (resumeOffset ?? 0)</code>); the content timeline
-is not consumed. Primarily for VOD (PTS timebase).</li>
+<li><code>replacement</code> (DAR): skips the break's declared <code>duration</code> from where content paused.
+On VOD (<code>mediatime</code>), timeline breaks resume at <code>start + duration</code> regardless of ad
+time played, and event-triggered pre-rolls continue where the event left content.
+On live/DVR, derived offsets are capped at the ad time played (unless slate-backed).</li>
+<li><code>insertion</code> (DAI): the break is inserted and content resumes where it paused
+(<code>offset = 0</code>); the content timeline is not consumed.</li>
 </ul>
 </div></div>
 <div class="col-sidebar">

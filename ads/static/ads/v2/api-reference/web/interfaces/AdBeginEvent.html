@@ -14,7 +14,7 @@
 <div class="tsd-comment tsd-typography"><p>Emitted when an individual ad starts playing.</p>
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">AdBeginEvent</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#adid">adId</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#adindex">adIndex</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#asset">asset</a><span class="tsd-signature-symbol">:</span> <a href="../types/Asset.html" class="tsd-signature-type tsd-kind-type-alias">Asset</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#break">break</a><span class="tsd-signature-symbol">:</span> <a href="Break.html" class="tsd-signature-type tsd-kind-interface">Break</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#creativeid">creativeId</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#format">format</a><span class="tsd-signature-symbol">?:</span> <a href="../enums/BreakFormat.html" class="tsd-signature-type tsd-kind-enum">BreakFormat</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#podposition">podPosition</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#timestamp">timestamp</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#totalads">totalAds</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#type">type</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;adbegin&quot;</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
-<section class="tsd-panel tsd-hierarchy" data-refl="1010">
+<section class="tsd-panel tsd-hierarchy" data-refl="1216">
 <h4>Hierarchy (<a href="../hierarchy.html#AdBeginEvent">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="OptiViewAdsEvent.html" class="tsd-signature-type tsd-kind-interface">OptiViewAdsEvent</a>
@@ -44,7 +44,7 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="adid"><code class="tsd-tag">Optional</code><span>ad<wbr/>Id</span><a href="#adid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">adId</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
-<div class="tsd-comment tsd-typography"><p>IMA's ad id for an ad of a GAM pod, where several creatives play under one asset. Absent otherwise.</p>
+<div class="tsd-comment tsd-typography"><p>IMA's ad id for an ad of a GAM pod, an SSAI stream or a VAST response, where IMA reports each ad. Absent otherwise.</p>
 </div></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="adindex"><span>ad<wbr/>Index</span><a href="#adindex" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
@@ -58,7 +58,7 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="creativeid"><code class="tsd-tag">Optional</code><span>creative<wbr/>Id</span><a href="#creativeid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">creativeId</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
-<div class="tsd-comment tsd-typography"><p>IMA's creative id for an ad of a GAM pod.</p>
+<div class="tsd-comment tsd-typography"><p>IMA's creative id for an ad of a GAM pod, an SSAI stream or a VAST response.</p>
 </div></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="format"><code class="tsd-tag">Optional</code><span>format</span><a href="#format" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>

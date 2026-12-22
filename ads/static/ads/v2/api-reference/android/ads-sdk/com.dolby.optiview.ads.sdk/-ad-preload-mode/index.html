@@ -38,7 +38,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">1.6.0
+        <div class="library-version" id="library-version">1.7.0
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -93,7 +93,7 @@
   <div class="breadcrumbs"><a href="../../index.html">ads-sdk</a><span class="delimiter">/</span><a href="../index.html">com.dolby.optiview.ads.sdk</a><span class="delimiter">/</span><span class="current">AdPreloadMode</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Ad</span><wbr><span>Preload</span><wbr><span><span>Mode</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="index.html">AdPreloadMode</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">AdPreloadMode</a><span class="token operator">&gt; </span></div><p class="paragraph">Ad preload strategy. <code class="lang-kotlin">auto</code> resolves at runtime (decoder-limited devices → <a href="-s-i-n-g-l-e_-d-e-c-o-d-e-r/index.html">SINGLE_DECODER</a>, otherwise <a href="-p-a-r-a-l-l-e-l/index.html">PARALLEL</a>).</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="index.html">AdPreloadMode</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">AdPreloadMode</a><span class="token operator">&gt; </span></div><p class="paragraph">Ad preload strategy. <code class="lang-kotlin">auto</code> resolves at runtime (decoder-limited devices → <a href="-d-e-t-a-c-h-e-d/index.html">DETACHED</a>, otherwise <a href="-p-a-r-a-l-l-e-l/index.html">PARALLEL</a>).</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="ENTRY">Entries</button></div>
@@ -115,6 +115,21 @@
               </div>
             </div>
           </div>
+<a data-name="1635415182%2FClasslikes%2F2076289483" anchor-label="DETACHED" id="1635415182%2FClasslikes%2F2076289483" data-filterable-set=":ads-sdk/main"></a>
+          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":ads-sdk/main" data-filterable-set=":ads-sdk/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-t-a-c-h-e-d/index.html">DETACHED</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1635415182%2FClasslikes%2F2076289483"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><div class="block"><a href="-d-e-t-a-c-h-e-d/index.html">DETACHED</a></div></div><div class="brief "><p class="paragraph">Prepare the ad without buffering ahead; for devices with a single decoder.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="1011262729%2FClasslikes%2F2076289483" anchor-label="SINGLE_DECODER" id="1011262729%2FClasslikes%2F2076289483" data-filterable-set=":ads-sdk/main"></a>
           <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":ads-sdk/main" data-filterable-set=":ads-sdk/main">
             <div class="main-subrow keyValue ">
@@ -125,7 +140,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><div class="block"><a href="-s-i-n-g-l-e_-d-e-c-o-d-e-r/index.html">SINGLE_DECODER</a></div></div><div class="brief "><p class="paragraph">Prepare the ad without buffering ahead; for devices with a single decoder.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ads-sdk/main"><div class="symbol monospace"><div class="block"><a href="-s-i-n-g-l-e_-d-e-c-o-d-e-r/index.html"><strike>SINGLE_DECODER</strike></a></div></div><div class="brief "><p class="paragraph">The deprecated name of <a href="-d-e-t-a-c-h-e-d/index.html">DETACHED</a>: it prepares the ad the same way and resolves to <code class="lang-kotlin">detached</code>.</p></div></div></div>
                 </div>
               </div>
             </div>

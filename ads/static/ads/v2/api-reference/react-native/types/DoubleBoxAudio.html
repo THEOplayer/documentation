@@ -12,13 +12,12 @@
 <h1>Type Alias DoubleBoxAudio</h1></div>
 <div class="tsd-signature"><span class="tsd-kind-type-alias">DoubleBoxAudio</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;ad&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;content&quot;</span></div>
 <div class="tsd-comment tsd-typography"><p>Which side gets audio during a <code>double</code>-format break, where the content and
-ad boxes play side-by-side. The non-focused side is muted for the duration
-of the break; the SDK's unified <code>sdk.muted</code>/<code>sdk.volume</code> controls the
-focused side only, and the pre-break
-unified state is restored to the non-focused side when the break ends.</p>
+ad boxes play side-by-side. The SDK mutes the other side while the layout is
+on screen. <code>sdk.muted</code>/<code>sdk.volume</code> are the viewer's settings: the heard side
+plays them, and a change carries over to content when the break ends.</p>
 <ul>
-<li><code>ad</code> (default): the ad is audible; content is muted for the break.</li>
-<li><code>content</code>: content keeps its audio; the ad is muted for the break.</li>
+<li><code>ad</code> (default): the ad is audible; content is muted while the layout applies.</li>
+<li><code>content</code>: content keeps its audio; the ad is muted while the layout applies.</li>
 </ul>
 </div></div>
 <div class="col-sidebar">
