@@ -76,7 +76,7 @@
     "retext-syntax-urls": "^4.0.0",
     "serve-handler": "^6.1.8",
     "typescript": "^6",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0"
   },
