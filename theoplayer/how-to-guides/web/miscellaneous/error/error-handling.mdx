@@ -40,6 +40,10 @@ Note that other types of errors are not available through this approach.
 
 ## HTTP error details
 
+:::info
+These HTTP error details are available in THEOplayer Web SDK 11.19.0 and later.
+:::
+
 When a manifest or media request made by the player fails and stops playback, `player.errorObject` can include the HTTP status code, status text,
 and response body. Listen for `manifesterror` to get details about an individual failed manifest request, even if playback can recover.
 
