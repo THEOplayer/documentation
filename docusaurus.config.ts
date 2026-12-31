@@ -7,6 +7,7 @@ import type { ThemeConfig as DocSearchThemeConfig } from '@docsearch/docusaurus-
 import type * as DocsPlugin from '@docusaurus/plugin-content-docs';
 import type * as ClientRedirectsPlugin from '@docusaurus/plugin-client-redirects';
 import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs/src/types';
+import type { ThemeConfig as OpenApiThemeConfig } from 'docusaurus-theme-openapi-docs/src/types';
 import type { Props as PlatformSidebarNavbarItemProps } from './src/theme/NavbarItem/PlatformSidebarNavbarItem';
 import type { Configuration as WebpackConfiguration } from 'webpack';
 import sidebarItemsGenerator from './src/plugin/sidebarItemsGenerator';
@@ -643,6 +644,10 @@ const config: Config = {
   staticDirectories: ['static', 'theoplayer/static', 'ads/static', 'adengine/static', 'theoplayer/external/web-ui/docs/static'],
 
   themeConfig: {
+    api: {
+      layout: 'modern',
+    },
+
     // TODO OpenGraph image for OptiView?
     // image: 'img/opengraph.png',
 
@@ -779,7 +784,7 @@ const config: Config = {
         // options you can specify via https://github.com/francoischalifour/medium-zoom#usage
       },
     },
-  } satisfies Preset.ThemeConfig & DocSearchThemeConfig,
+  } satisfies Preset.ThemeConfig & DocSearchThemeConfig & OpenApiThemeConfig,
 };
 
 function parseDocPath(filePath: string):
